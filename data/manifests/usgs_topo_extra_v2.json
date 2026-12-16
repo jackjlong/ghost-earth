@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-16T11:53:15Z",
+  "purpose": "Adjacent USGS 7.5\u2032 quads for V2 metro expansion (not yet published as explorer webps)",
+  "source_base": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/",
+  "license": "USGS public domain",
+  "files": [
+    {
+      "file": "TX_Addison_106146_1959_24000_geo.tif",
+      "bytes": 8354026,
+      "sha256": "2c11895858d1627c68b09ab77b5b5cbd5b31da3e5ffec3c66b7483191b4b6ac4"
+    },
+    {
+      "file": "TX_Irving_111026_1959_24000_geo.tif",
+      "bytes": 10207863,
+      "sha256": "b509a85fc393c8abd43081240518bfb015faaaa99b06d04d7415af6be13f7830"
+    },
+    {
+      "file": "TX_Oak Cliff_114766_1958_24000_geo.tif",
+      "bytes": 11114222,
+      "sha256": "df5fda347db1287adea3fbd0931d2b2c41f22c90ed945925c6bbf55050b2c741"
+    },
+    {
+      "file": "TX_White Rock Lake_117135_1958_24000_geo.tif",
+      "bytes": 12938221,
+      "sha256": "3dad7f891ed4acdd00490ca2cb54705040c676192710a7029456ac1d6cbf7e47"
+    }
+  ]
+}

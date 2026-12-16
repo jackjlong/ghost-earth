@@ -4,10 +4,9 @@ import { InstrumentButton } from "../../design-system/primitives";
 import { useExplorerStore } from "../../state/explorerStore";
 
 /**
- * Restrained 3.5s choreographed opening transition:
- * Contemporary Dallas -> settles over Main/Commerce/Akard -> sweeps to 1905 Sanborn ->
- * highlights a verified vanished structure (Old Dallas City Hall / Oriental Hotel) -> hands control to user.
- * Immediately skippable and bypassed on URL deep links or prefers-reduced-motion.
+ * First-session flow (research/ux/v2-experience-references.md):
+ * Today’s Dallas → ease to 1905 Sanborn at Commerce & Akard → invite one story
+ * (Oriental Hotel). Skippable; bypassed on deep links / reduced motion.
  */
 export function OpeningSequence() {
   const introActive = useExplorerStore((s) => s.introActive);
@@ -15,6 +14,8 @@ export function OpeningSequence() {
   const setSelectedYear = useExplorerStore((s) => s.setSelectedYear);
   const setMode = useExplorerStore((s) => s.setMode);
   const setHighlightedEntityIds = useExplorerStore((s) => s.setHighlightedEntityIds);
+  const setLayerNavOpen = useExplorerStore((s) => s.setLayerNavOpen);
+  const selectStructure = useExplorerStore((s) => s.selectStructure);
   const flyTo = useExplorerStore((s) => s.flyTo);
 
   const [phase, setPhase] = useState<0 | 1 | 2>(0);
@@ -22,42 +23,44 @@ export function OpeningSequence() {
   useEffect(() => {
     if (!introActive) return;
 
-    // Phase 0 (0ms): Present-day city framing over modern imagery
+    setLayerNavOpen(false);
     setSelectedYear(2026);
     setMode("archive");
-    flyTo({ lon: -96.805, lat: 32.8, zoom: 12.2, pitch: 0, bearing: 0 });
+    // Phase 0: today’s downtown — sharp enough for USGS ortho (~z15), Main–Elm–Commerce.
+    flyTo({ lon: -96.7995, lat: 32.7805, zoom: 15.0, pitch: 0, bearing: 0 });
 
-    // Phase 1 (1100ms): Sweep timeline to 1905 Sanborn survey over Commerce & Akard
     const t1 = window.setTimeout(() => {
       setPhase(1);
       setSelectedYear(1905);
-      flyTo({ lon: -96.7988, lat: 32.7802, zoom: 16.25 });
-    }, 1100);
+      flyTo({ lon: -96.7988, lat: 32.7802, zoom: 16.2 });
+    }, 1600);
 
-    // Phase 2 (2300ms): Highlight a verified vanished landmark (Old City Hall / Oriental Hotel)
     const t2 = window.setTimeout(() => {
       setPhase(2);
       const currentDataset = useExplorerStore.getState().dataset;
       if (currentDataset) {
-        const featured =
+        const oriental =
           currentDataset.structures.find(
             (s) =>
               s.status === "vanished" &&
-              (s.name.toLowerCase().includes("city hall") ||
-                s.name.toLowerCase().includes("oriental")),
-          ) ?? currentDataset.structures.find((s) => s.status === "vanished");
+              s.name.toLowerCase().includes("oriental"),
+          ) ??
+          currentDataset.structures.find(
+            (s) =>
+              s.status === "vanished" && s.name.toLowerCase().includes("city hall"),
+          ) ??
+          currentDataset.structures.find((s) => s.status === "vanished");
 
-        if (featured) {
-          setHighlightedEntityIds([featured.id]);
-          flyTo({ lon: featured.centroid[0], lat: featured.centroid[1], zoom: 16.55 });
+        if (oriental) {
+          setHighlightedEntityIds([oriental.id]);
+          flyTo({ lon: oriental.centroid[0], lat: oriental.centroid[1], zoom: 16.6 });
         }
       }
-    }, 2300);
+    }, 3200);
 
-    // Complete automatically at 3600ms
     const t3 = window.setTimeout(() => {
       dismissIntro();
-    }, 3600);
+    }, 5200);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -75,13 +78,37 @@ export function OpeningSequence() {
       window.clearTimeout(t2);
       window.clearTimeout(t3);
     };
-  }, [introActive, dismissIntro, flyTo, setHighlightedEntityIds, setMode, setSelectedYear]);
+  }, [
+    introActive,
+    dismissIntro,
+    flyTo,
+    setHighlightedEntityIds,
+    setLayerNavOpen,
+    setMode,
+    setSelectedYear,
+  ]);
 
   if (!introActive) return null;
 
-  const handleSkip = () => {
+  const handleSee1905 = () => {
     setSelectedYear(1905);
     setMode("archive");
+    setLayerNavOpen(false);
+    flyTo({ lon: -96.7988, lat: 32.7802, zoom: 16.2 });
+    dismissIntro();
+  };
+
+  const handleOpenStory = () => {
+    const currentDataset = useExplorerStore.getState().dataset;
+    const oriental = currentDataset?.structures.find(
+      (s) => s.status === "vanished" && s.name.toLowerCase().includes("oriental"),
+    );
+    setSelectedYear(1905);
+    setMode("archive");
+    setLayerNavOpen(false);
+    if (oriental) {
+      selectStructure(oriental.id, { openDossier: true, fly: true });
+    }
     dismissIntro();
   };
 
@@ -98,7 +125,7 @@ export function OpeningSequence() {
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
           <Compass size={15} style={{ color: "var(--accent-evidence)" }} aria-hidden="true" />
           <span className="ge-label-kicker" style={{ color: "var(--accent-evidence)" }}>
-            Ghost Earth · Archival Spatial Instrument
+            Ghost Earth · Dallas
           </span>
         </div>
 
@@ -106,15 +133,15 @@ export function OpeningSequence() {
           className="ge-serif"
           style={{ fontSize: "1.75rem", lineHeight: 1.12, color: "var(--parchment)", marginBottom: 8 }}
         >
-          Dallas — The City Beneath the City
+          The city beneath the city
         </h1>
 
         <p style={{ fontSize: "0.84rem", color: "var(--text-secondary)", lineHeight: 1.55 }}>
           {phase === 0
-            ? "Positioning over contemporary Downtown Dallas along Main, Elm, and Commerce Streets…"
+            ? "Downtown Dallas, along Main, Elm, and Commerce — today."
             : phase === 1
-              ? "Draping georeferenced 1905 Sanborn Fire Insurance Survey plates over the historic core…"
-              : "Surfacing verified vanished landmarks — open Reconstruction for pitched schematic 3D massing from documented story counts."}
+              ? "1905: five fire-insurance sheets of this corner. Beyond their edges, that year was not mapped — not demolished."
+              : "One story: the Oriental Hotel (1893–1924). Open it, or keep exploring the years that actually have coverage."}
         </p>
 
         <div
@@ -129,21 +156,35 @@ export function OpeningSequence() {
           }}
         >
           <span className="ge-mono" style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>
-            {phase === 0
-              ? "2026 BASELINE"
-              : phase === 1
-                ? "1905 SANBORN SURVEY"
-                : "ARCHIVE · 3D READY"}
+            {phase === 0 ? "TODAY" : phase === 1 ? "1905" : "ONE STORY"}
           </span>
 
-          <InstrumentButton
-            variant="primary"
-            onClick={handleSkip}
-            data-testid="skip-intro-button"
-          >
-            <span>Skip intro</span>
-            <ArrowRight size={13} aria-hidden="true" />
-          </InstrumentButton>
+          <div style={{ display: "flex", gap: 8 }}>
+            {phase < 2 ? (
+              <InstrumentButton
+                variant="primary"
+                onClick={handleSee1905}
+                data-testid="skip-intro-button"
+              >
+                <span>See 1905</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </InstrumentButton>
+            ) : (
+              <>
+                <InstrumentButton onClick={handleSee1905} data-testid="skip-intro-button">
+                  <span>Keep exploring</span>
+                </InstrumentButton>
+                <InstrumentButton
+                  variant="primary"
+                  onClick={handleOpenStory}
+                  data-testid="intro-open-story"
+                >
+                  <span>Open the story</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </InstrumentButton>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>

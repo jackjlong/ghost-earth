@@ -234,7 +234,8 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
   error: null,
 
   mode: initialUrl.mode ?? "archive",
-  selectedYear: initialUrl.year ?? 1958,
+  // First paint is today’s city; 1958 remains the widest historical sheet once the visitor travels.
+  selectedYear: initialUrl.year ?? 2026,
   comparisonYear: initialUrl.compareYear ?? 2026,
   splitPosition: 0.5,
   splitOrientation: "vertical",
