@@ -595,6 +595,14 @@ a:hover {
   font-weight: 600;
 }
 
+.ge-epoch-tick--baseline {
+  border-color: rgba(232, 220, 196, 0.7);
+}
+
+.ge-epoch-tick--baseline .ge-epoch-tick-label {
+  letter-spacing: 0.02em;
+}
+
 .ge-event-tick {
   position: absolute;
   top: -6px;
