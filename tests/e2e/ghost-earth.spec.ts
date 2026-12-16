@@ -123,25 +123,21 @@ async function probeReconstructionMap(page: Page): Promise<{
             }
           };
 
+          // Painted features only — never treat layer visibility as a stand-in for massing.
           const structureExtrusionIds = [
             "ge-structures-extrusion-documented",
             "ge-structures-extrusion-estimated",
             "ge-structures-extrusion-illustrative",
             "ge-structures-extrusion-unknown",
-          ].filter((id) => Boolean(map.getLayer(id)));
-
+          ];
           let extrusionCount = 0;
           for (const id of structureExtrusionIds) {
-            if (layoutVis(id) === "none") continue;
+            if (!map.getLayer(id)) continue;
             try {
               extrusionCount += map.queryRenderedFeatures({ layers: [id] }).length;
             } catch {
               // layer may not be queryable mid-transition
             }
-          }
-          // If features have not painted yet, visible structure extrusion layers still count.
-          if (extrusionCount === 0) {
-            extrusionCount = structureExtrusionIds.filter((id) => layoutVis(id) !== "none").length;
           }
 
           return {
@@ -401,16 +397,16 @@ test.describe("Ghost Earth — Dallas E2E Verification Suite", () => {
       /Pitched limestone massing|documented|estimated|illustrative|no invented buildings/i,
     );
 
-    // Fail if reconstruction falls flat: pitch floor, no OFM/outline fills, extrusions present.
+    // Fail if reconstruction falls flat: pitch floor + painted extrusions (not merely visible layers).
     await expect
       .poll(
         async () => {
           const live = await probeReconstructionMap(page);
-          return live.pitch;
+          return live.pitch >= 50 && live.extrusionCount > 0;
         },
         { timeout: 12_000 },
       )
-      .toBeGreaterThanOrEqual(50);
+      .toBe(true);
     const probe = await probeReconstructionMap(page);
     expect(probe.error, `reconstruction map probe failed: ${probe.error}`).toBeUndefined();
     expect(probe.pitch).toBeGreaterThanOrEqual(50);
