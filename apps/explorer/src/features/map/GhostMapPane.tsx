@@ -5,9 +5,11 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { BBox, GhostEarthDataset, LonLat } from "@ghost-earth/domain";
 import type { CameraTarget, ExplorerMode } from "../../state/explorerStore";
 import {
-  createGhostEarthBasemapStyle,
+  createOfflineDraftingBasemapStyle,
   DALLAS_STREET_CORRIDORS,
+  OPENFREEMAP_DARK_STYLE_URL,
 } from "./basemapStyle";
+import type { StyleSpecification } from "maplibre-gl";
 import { registerArchivalHatchPatterns } from "./hatchPatterns";
 import {
   buildContemporaryContextGeoJSON,
@@ -818,9 +820,13 @@ export function GhostMapPane({
       ? Math.max(initialZoom, RECONSTRUCTION_MIN_ZOOM)
       : initialZoom;
 
+    const bootStyle: string | StyleSpecification = includeOnlineTiles
+      ? OPENFREEMAP_DARK_STYLE_URL
+      : createOfflineDraftingBasemapStyle();
+
     const map = new maplibregl.Map({
       container,
-      style: createGhostEarthBasemapStyle(includeOnlineTiles),
+      style: bootStyle,
       center: initialCenter,
       zoom: bootZoom,
       minZoom: 10.2,
@@ -835,13 +841,14 @@ export function GhostMapPane({
 
     mapRef.current = map;
     const streetMarkers: maplibregl.Marker[] = [];
+    let fellBackOffline = false;
 
     // Attribution must remain visible on every pane that draws online tiles (licensing).
     map.addControl(
       new maplibregl.AttributionControl({
         compact: false,
         customAttribution:
-          'Ghost Earth Dallas · UT GeoData · SMU Libraries · <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener noreferrer">USGS</a> · local street corridors',
+          'Ghost Earth Dallas · UT GeoData · SMU Libraries · <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
       }),
       "bottom-right",
     );
@@ -849,7 +856,39 @@ export function GhostMapPane({
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     }
 
+    const installUsgsImageryUnderlay = () => {
+      if (!includeOnlineTiles || map.getSource("ge-usgs-imagery")) return;
+      map.addSource("ge-usgs-imagery", {
+        type: "raster",
+        tiles: [
+          "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+        ],
+        tileSize: 256,
+        attribution:
+          "USDA, USGS The National Map: Orthoimagery. Data refreshed June, 2024.v1.2",
+        maxzoom: 16,
+      });
+      const style = map.getStyle();
+      const beforeId = style?.layers?.find(
+        (layer) => layer.type !== "background" && layer.id !== "background",
+      )?.id;
+      map.addLayer(
+        {
+          id: "ge-usgs-imagery-layer",
+          type: "raster",
+          source: "ge-usgs-imagery",
+          paint: {
+            "raster-opacity": 0.82,
+            "raster-saturation": -0.1,
+            "raster-contrast": 0.04,
+          },
+        },
+        beforeId,
+      );
+    };
+
     const setupAfterStyleLoad = () => {
+      installUsgsImageryUnderlay();
       registerArchivalHatchPatterns(map);
       installOverlayLayers(map);
       mountedSheetIds.clear();
@@ -859,8 +898,8 @@ export function GhostMapPane({
     map.on("load", () => {
       setupAfterStyleLoad();
 
-      // Add subtle etched street labels on primary pane (zero external glyph server dependency)
-      if (isPrimary) {
+      // Downtown etched labels remain useful when OpenFreeMap labels thin out.
+      if (isPrimary && !includeOnlineTiles) {
         for (const corridor of DALLAS_STREET_CORRIDORS) {
           const wrapper = document.createElement("div");
           wrapper.style.pointerEvents = "none";
@@ -900,8 +939,21 @@ export function GhostMapPane({
       onMapReady?.(map);
     });
 
-    map.on("error", () => {
-      // Swallow transient tile/image fetch errors gracefully so offline/sandboxed mode never crashes
+    map.on("error", (event) => {
+      // If the OpenFreeMap style URL fails entirely, fall back once to local drafting.
+      const err = event?.error as { status?: number; message?: string } | undefined;
+      const msg = `${err?.message ?? ""} ${String(event?.error ?? "")}`.toLowerCase();
+      if (
+        includeOnlineTiles &&
+        !fellBackOffline &&
+        (msg.includes("openfreemap") || msg.includes("failed to fetch") || err?.status === 0)
+      ) {
+        fellBackOffline = true;
+        map.once("style.load", () => {
+          setupAfterStyleLoad();
+        });
+        map.setStyle(createOfflineDraftingBasemapStyle() as StyleSpecification);
+      }
     });
 
     map.on("moveend", () => {
