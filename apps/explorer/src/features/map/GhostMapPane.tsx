@@ -23,7 +23,10 @@ import {
   buildXRayOverlayGeoJSON,
   getActiveEpochSheets,
 } from "./mapDataBuilders";
-import { resolveReconstructionVisibility } from "./reconstructionVisibility";
+import {
+  resolveBaselineYear,
+  resolveReconstructionVisibility,
+} from "./reconstructionVisibility";
 
 export interface HoverTooltipData {
   x: number;
@@ -1410,10 +1413,7 @@ export function GhostMapPane({
     const isRecon = mode === "reconstruction";
     const isGhost = mode === "ghost";
     const epochs = dataset?.epochs ?? [];
-    const baselineYear =
-      epochs.find((e) => e.isBaseline)?.year ??
-      [...epochs].sort((a, b) => b.year - a.year)[0]?.year ??
-      2026;
+    const baselineYear = resolveBaselineYear(epochs);
     const visibility = resolveReconstructionVisibility({
       mode,
       year,

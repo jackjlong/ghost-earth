@@ -13,6 +13,17 @@ export interface ReconstructionVisibility {
   showContemporaryContext: boolean;
 }
 
+/** Present-day baseline from epochs (`isBaseline`) or latest year; default 2026. */
+export function resolveBaselineYear(
+  epochs: readonly { year: number; isBaseline?: boolean }[],
+): number {
+  return (
+    epochs.find((e) => e.isBaseline)?.year ??
+    [...epochs].sort((a, b) => b.year - a.year)[0]?.year ??
+    2026
+  );
+}
+
 export function resolveReconstructionVisibility(
   input: ReconstructionVisibilityInput,
 ): ReconstructionVisibility {
