@@ -72,3 +72,7 @@ npm run validate:data
 - CARTO dark reference tiles are off by default. Their public `dark_nolabels` endpoint currently stamps “API KEY REQUIRED” on every tile.
 - Scrubbing to a year between surveys, such as 1908, keeps the 1905 observation and says so.
 - Reconstruction massing is schematic. Every structure carries a `heightDerivationNote`, and the 3D view says the massing is not a measured model.
+
+## 3D Reconstruction
+
+Open **Reconstruction** (or deep-link `?mode=reconstruction`). The map pitches and extrudes active structures from `estimatedHeightMeters`, with an on-map schematic-massing disclosure.
