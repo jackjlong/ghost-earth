@@ -2114,46 +2114,46 @@
       "source_tif": "data/raw/usgs_topo/TX_Dallas_122222_1958_24000_geo.tif",
       "output_webp": "/imagery/maps/dallas_1958_usgs_24k.webp",
       "local_file": "public/imagery/maps/dallas_1958_usgs_24k.webp",
-      "bytes": 739914,
-      "width_px": 1800,
-      "height_px": 1318,
+      "bytes": 2667046,
+      "width_px": 3026,
+      "height_px": 3600,
       "crs": "EPSG:3857",
       "bounds_3857": [
-        -10777285.181659987,
-        3865212.1262453166,
-        -10774390.874899363,
-        3867330.6156002353
+        -10782405.878236478,
+        3861505.6860587834,
+        -10770160.734249217,
+        3876073.416181565
       ],
       "transform_3857": [
-        1.607948200346695,
+        4.046643749920938,
         0.0,
-        -10777285.181659987,
+        -10782405.878236478,
         0.0,
-        -1.6073515591189005,
-        3867330.6156002353
+        -4.046591700772599,
+        3876073.416181565
       ],
       "bounds": [
-        -96.814,
-        32.773,
-        -96.788,
-        32.789
+        -96.86,
+        32.745,
+        -96.75,
+        32.855
       ],
       "cornerCoordinates": [
         [
-          -96.814,
-          32.789
+          -96.86,
+          32.855
         ],
         [
-          -96.788,
-          32.789
+          -96.75,
+          32.855
         ],
         [
-          -96.788,
-          32.773
+          -96.75,
+          32.745
         ],
         [
-          -96.814,
-          32.773
+          -96.86,
+          32.745
         ]
       ],
       "coveragePolygon": {
@@ -2161,29 +2161,29 @@
         "coordinates": [
           [
             [
-              -96.814,
-              32.789
+              -96.86,
+              32.855
             ],
             [
-              -96.788,
-              32.789
+              -96.75,
+              32.855
             ],
             [
-              -96.788,
-              32.773
+              -96.75,
+              32.745
             ],
             [
-              -96.814,
-              32.773
+              -96.86,
+              32.745
             ],
             [
-              -96.814,
-              32.789
+              -96.86,
+              32.855
             ]
           ]
         ]
       },
-      "coverageAreaM2": 4323113.4,
+      "coverageAreaM2": 125717492.5,
       "scaleLabel": "1:24,000 (USGS 7.5-Minute Topographic Quadrangle, 1958 base / photorevised 1981 \u2014 infrastructure & regional reference only, not for building footprint extraction)",
       "georef_audit": {
         "method": "native_georeferenced",
@@ -2193,72 +2193,72 @@
           {
             "id": "gcp-dallas_1958_usgs_24k-01",
             "label": "Brians Walk & Ross Avenue",
-            "pixelX": 559.58,
-            "pixelY": 604.25,
+            "pixelX": 1487.77,
+            "pixelY": 2400.55,
             "lon": -96.8059172,
             "lat": 32.781665
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-02",
-            "label": "Saint Louis Street & South Harwood Street",
-            "pixelX": 1678.1,
-            "pixelY": 1024.74,
-            "lon": -96.7897608,
-            "lat": 32.7765603
+            "label": "Gaston Avenue & Pacific Avenue",
+            "pixelX": 1979.91,
+            "pixelY": 2281.5,
+            "lon": -96.7880272,
+            "lat": 32.7853033
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-03",
-            "label": "Bryan Street & Leonard Street",
-            "pixelX": 1402.19,
-            "pixelY": 144.88,
-            "lon": -96.7937462,
-            "lat": 32.7872413
+            "label": "Evergreen Street & Young Street",
+            "pixelX": 1788.28,
+            "pixelY": 2511.77,
+            "lon": -96.7949932,
+            "lat": 32.7782657
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-04",
-            "label": "Commerce Street & North Industrial Boulevard",
-            "pixelX": 52.84,
-            "pixelY": 998.78,
-            "lon": -96.8132368,
-            "lat": 32.7768755
+            "label": "North Olive Street & Ross Avenue",
+            "pixelX": 1695.7,
+            "pixelY": 2203.42,
+            "lon": -96.7983587,
+            "lat": 32.7876893
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-05",
-            "label": "South Akard Street & Young Street",
-            "pixelX": 1064.01,
-            "pixelY": 961.76,
-            "lon": -96.798631,
-            "lat": 32.7773249
+            "label": "Commerce Street & South Industrial Boulevard",
+            "pixelX": 1280.98,
+            "pixelY": 2558.6,
+            "lon": -96.8134343,
+            "lat": 32.7768344
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-06",
-            "label": "North Ervay Street & San Jacinto Street",
-            "pixelX": 941.64,
-            "pixelY": 328.22,
-            "lon": -96.8003985,
-            "lat": 32.7850158
+            "label": "South Griffin Street & Young Street",
+            "pixelX": 1591.31,
+            "pixelY": 2560.28,
+            "lon": -96.8021534,
+            "lat": 32.7767831
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-07",
-            "label": "South Record Street & Young Street",
-            "pixelX": 547.03,
-            "pixelY": 1068.36,
-            "lon": -96.8060985,
-            "lat": 32.7760307
+            "label": "North Olive Street & Pacific Avenue",
+            "pixelX": 1826.79,
+            "pixelY": 2343.27,
+            "lon": -96.7935931,
+            "lat": 32.7834154
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-08",
-            "label": "Main Street & North Harwood Street",
-            "pixelX": 1374.58,
-            "pixelY": 600.38,
-            "lon": -96.794145,
-            "lat": 32.781712
+            "label": "North Akard Street & Pacific Avenue",
+            "pixelX": 1651.48,
+            "pixelY": 2388.01,
+            "lon": -96.799966,
+            "lat": 32.7820483
           }
         ],
         "rmsErrorMeters": null,
         "maxResidualMeters": null,
         "estimatedUncertaintyMeters": 12.2,
-        "notes": "Reprojected from native USGS NAD27 Polyconic GeoTIFF to EPSG:3857 and cropped to the Downtown Dallas study area. Collar states '1958, Photorevised 1981' (1952\u20131958 topographic base with purple photorevision overprint compiled from 1978 aerial imagery, edited 1981). 1:24,000 U.S. National Map Accuracy Standard (<= 12.2 m at 90% confidence). Used strictly for arterial, railway, and Trinity Floodway infrastructure reference \u2014 NOT building footprints."
+        "notes": "Reprojected from native USGS NAD27 Polyconic GeoTIFF to EPSG:3857 and cropped to a city-scale central Dallas extent (WGS84 approx. \u221296.86..\u221296.75, 32.745..32.855) inside the full Dallas 7.5\u2032 quadrangle. Collar states '1958, Photorevised 1981' (1952\u20131958 topographic base with purple photorevision overprint compiled from 1978 aerial imagery, edited 1981). 1:24,000 U.S. National Map Accuracy Standard (<= 12.2 m at 90% confidence). Used strictly for arterial, railway, neighborhood street pattern, and Trinity Floodway infrastructure reference \u2014 NOT building footprints."
       }
     }
   }

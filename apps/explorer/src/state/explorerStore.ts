@@ -234,7 +234,7 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
   error: null,
 
   mode: initialUrl.mode ?? "archive",
-  selectedYear: initialUrl.year ?? 1905,
+  selectedYear: initialUrl.year ?? 1958,
   comparisonYear: initialUrl.compareYear ?? 2026,
   splitPosition: 0.5,
   splitOrientation: "vertical",
@@ -490,6 +490,10 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
     set((state) => ({
       mode,
       showCoverageMask: mode === "change" ? true : state.showCoverageMask,
+      // Discover emphasizes vanished footprints + archival photographs.
+      showGhostFootprints: mode === "ghost" ? true : state.showGhostFootprints,
+      showPhotographs: mode === "ghost" ? true : state.showPhotographs,
+      showInfrastructure: mode === "ghost" ? true : state.showInfrastructure,
     }));
     get().syncToUrl();
   },

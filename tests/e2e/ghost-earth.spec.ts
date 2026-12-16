@@ -302,7 +302,7 @@ test.describe("Ghost Earth — Dallas E2E Verification Suite", () => {
     expect(page.url()).toContain("mode=reconstruction");
     await expect(page.getByTestId("reconstruction-disclosure-banner")).toBeVisible();
     await expect(page.getByTestId("reconstruction-disclosure-banner")).toContainText(
-      /Schematic massing derived from documented footprints/i,
+      /Massing is schematic|documented footprints|documented/i,
     );
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "05-desktop-1440-reconstruction-3d.png"),

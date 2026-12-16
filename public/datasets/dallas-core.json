@@ -9,17 +9,23 @@
     "country": "United States",
     "crs": "EPSG:4326",
     "centroid": [
-      -96.8005,
-      32.7805
+      -96.805,
+      32.8
     ],
     "bbox": [
+      -96.86,
+      32.745,
+      -96.75,
+      32.855
+    ],
+    "downtownStudyBbox": [
       -96.822,
       32.768,
       -96.782,
       32.793
     ],
-    "studyAreaDescription": "Downtown Dallas core bounded by the Trinity River Floodway and Houston Street on the west, Pacific Avenue and Ross Avenue on the north, the former H&TC Railroad / Central Expressway corridor on the east, and Young Street / Union Station on the south.",
-    "defaultYear": 1905,
+    "studyAreaDescription": "City-scale exploration uses the 1958 USGS Dallas 7.5\u2032 quadrangle crop (approx. \u221296.86..\u221296.75, 32.745..32.855) for mid-century streets and infrastructure. Sanborn plates and Fairchild/USDA aerials remain denser over the downtown research core (Trinity Floodway / Houston Street west, Ross Avenue north, former H&TC / Central Expressway east, Young Street / Union Station south). Outside a coverage polygon the map is unobserved, not demolished.",
+    "defaultYear": 1958,
     "historicalCorridors": [
       "Elm Street / Theater Row",
       "Main Street Commercial Spine",
@@ -3213,30 +3219,30 @@
       "sheetNumber": "TX_Dallas_122222",
       "imageUrl": "/imagery/maps/dallas_1958_usgs_24k.webp",
       "thumbnailUrl": "/imagery/maps/dallas_1958_usgs_24k.webp",
-      "imageWidthPx": 1800,
-      "imageHeightPx": 1318,
+      "imageWidthPx": 3026,
+      "imageHeightPx": 3600,
       "bounds": [
-        -96.814,
-        32.773,
-        -96.788,
-        32.789
+        -96.86,
+        32.745,
+        -96.75,
+        32.855
       ],
       "cornerCoordinates": [
         [
-          -96.814,
-          32.789
+          -96.86,
+          32.855
         ],
         [
-          -96.788,
-          32.789
+          -96.75,
+          32.855
         ],
         [
-          -96.788,
-          32.773
+          -96.75,
+          32.745
         ],
         [
-          -96.814,
-          32.773
+          -96.86,
+          32.745
         ]
       ],
       "coveragePolygon": {
@@ -3244,24 +3250,24 @@
         "coordinates": [
           [
             [
-              -96.814,
-              32.789
+              -96.86,
+              32.855
             ],
             [
-              -96.788,
-              32.789
+              -96.75,
+              32.855
             ],
             [
-              -96.788,
-              32.773
+              -96.75,
+              32.745
             ],
             [
-              -96.814,
-              32.773
+              -96.86,
+              32.745
             ],
             [
-              -96.814,
-              32.789
+              -96.86,
+              32.855
             ]
           ]
         ]
@@ -3274,66 +3280,66 @@
           {
             "id": "gcp-dallas_1958_usgs_24k-01",
             "label": "Brians Walk & Ross Avenue",
-            "pixelX": 559.58,
-            "pixelY": 604.25,
+            "pixelX": 1487.77,
+            "pixelY": 2400.55,
             "lon": -96.8059172,
             "lat": 32.781665
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-02",
-            "label": "Saint Louis Street & South Harwood Street",
-            "pixelX": 1678.1,
-            "pixelY": 1024.74,
-            "lon": -96.7897608,
-            "lat": 32.7765603
+            "label": "Gaston Avenue & Pacific Avenue",
+            "pixelX": 1979.91,
+            "pixelY": 2281.5,
+            "lon": -96.7880272,
+            "lat": 32.7853033
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-03",
-            "label": "Bryan Street & Leonard Street",
-            "pixelX": 1402.19,
-            "pixelY": 144.88,
-            "lon": -96.7937462,
-            "lat": 32.7872413
+            "label": "Evergreen Street & Young Street",
+            "pixelX": 1788.28,
+            "pixelY": 2511.77,
+            "lon": -96.7949932,
+            "lat": 32.7782657
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-04",
-            "label": "Commerce Street & North Industrial Boulevard",
-            "pixelX": 52.84,
-            "pixelY": 998.78,
-            "lon": -96.8132368,
-            "lat": 32.7768755
+            "label": "North Olive Street & Ross Avenue",
+            "pixelX": 1695.7,
+            "pixelY": 2203.42,
+            "lon": -96.7983587,
+            "lat": 32.7876893
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-05",
-            "label": "South Akard Street & Young Street",
-            "pixelX": 1064.01,
-            "pixelY": 961.76,
-            "lon": -96.798631,
-            "lat": 32.7773249
+            "label": "Commerce Street & South Industrial Boulevard",
+            "pixelX": 1280.98,
+            "pixelY": 2558.6,
+            "lon": -96.8134343,
+            "lat": 32.7768344
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-06",
-            "label": "North Ervay Street & San Jacinto Street",
-            "pixelX": 941.64,
-            "pixelY": 328.22,
-            "lon": -96.8003985,
-            "lat": 32.7850158
+            "label": "South Griffin Street & Young Street",
+            "pixelX": 1591.31,
+            "pixelY": 2560.28,
+            "lon": -96.8021534,
+            "lat": 32.7767831
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-07",
-            "label": "South Record Street & Young Street",
-            "pixelX": 547.03,
-            "pixelY": 1068.36,
-            "lon": -96.8060985,
-            "lat": 32.7760307
+            "label": "North Olive Street & Pacific Avenue",
+            "pixelX": 1826.79,
+            "pixelY": 2343.27,
+            "lon": -96.7935931,
+            "lat": 32.7834154
           },
           {
             "id": "gcp-dallas_1958_usgs_24k-08",
-            "label": "Main Street & North Harwood Street",
-            "pixelX": 1374.58,
-            "pixelY": 600.38,
-            "lon": -96.794145,
-            "lat": 32.781712
+            "label": "North Akard Street & Pacific Avenue",
+            "pixelX": 1651.48,
+            "pixelY": 2388.01,
+            "lon": -96.799966,
+            "lat": 32.7820483
           }
         ],
         "rmsErrorMeters": null,
@@ -3341,7 +3347,7 @@
         "estimatedUncertaintyMeters": 12.2,
         "georeferencedBy": "USGS Historical Topographic Map Collection (reprojected NAD27 Polyconic -> EPSG:3857)",
         "georeferencedAt": "2026-12-16T10:40:00Z",
-        "notes": "Reprojected from native USGS NAD27 Polyconic GeoTIFF to EPSG:3857 and cropped to the Downtown Dallas study area. Collar states '1958, Photorevised 1981' (1952\u20131958 topographic base with purple photorevision overprint compiled from 1978 aerial imagery, edited 1981). 1:24,000 U.S. National Map Accuracy Standard (<= 12.2 m at 90% confidence). Used strictly for arterial, railway, and Trinity Floodway infrastructure reference \u2014 NOT building footprints."
+        "notes": "Reprojected from native USGS NAD27 Polyconic GeoTIFF to EPSG:3857 and cropped to a city-scale central Dallas extent (WGS84 approx. \u221296.86..\u221296.75, 32.745..32.855) inside the full Dallas 7.5\u2032 quadrangle. Collar states '1958, Photorevised 1981' (1952\u20131958 topographic base with purple photorevision overprint compiled from 1978 aerial imagery, edited 1981). 1:24,000 U.S. National Map Accuracy Standard (<= 12.2 m at 90% confidence). Used strictly for arterial, railway, neighborhood street pattern, and Trinity Floodway infrastructure reference \u2014 NOT building footprints."
       },
       "scaleLabel": "1:24,000 (USGS 7.5-Minute Topographic Quadrangle, 1958 base / photorevised 1981 \u2014 infrastructure & regional reference only, not for building footprint extraction)",
       "reviewStatus": "corroborated"
@@ -69932,8 +69938,8 @@
       ],
       "evidenceRegion": {
         "sheetId": "dallas_1958_usgs_24k",
-        "x": 1160,
-        "y": 526,
+        "x": 1618,
+        "y": 2261,
         "width": 360,
         "height": 360,
         "caption": "Statler Hilton Hotel (1956) on dallas_1958_usgs_24k"
@@ -70170,8 +70176,8 @@
       ],
       "evidenceRegion": {
         "sheetId": "dallas_1958_usgs_24k",
-        "x": 1360,
-        "y": 274,
+        "x": 1717,
+        "y": 2137,
         "width": 440,
         "height": 440,
         "caption": "Central Expressway replacing the H&TC rail alignment on 1958 USGS 1:24,000 quad"
@@ -73685,29 +73691,29 @@
         "coordinates": [
           [
             [
-              -96.814,
-              32.789
+              -96.86,
+              32.855
             ],
             [
-              -96.788,
-              32.789
+              -96.75,
+              32.855
             ],
             [
-              -96.788,
-              32.773
+              -96.75,
+              32.745
             ],
             [
-              -96.814,
-              32.773
+              -96.86,
+              32.745
             ],
             [
-              -96.814,
-              32.789
+              -96.86,
+              32.855
             ]
           ]
         ]
       },
-      "areaM2": 4323113.4,
+      "areaM2": 125717492.5,
       "notes": "1:24,000 regional topographic extent covering Central Expressway, Memorial Auditorium, Trinity Floodway, and downtown rail lines (not parcel-scale footprint mapping)."
     },
     {

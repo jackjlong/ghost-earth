@@ -18,7 +18,7 @@ Coverage is the set of ground that a given epoch actually observed. I do not rea
 
 1892 is two downtown plates (sheets 7 and 16), not a citywide mosaic. 1905 and 1921 are five plates each, concentrated on the Main–Elm–Commerce core, the courthouse, and the south side of downtown toward Young Street. 1930, 1945, and 1958 are single frames that cover a wider downtown extent at coarser scale. 2026 is the contemporary OpenStreetMap survey of the study box.
 
-The study box on the city record is longitude −96.822 to −96.782 and latitude 32.768 to 32.793. The default year is 1905.
+The downtown research core remains longitude −96.822 to −96.782 and latitude 32.768 to 32.793 (`city.downtownStudyBbox`). The published city exploration bbox is the 1958 USGS crop: longitude −96.86 to −96.75 and latitude 32.745 to 32.855 (~126 km²). The default year is 1958 so the first view opens on city-scale topographic coverage rather than a single Sanborn plate.
 
 ## What I checked after publication
 

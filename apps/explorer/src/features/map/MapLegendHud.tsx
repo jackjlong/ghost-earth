@@ -110,12 +110,14 @@ export function MapLegendHud({
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
               <span className="ge-label-kicker" style={{ color: "var(--parchment)" }}>
                 {mode === "archive"
-                  ? "Archival Overlay Legend"
+                  ? "Explore"
                   : mode === "split"
-                    ? "Time Split Comparison"
+                    ? "Compare periods"
                     : mode === "reconstruction"
-                      ? "3D Schematic Massing"
-                      : "Ghost Structures Legend"}
+                      ? "3D · documented / estimated / illustrative"
+                      : mode === "ghost"
+                        ? "Discover"
+                        : "Map legend"}
               </span>
               {mode !== "reconstruction" && activeSheetCount > 0 ? (
                 <span
@@ -169,7 +171,15 @@ export function MapLegendHud({
                     style={{ background: "rgba(60, 71, 65, 0.85)", borderColor: "#3c4741" }}
                     aria-hidden="true"
                   />
-                  <span>Unknown height</span>
+                  <span>Documented footprint / unknown height</span>
+                </div>
+                <div className="ge-legend-row">
+                  <span
+                    className="ge-swatch"
+                    style={{ background: "rgba(138, 122, 92, 0.85)", borderColor: "#8a7a5c" }}
+                    aria-hidden="true"
+                  />
+                  <span>Illustrative height</span>
                 </div>
                 {showInfrastructure ? (
                   <div className="ge-legend-row" style={{ gridColumn: "1 / -1" }}>

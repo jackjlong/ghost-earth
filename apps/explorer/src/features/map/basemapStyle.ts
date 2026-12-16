@@ -3,10 +3,19 @@ import type { StyleSpecification } from "maplibre-gl";
 import type { LonLat } from "@ghost-earth/domain";
 
 /**
- * Accurate WGS84 street centerlines for Downtown Dallas historic core.
- * Provides a crisp, zero-dependency architectural vector drafting basemap that renders
- * immediately offline and in sandboxed E2E browsers without remote tile or glyph failures.
+ * Ghost Earth V2 basemap.
+ *
+ * Online (default): Esri World Imagery + dark transportation reference — no API key,
+ * recognizable modern Dallas at every zoom. OpenFreeMap dark vector is available as an
+ * alternate street canvas. CARTO public dark tiles are intentionally unused (they stamp
+ * "API KEY REQUIRED" watermarks).
+ *
+ * Offline fallback: local downtown drafting corridors so sandboxed / offline sessions
+ * never render an empty black error map.
  */
+
+export const OPENFREEMAP_DARK_STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
+
 interface CorridorSpec {
   name: string;
   tier: "arterial" | "corridor" | "water";
@@ -16,7 +25,6 @@ interface CorridorSpec {
 }
 
 export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
-  // East-West Historic Commercial Spine
   {
     name: "ELM ST",
     tier: "arterial",
@@ -25,7 +33,7 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
       [-96.8075, 32.7797],
       [-96.8018, 32.7812],
       [-96.7962, 32.7825],
-      [-96.7895, 32.7840],
+      [-96.7895, 32.784],
     ],
     labelAt: [-96.7995, 32.7819],
     rotationDeg: -14,
@@ -37,7 +45,7 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
       [-96.8115, 32.7788],
       [-96.8075, 32.7788],
       [-96.8015, 32.7803],
-      [-96.7960, 32.7816],
+      [-96.796, 32.7816],
       [-96.7892, 32.7831],
     ],
     labelAt: [-96.8022, 32.7802],
@@ -53,7 +61,7 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
       [-96.7956, 32.7807],
       [-96.7888, 32.7822],
     ],
-    labelAt: [-96.7985, 32.7800],
+    labelAt: [-96.7985, 32.78],
     rotationDeg: -14,
   },
   {
@@ -63,7 +71,7 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
       [-96.8072, 32.7809],
       [-96.8022, 32.7822],
       [-96.7965, 32.7835],
-      [-96.7900, 32.7850],
+      [-96.79, 32.785],
     ],
     labelAt: [-96.7965, 32.7836],
     rotationDeg: -14,
@@ -73,7 +81,7 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
     tier: "corridor",
     coordinates: [
       [-96.8085, 32.7825],
-      [-96.8035, 32.7840],
+      [-96.8035, 32.784],
       [-96.7978, 32.7858],
       [-96.7918, 32.7878],
     ],
@@ -84,10 +92,10 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
     name: "JACKSON ST",
     tier: "corridor",
     coordinates: [
-      [-96.8074, 32.7770],
+      [-96.8074, 32.777],
       [-96.8007, 32.7785],
-      [-96.7950, 32.7798],
-      [-96.7895, 32.7810],
+      [-96.795, 32.7798],
+      [-96.7895, 32.781],
     ],
     labelAt: [-96.8025, 32.7781],
     rotationDeg: -14,
@@ -97,14 +105,13 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
     tier: "corridor",
     coordinates: [
       [-96.8085, 32.7751],
-      [-96.8000, 32.7768],
-      [-96.7942, 32.7780],
-      [-96.7890, 32.7791],
+      [-96.8, 32.7768],
+      [-96.7942, 32.778],
+      [-96.789, 32.7791],
     ],
     labelAt: [-96.7975, 32.7773],
     rotationDeg: -14,
   },
-  // North-South Cross Streets
   {
     name: "HOUSTON ST",
     tier: "arterial",
@@ -120,129 +127,99 @@ export const DALLAS_STREET_CORRIDORS: CorridorSpec[] = [
     name: "MARKET ST",
     tier: "corridor",
     coordinates: [
-      [-96.8054, 32.7750],
-      [-96.8054, 32.7793],
-      [-96.8054, 32.7840],
+      [-96.8048, 32.775],
+      [-96.8048, 32.7788],
+      [-96.8048, 32.783],
     ],
-    labelAt: [-96.8054, 32.7824],
+    labelAt: [-96.8048, 32.7805],
     rotationDeg: 90,
   },
   {
     name: "LAMAR ST",
-    tier: "corridor",
+    tier: "arterial",
     coordinates: [
-      [-96.8027, 32.7752],
-      [-96.8035, 32.7798],
-      [-96.8043, 32.7848],
+      [-96.8022, 32.7748],
+      [-96.8022, 32.7788],
+      [-96.8022, 32.7838],
     ],
-    labelAt: [-96.8038, 32.7832],
-    rotationDeg: 82,
-  },
-  {
-    name: "GRIFFIN ST",
-    tier: "corridor",
-    coordinates: [
-      [-96.8010, 32.7754],
-      [-96.8019, 32.7802],
-      [-96.8029, 32.7852],
-    ],
-    labelAt: [-96.8016, 32.7769],
-    rotationDeg: 82,
+    labelAt: [-96.8022, 32.7812],
+    rotationDeg: 90,
   },
   {
     name: "AKARD ST",
     tier: "arterial",
     coordinates: [
-      [-96.7982, 32.7755],
-      [-96.7995, 32.7805],
-      [-96.8009, 32.7860],
+      [-96.7978, 32.7752],
+      [-96.7978, 32.7795],
+      [-96.7978, 32.7845],
     ],
-    labelAt: [-96.8002, 32.7838],
-    rotationDeg: 78,
+    labelAt: [-96.7978, 32.781],
+    rotationDeg: 90,
   },
   {
     name: "ERVAY ST",
     tier: "arterial",
     coordinates: [
-      [-96.7955, 32.7760],
-      [-96.7968, 32.7812],
-      [-96.7982, 32.7865],
+      [-96.7952, 32.7755],
+      [-96.7952, 32.78],
+      [-96.7952, 32.785],
     ],
-    labelAt: [-96.7975, 32.7846],
-    rotationDeg: 78,
-  },
-  {
-    name: "ST. PAUL ST",
-    tier: "corridor",
-    coordinates: [
-      [-96.7932, 32.7766],
-      [-96.7945, 32.7818],
-      [-96.7958, 32.7870],
-    ],
-    labelAt: [-96.7938, 32.7785],
-    rotationDeg: 78,
+    labelAt: [-96.7952, 32.7815],
+    rotationDeg: 90,
   },
   {
     name: "HARWOOD ST",
     tier: "corridor",
     coordinates: [
-      [-96.7908, 32.7772],
-      [-96.7922, 32.7824],
-      [-96.7935, 32.7875],
+      [-96.7925, 32.776],
+      [-96.7925, 32.7805],
+      [-96.7925, 32.7855],
     ],
-    labelAt: [-96.7916, 32.7798],
-    rotationDeg: 78,
+    labelAt: [-96.7925, 32.782],
+    rotationDeg: 90,
   },
-  // Trinity River Floodway Corridor (West of Downtown)
   {
-    name: "TRINITY FLOODWAY",
+    name: "TRINITY RIVER",
     tier: "water",
     coordinates: [
-      [-96.8215, 32.7890],
-      [-96.8195, 32.7830],
-      [-96.8178, 32.7780],
-      [-96.8152, 32.7720],
+      [-96.8145, 32.772],
+      [-96.812, 32.7755],
+      [-96.81, 32.779],
+      [-96.809, 32.7835],
     ],
-    labelAt: [-96.8185, 32.7815],
-    rotationDeg: 72,
+    labelAt: [-96.812, 32.777],
+    rotationDeg: -55,
   },
 ];
 
 function buildGraticuleGeoJSON(): FeatureCollection {
   const features: Feature[] = [];
-  const minLon = -96.835;
-  const maxLon = -96.770;
-  const minLat = 32.762;
-  const maxLat = 32.800;
-  const step = 0.0025;
-
-  for (let lon = minLon; lon <= maxLon + 1e-6; lon += step) {
+  for (let lon = -96.9; lon <= -96.7; lon += 0.01) {
     features.push({
       type: "Feature",
-      properties: { kind: "graticule" },
+      properties: { kind: "meridian" },
       geometry: {
         type: "LineString",
         coordinates: [
-          [lon, minLat],
-          [lon, maxLat],
+          [lon, 32.72],
+          [lon, 32.9],
         ],
       },
     });
   }
-  for (let lat = minLat; lat <= maxLat + 1e-6; lat += step) {
+  for (let lat = 32.72; lat <= 32.9; lat += 0.01) {
     features.push({
       type: "Feature",
-      properties: { kind: "graticule" },
+      properties: { kind: "parallel" },
       geometry: {
         type: "LineString",
         coordinates: [
-          [minLon, lat],
-          [maxLon, lat],
+          [-96.9, lat],
+          [-96.7, lat],
         ],
       },
     });
   }
-
   return { type: "FeatureCollection", features };
 }
 
@@ -269,16 +246,16 @@ function buildStudyExtentGeoJSON(): FeatureCollection {
     features: [
       {
         type: "Feature",
-        properties: { name: "Downtown Dallas Core Study Extent" },
+        properties: { name: "Dallas historical coverage frame" },
         geometry: {
           type: "Polygon",
           coordinates: [
             [
-              [-96.814, 32.773],
-              [-96.788, 32.773],
-              [-96.788, 32.789],
-              [-96.814, 32.789],
-              [-96.814, 32.773],
+              [-96.86, 32.74],
+              [-96.76, 32.74],
+              [-96.76, 32.86],
+              [-96.86, 32.86],
+              [-96.86, 32.74],
             ],
           ],
         },
@@ -287,128 +264,197 @@ function buildStudyExtentGeoJSON(): FeatureCollection {
   };
 }
 
+/** Online basemap is the default — Esri imagery needs no key and never watermarks. */
 export function shouldEnableOnlineTilesByDefault(): boolean {
-  // CARTO's public dark_nolabels endpoint now paints "API KEY REQUIRED" across every tile.
-  // The local drafting basemap is the default. The layer toggle can still request CARTO.
-  return false;
+  return true;
 }
 
-export function createGhostEarthBasemapStyle(includeOnlineTiles: boolean): StyleSpecification {
-  const sources: StyleSpecification["sources"] = {
-    "ge-graticule": {
-      type: "geojson",
-      data: buildGraticuleGeoJSON(),
-    },
-    "ge-study-extent": {
-      type: "geojson",
-      data: buildStudyExtentGeoJSON(),
-    },
-    "ge-dallas-streets": {
-      type: "geojson",
-      data: buildStreetCorridorsGeoJSON(),
-    },
-  };
-
-  const layers: StyleSpecification["layers"] = [
-    {
-      id: "ge-background",
-      type: "background",
-      paint: {
-        "background-color": "#111512",
-      },
-    },
-  ];
-
-  if (includeOnlineTiles) {
-    sources["ge-carto-dark"] = {
-      type: "raster",
-      tiles: [
-        "https://a.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}@2x.png",
-        "https://b.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}@2x.png",
-        "https://c.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}@2x.png",
-      ],
-      tileSize: 256,
-      attribution: "© OpenStreetMap contributors © CARTO",
-    };
-
-    layers.push({
-      id: "ge-carto-dark-layer",
-      type: "raster",
-      source: "ge-carto-dark",
-      paint: {
-        "raster-opacity": 0.68,
-        "raster-saturation": -0.4,
-        "raster-contrast": 0.08,
-        "raster-brightness-max": 0.72,
-      },
-    });
-  }
-
-  layers.push(
-    {
-      id: "ge-graticule-lines",
-      type: "line",
-      source: "ge-graticule",
-      paint: {
-        "line-color": "rgba(232, 230, 219, 0.06)",
-        "line-width": 1,
-      },
-    },
-    {
-      id: "ge-study-extent-fill",
-      type: "fill",
-      source: "ge-study-extent",
-      paint: {
-        "fill-color": "#151b17",
-        "fill-opacity": includeOnlineTiles ? 0.14 : 0.65,
-      },
-    },
-    {
-      id: "ge-study-extent-outline",
-      type: "line",
-      source: "ge-study-extent",
-      paint: {
-        "line-color": "rgba(200, 164, 110, 0.24)",
-        "line-width": 1,
-        "line-dasharray": [4, 4],
-      },
-    },
-    {
-      id: "ge-dallas-water-corridor",
-      type: "line",
-      source: "ge-dallas-streets",
-      filter: ["==", ["get", "tier"], "water"],
-      paint: {
-        "line-color": "rgba(95, 116, 127, 0.34)",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 5, 16, 18],
-      },
-    },
-    {
-      id: "ge-dallas-streets-minor",
-      type: "line",
-      source: "ge-dallas-streets",
-      filter: ["==", ["get", "tier"], "corridor"],
-      paint: {
-        "line-color": "rgba(232, 230, 219, 0.14)",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1, 16, 2.5, 18, 5],
-      },
-    },
-    {
-      id: "ge-dallas-streets-arterial",
-      type: "line",
-      source: "ge-dallas-streets",
-      filter: ["==", ["get", "tier"], "arterial"],
-      paint: {
-        "line-color": "rgba(228, 217, 191, 0.24)",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.5, 16, 3.6, 18, 7],
-      },
-    },
-  );
-
+/**
+ * Offline / sandbox drafting style. Always available; never depends on remote tiles.
+ */
+export function createOfflineDraftingBasemapStyle(): StyleSpecification {
   return {
     version: 8,
-    name: "Ghost Earth Archival Dark",
-    sources,
-    layers,
+    name: "Ghost Earth Offline Drafting",
+    sources: {
+      "ge-graticule": { type: "geojson", data: buildGraticuleGeoJSON() },
+      "ge-study-extent": { type: "geojson", data: buildStudyExtentGeoJSON() },
+      "ge-dallas-streets": { type: "geojson", data: buildStreetCorridorsGeoJSON() },
+    },
+    layers: [
+      {
+        id: "ge-background",
+        type: "background",
+        paint: { "background-color": "#141a16" },
+      },
+      {
+        id: "ge-graticule-lines",
+        type: "line",
+        source: "ge-graticule",
+        paint: {
+          "line-color": "rgba(232, 230, 219, 0.05)",
+          "line-width": 1,
+        },
+      },
+      {
+        id: "ge-study-extent-fill",
+        type: "fill",
+        source: "ge-study-extent",
+        paint: {
+          "fill-color": "#1a221c",
+          "fill-opacity": 0.55,
+        },
+      },
+      {
+        id: "ge-study-extent-outline",
+        type: "line",
+        source: "ge-study-extent",
+        paint: {
+          "line-color": "rgba(200, 164, 110, 0.28)",
+          "line-width": 1,
+          "line-dasharray": [4, 4],
+        },
+      },
+      {
+        id: "ge-dallas-water-corridor",
+        type: "line",
+        source: "ge-dallas-streets",
+        filter: ["==", ["get", "tier"], "water"],
+        paint: {
+          "line-color": "rgba(95, 116, 127, 0.4)",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 12, 5, 16, 18],
+        },
+      },
+      {
+        id: "ge-dallas-streets-minor",
+        type: "line",
+        source: "ge-dallas-streets",
+        filter: ["==", ["get", "tier"], "corridor"],
+        paint: {
+          "line-color": "rgba(232, 230, 219, 0.16)",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1, 16, 2.5, 18, 5],
+        },
+      },
+      {
+        id: "ge-dallas-streets-arterial",
+        type: "line",
+        source: "ge-dallas-streets",
+        filter: ["==", ["get", "tier"], "arterial"],
+        paint: {
+          "line-color": "rgba(228, 217, 191, 0.28)",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.5, 16, 3.6, 18, 7],
+        },
+      },
+    ],
   };
+}
+
+/**
+ * Online Earth canvas: Esri World Imagery (recognizable modern Dallas) with a dark wash
+ * and transportation reference for street names. Attribution is required and rendered
+ * by MapLibre AttributionControl.
+ */
+export function createOnlineEarthBasemapStyle(): StyleSpecification {
+  return {
+    version: 8,
+    name: "Ghost Earth Online",
+    sources: {
+      "ge-esri-imagery": {
+        type: "raster",
+        tiles: [
+          "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        ],
+        tileSize: 256,
+        attribution:
+          "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+        maxzoom: 19,
+      },
+      "ge-esri-transport": {
+        type: "raster",
+        tiles: [
+          "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+        ],
+        tileSize: 256,
+        attribution: "Esri World Transportation",
+        maxzoom: 19,
+      },
+      "ge-graticule": { type: "geojson", data: buildGraticuleGeoJSON() },
+      "ge-wash": {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: [
+            {
+              type: "Feature",
+              properties: {},
+              geometry: {
+                type: "Polygon",
+                coordinates: [
+                  [
+                    [-180, -85],
+                    [180, -85],
+                    [180, 85],
+                    [-180, 85],
+                    [-180, -85],
+                  ],
+                ],
+              },
+            },
+          ],
+        },
+      },
+    },
+    layers: [
+      {
+        id: "ge-background",
+        type: "background",
+        paint: { "background-color": "#0c1010" },
+      },
+      {
+        id: "ge-esri-imagery-layer",
+        type: "raster",
+        source: "ge-esri-imagery",
+        paint: {
+          "raster-opacity": 1,
+          "raster-saturation": -0.18,
+          "raster-contrast": 0.06,
+          "raster-brightness-min": 0.02,
+          "raster-brightness-max": 0.9,
+        },
+      },
+      {
+        id: "ge-imagery-archival-wash",
+        type: "fill",
+        source: "ge-wash",
+        paint: {
+          "fill-color": "#0c100e",
+          "fill-opacity": 0.32,
+        },
+      },
+      {
+        id: "ge-esri-transport-layer",
+        type: "raster",
+        source: "ge-esri-transport",
+        paint: {
+          "raster-opacity": 0.78,
+        },
+      },
+      {
+        id: "ge-graticule-lines",
+        type: "line",
+        source: "ge-graticule",
+        paint: {
+          "line-color": "rgba(232, 230, 219, 0.04)",
+          "line-width": 1,
+        },
+      },
+    ],
+  };
+}
+
+/** @deprecated Prefer createOnlineEarthBasemapStyle / createOfflineDraftingBasemapStyle. */
+export function createGhostEarthBasemapStyle(includeOnlineTiles: boolean): StyleSpecification {
+  return includeOnlineTiles
+    ? createOnlineEarthBasemapStyle()
+    : createOfflineDraftingBasemapStyle();
 }

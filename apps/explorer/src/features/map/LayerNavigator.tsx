@@ -263,8 +263,8 @@ export function LayerNavigator() {
             />
             <ToggleRow
               id="toggle-online-tiles"
-              label="Dark Reference Tiles (CARTO)"
-              description="Optional. Without a CARTO key these tiles stamp an API-key watermark, so they start off."
+              label="Modern Earth Basemap"
+              description="Esri World Imagery + street reference (no API key). Turn off for the offline drafting canvas."
               checked={includeOnlineTiles}
               onChange={setIncludeOnlineTiles}
             />

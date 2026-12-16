@@ -1,10 +1,16 @@
 {
-  "generated_at": "2026-12-16T10:56:19Z",
+  "generated_at": "2026-12-16T11:33:18Z",
   "study_bbox": [
     -96.822,
     32.768,
     -96.782,
     32.793
+  ],
+  "city_exploration_bbox": [
+    -96.86,
+    32.745,
+    -96.75,
+    32.855
   ],
   "grid_azimuth_deg": 14.0,
   "surviving_landmarks": {

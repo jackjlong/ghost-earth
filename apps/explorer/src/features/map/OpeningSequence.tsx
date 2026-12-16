@@ -22,10 +22,10 @@ export function OpeningSequence() {
   useEffect(() => {
     if (!introActive) return;
 
-    // Phase 0 (0ms): Present-day Downtown Dallas framing
+    // Phase 0 (0ms): Present-day city framing over modern imagery
     setSelectedYear(2026);
     setMode("archive");
-    flyTo({ lon: -96.7995, lat: 32.7805, zoom: 15.1, pitch: 0, bearing: 0 });
+    flyTo({ lon: -96.805, lat: 32.8, zoom: 12.2, pitch: 0, bearing: 0 });
 
     // Phase 1 (1100ms): Sweep timeline to 1905 Sanborn survey over Commerce & Akard
     const t1 = window.setTimeout(() => {

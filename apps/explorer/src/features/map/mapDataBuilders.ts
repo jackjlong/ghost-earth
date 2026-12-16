@@ -252,6 +252,19 @@ export function buildStructuresGeoJSON(
       Number.isFinite(structure.estimatedHeightMeters) &&
       structure.estimatedHeightMeters > 0;
     const extrusionHeight = hasKnownHeight ? structure.estimatedHeightMeters! : 0.8;
+    const note = (structure.heightDerivationNote ?? "").toLowerCase();
+    const heightClass = !hasKnownHeight
+      ? "unknown"
+      : note.includes("illustrative")
+        ? "illustrative"
+        : "estimated";
+    // Archival / survey footprints are documented; story-count heights are estimated unless marked illustrative.
+    const geometryClass =
+      heightClass === "illustrative"
+        ? "illustrative"
+        : hasKnownHeight
+          ? "estimated"
+          : "documented";
 
     features.push({
       type: "Feature",
@@ -274,6 +287,8 @@ export function buildStructuresGeoJSON(
         extrusionHeight,
         primaryUseCategory: structure.primaryUseCategory,
         heightDerivationNote: structure.heightDerivationNote,
+        geometryClass,
+        heightClass,
       },
       geometry: selectBestFootprintForYear(structure, year),
     });

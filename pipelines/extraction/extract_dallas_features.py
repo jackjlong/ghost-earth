@@ -30,7 +30,11 @@ T_4326_TO_UTM14 = Transformer.from_crs("EPSG:4326", "EPSG:32614", always_xy=True
 T_UTM14_TO_4326 = Transformer.from_crs("EPSG:32614", "EPSG:4326", always_xy=True)
 
 # Strict Downtown Dallas study bounding box (inside [-96.83, 32.76, -96.77, 32.80])
+# Downtown research core for structure/infrastructure extraction.
+# City-scale exploration extent is published separately from the 1958 USGS crop
+# and aerial coverage polygons — do not invent footprints outside this box.
 STUDY_BBOX = (-96.822, 32.768, -96.782, 32.793)
+CITY_EXPLORATION_BBOX = (-96.86, 32.745, -96.75, 32.855)
 STUDY_BOX = box(*STUDY_BBOX)
 
 # Measured downtown Dallas E-W street grid azimuth (Main & Houston -> Main & Harwood = +13.99° CCW from East)
@@ -443,6 +447,7 @@ def main() -> None:
     out_payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "study_bbox": list(STUDY_BBOX),
+        "city_exploration_bbox": list(CITY_EXPLORATION_BBOX),
         "grid_azimuth_deg": GRID_AZIMUTH_DEG,
         "surviving_landmarks": surviving_geoms,
         "historical_phases": historical_phases,

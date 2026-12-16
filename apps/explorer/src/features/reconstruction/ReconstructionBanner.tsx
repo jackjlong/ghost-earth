@@ -24,16 +24,18 @@ export function ReconstructionBanner({
       <div className="ge-reconstruction-banner__body">
         <div className="ge-reconstruction-banner__title-row">
           <span className="ge-label-kicker" style={{ color: "var(--parchment)" }}>
-            Schematic 3D Massing · {selectedYear}
+            Spatial Reconstruction · {selectedYear}
           </span>
           <span className="ge-mono" style={{ fontSize: "0.68rem", color: "var(--text-secondary)" }}>
             ({observationLabel})
           </span>
         </div>
         <p className="ge-reconstruction-banner__copy">
-          Schematic massing derived from documented footprints &amp; story counts — not photographic
-          facades. Heights follow each structure&apos;s recorded derivation note; structures without
-          recorded story heights remain near-flat footprints.
+          Massing is schematic, not photographic. Geometry classes:{" "}
+          <strong>documented</strong> footprints from archival plates or surveys;{" "}
+          <strong>estimated</strong> heights from recorded story counts;{" "}
+          <strong>illustrative</strong> only when a derivation note says so. Modern satellite
+          context remains visible underneath for orientation.
         </p>
       </div>
     </div>

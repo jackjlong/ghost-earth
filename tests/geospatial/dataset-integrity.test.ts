@@ -20,8 +20,8 @@ const REPO_ROOT = path.resolve(__dirname, "../..");
 const PUBLIC_DIR = path.join(REPO_ROOT, "public");
 const DATASET_PATH = path.join(PUBLIC_DIR, "datasets", "dallas-core.json");
 
-/** Downtown Dallas study bounding box [minLon, minLat, maxLon, maxLat]. */
-const DALLAS_CORE_BBOX: BBox = [-96.83, 32.76, -96.77, 32.8];
+/** Downtown research-core bbox for place/structure footprints. */
+const DALLAS_DOWNTOWN_BBOX: BBox = [-96.83, 32.76, -96.77, 32.8];
 
 const datasetExists = fs.existsSync(DATASET_PATH);
 const requireDataset = process.env.REQUIRE_DATASET === "1";
@@ -235,30 +235,32 @@ describe.skipIf(!datasetExists)("Geospatial & Historical Integrity — dallas-co
     }
   });
 
-  it("verifies every polygon has closed linear rings and valid WGS84 [lon, lat] inside Dallas bbox [-96.83, 32.76, -96.77, 32.80]", () => {
+  it("verifies every polygon has closed linear rings and valid WGS84 [lon, lat] inside Dallas extents", () => {
     const origin = dataset.city.centroid;
+    const cityBbox = dataset.city.bbox;
+    const downtownBbox = dataset.city.downtownStudyBbox ?? DALLAS_DOWNTOWN_BBOX;
 
     for (const place of dataset.places) {
       expect(
-        isWithinBBox(place.centroid, DALLAS_CORE_BBOX),
-        `place ${place.id} centroid [${place.centroid.join(", ")}] outside Dallas core bbox`,
+        isWithinBBox(place.centroid, downtownBbox),
+        `place ${place.id} centroid [${place.centroid.join(", ")}] outside Dallas downtown bbox`,
       ).toBe(true);
       for (const entry of collectPolygonsFromGeometry(place.geometry, `place:${place.id}`)) {
-        assertValidPolygon(entry.polygon, entry.label, DALLAS_CORE_BBOX, origin);
+        assertValidPolygon(entry.polygon, entry.label, downtownBbox, origin);
       }
     }
 
     for (const structure of dataset.structures) {
       expect(
-        isWithinBBox(structure.centroid, DALLAS_CORE_BBOX),
-        `structure ${structure.id} centroid [${structure.centroid.join(", ")}] outside Dallas core bbox`,
+        isWithinBBox(structure.centroid, downtownBbox),
+        `structure ${structure.id} centroid [${structure.centroid.join(", ")}] outside Dallas downtown bbox`,
       ).toBe(true);
-      assertValidPolygon(structure.geometry, `structure:${structure.id}`, DALLAS_CORE_BBOX, origin);
+      assertValidPolygon(structure.geometry, `structure:${structure.id}`, downtownBbox, origin);
       for (const fo of structure.footprintObservations) {
         assertValidPolygon(
           fo.geometry,
           `structure:${structure.id}:obs:${fo.observationId}`,
-          DALLAS_CORE_BBOX,
+          downtownBbox,
           origin,
         );
       }
@@ -266,13 +268,13 @@ describe.skipIf(!datasetExists)("Geospatial & Historical Integrity — dallas-co
 
     for (const obs of dataset.observations) {
       for (const entry of collectPolygonsFromGeometry(obs.geometry, `observation:${obs.id}`)) {
-        assertValidPolygon(entry.polygon, entry.label, DALLAS_CORE_BBOX, origin);
+        assertValidPolygon(entry.polygon, entry.label, downtownBbox, origin);
       }
     }
 
     for (const infra of dataset.infrastructure) {
       for (const entry of collectPolygonsFromGeometry(infra.geometry, `infra:${infra.id}`)) {
-        assertValidPolygon(entry.polygon, entry.label, DALLAS_CORE_BBOX, origin);
+        assertValidPolygon(entry.polygon, entry.label, downtownBbox, origin);
       }
     }
 
@@ -281,7 +283,7 @@ describe.skipIf(!datasetExists)("Geospatial & Historical Integrity — dallas-co
         assertValidPolygon(
           sheet.coveragePolygon,
           `mapSheet:${sheet.id}:coveragePolygon`,
-          DALLAS_CORE_BBOX,
+          cityBbox,
           origin,
         );
       }
@@ -289,7 +291,7 @@ describe.skipIf(!datasetExists)("Geospatial & Historical Integrity — dallas-co
 
     for (const cov of dataset.coveragePolygons) {
       for (const entry of collectPolygonsFromGeometry(cov.geometry, `coverage:${cov.id}`)) {
-        assertValidPolygon(entry.polygon, entry.label, DALLAS_CORE_BBOX, origin);
+        assertValidPolygon(entry.polygon, entry.label, cityBbox, origin);
       }
     }
   });

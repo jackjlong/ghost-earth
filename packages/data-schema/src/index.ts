@@ -166,6 +166,8 @@ export const CityModuleSchema = z.object({
   crs: z.string().min(1),
   centroid: LonLatSchema,
   bbox: BBoxSchema,
+  /** Tighter downtown research core when city.bbox is a wider exploration extent. */
+  downtownStudyBbox: BBoxSchema.optional(),
   studyAreaDescription: z.string().min(1),
   defaultYear: z.number().int(),
   historicalCorridors: z.array(z.string().min(1)).optional(),

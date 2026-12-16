@@ -3578,6 +3578,10 @@ def main() -> None:
     # -------------------------------------------------------------------------
     # 12. ASSEMBLE FULL DATASET & SAVE
     # -------------------------------------------------------------------------
+    city_bbox = list(
+        extracted.get("city_exploration_bbox")
+        or extracted["study_bbox"]
+    )
     city_module = {
         "id": "dallas-tx",
         "name": "Dallas",
@@ -3585,14 +3589,17 @@ def main() -> None:
         "region": "Texas",
         "country": "United States",
         "crs": "EPSG:4326",
-        "centroid": [-96.8005, 32.7805],
-        "bbox": list(extracted["study_bbox"]),
+        "centroid": [-96.805, 32.8],
+        "bbox": city_bbox,
+        "downtownStudyBbox": list(extracted["study_bbox"]),
         "studyAreaDescription": (
-            "Downtown Dallas core bounded by the Trinity River Floodway and Houston Street on the west, "
-            "Pacific Avenue and Ross Avenue on the north, the former H&TC Railroad / Central Expressway "
-            "corridor on the east, and Young Street / Union Station on the south."
+            "City-scale exploration uses the 1958 USGS Dallas 7.5′ quadrangle crop "
+            "(approx. −96.86..−96.75, 32.745..32.855) for mid-century streets and infrastructure. "
+            "Sanborn plates and Fairchild/USDA aerials remain denser over the downtown research core "
+            "(Trinity Floodway / Houston Street west, Ross Avenue north, former H&TC / Central Expressway "
+            "east, Young Street / Union Station south). Outside a coverage polygon the map is unobserved, not demolished."
         ),
-        "defaultYear": 1905,
+        "defaultYear": 1958,
         "historicalCorridors": [
             "Elm Street / Theater Row",
             "Main Street Commercial Spine",

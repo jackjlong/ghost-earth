@@ -272,6 +272,46 @@ a:hover {
   flex-shrink: 0;
 }
 
+.ge-research-menu {
+  position: relative;
+}
+
+.ge-research-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-glass);
+  box-shadow: var(--shadow-instrument);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: var(--z-drawer);
+}
+
+.ge-research-popover button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ge-research-popover button:hover {
+  background: var(--accent-evidence-soft);
+}
+
 /* Instrument buttons */
 .ge-btn {
   appearance: none;

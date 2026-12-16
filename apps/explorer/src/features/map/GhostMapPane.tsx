@@ -71,8 +71,8 @@ export interface GhostMapPaneProps {
   onHoverChange?: (tooltip: HoverTooltipData | null) => void;
 }
 
-const DEFAULT_CENTER: LonLat = [-96.7995, 32.7805];
-const DEFAULT_ZOOM = 15.65;
+const DEFAULT_CENTER: LonLat = [-96.805, 32.8];
+const DEFAULT_ZOOM = 12.4;
 
 /** Mode IV — schematic 3D Reconstruction camera defaults ( pitched massing, not nadir). */
 export const RECONSTRUCTION_PITCH = 58;
@@ -419,6 +419,8 @@ function installOverlayLayers(map: maplibregl.Map): void {
         "#e4d9bf",
         ["boolean", ["get", "isHighlighted"], false],
         "#f0d59c",
+        ["==", ["get", "heightClass"], "illustrative"],
+        "#8a7a5c",
         ["!", ["boolean", ["get", "hasKnownHeight"], false]],
         "#3c4741",
         [
@@ -821,7 +823,7 @@ export function GhostMapPane({
       style: createGhostEarthBasemapStyle(includeOnlineTiles),
       center: initialCenter,
       zoom: bootZoom,
-      minZoom: 12.2,
+      minZoom: 10.2,
       maxZoom: 19.5,
       maxPitch: 60,
       pitch: bootPitch,
@@ -1042,10 +1044,12 @@ export function GhostMapPane({
           typeof props.estimatedHeightMeters === "number" && props.estimatedHeightMeters > 0
             ? `~${props.estimatedHeightMeters}m`
             : "";
+        const heightClass = String(props.heightClass ?? props.geometryClass ?? "");
         const detailParts = [
           interval,
           stories,
           heightMeters,
+          heightClass ? `height: ${heightClass}` : "",
           String(props.primaryUseCategory ?? "").replace(/_/g, " "),
         ].filter(Boolean);
 
@@ -1054,7 +1058,7 @@ export function GhostMapPane({
           y: screenY,
           kicker:
             top.layer.id === "ge-structures-extrusion"
-              ? `3D MASSING · ${status.toUpperCase()}`
+              ? `3D · ${status.toUpperCase()} · ${(heightClass || "schematic").toUpperCase()}`
               : `STRUCTURE · ${status.toUpperCase()}`,
           title: String(props.name ?? "Historical Structure"),
           detail: detailParts.join(" · "),
