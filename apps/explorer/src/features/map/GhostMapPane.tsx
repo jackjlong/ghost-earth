@@ -76,10 +76,10 @@ export interface GhostMapPaneProps {
 const DEFAULT_CENTER: LonLat = [-96.805, 32.8];
 const DEFAULT_ZOOM = 12.4;
 
-/** Mode IV — schematic 3D Reconstruction camera defaults ( pitched massing, not nadir). */
-export const RECONSTRUCTION_PITCH = 58;
-export const RECONSTRUCTION_BEARING = -24;
-export const RECONSTRUCTION_MIN_ZOOM = 16.2;
+/** Mode IV — city-scale pitched reconstruction (massing on archival / modern ground). */
+export const RECONSTRUCTION_PITCH = 52;
+export const RECONSTRUCTION_BEARING = -28;
+export const RECONSTRUCTION_MIN_ZOOM = 14.1;
 
 const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
 
@@ -109,8 +109,9 @@ function effectiveRasterOpacity(mode: ExplorerMode, baseOpacity: number): number
     case "ghost":
       return Math.min(baseOpacity, 0.45);
     case "reconstruction":
-      // Keep a faint archival wash so context remains, but let extruded massing dominate.
-      return Math.min(baseOpacity, 0.12);
+      // Archival aerial / topo is the ground plane of the place — keep it readable.
+      // Extrusions sit on top; modern highways are dimmed separately in reconstruction.
+      return Math.min(Math.max(baseOpacity, 0.62), 0.86);
     case "change":
       return Math.min(baseOpacity, 0.3);
   }
@@ -407,7 +408,9 @@ function installOverlayLayers(map: maplibregl.Map): void {
     },
   });
 
-  // Mode IV — 3D Schematic Reconstruction extrusion layer
+  // Mode IV — researched massing.
+  // Failure mode to avoid: sparse tan/orange/green boxes on a dark highway map.
+  // One limestone material for the place; honesty is opacity (and labels), not hue.
   map.addLayer({
     id: "ge-structures-extrusion",
     type: "fill-extrusion",
@@ -418,31 +421,161 @@ function installOverlayLayers(map: maplibregl.Map): void {
       "fill-extrusion-color": [
         "case",
         ["boolean", ["get", "isSelected"], false],
-        "#e4d9bf",
+        "#f2ebe0",
         ["boolean", ["get", "isHighlighted"], false],
-        "#f0d59c",
+        "#e8dfd0",
         ["==", ["get", "heightClass"], "illustrative"],
-        "#8a7a5c",
-        ["!", ["boolean", ["get", "hasKnownHeight"], false]],
-        "#3c4741",
-        [
-          "match",
-          ["get", "status"],
-          "vanished",
-          "#c16c52",
-          "surviving",
-          "#7d9c91",
-          "altered",
-          "#c8a46e",
-          "#5f747f",
-        ],
+        "#c5c2b8",
+        ["==", ["get", "heightClass"], "unknown"],
+        "#b9b4a8",
+        "#d8d0c2",
       ],
       "fill-extrusion-height": ["get", "extrusionHeight"],
       "fill-extrusion-base": 0,
-      "fill-extrusion-opacity": 0.92,
+      // Documented solid → estimated softer → illustrative airier; all sharpen on zoom-in.
+      "fill-extrusion-opacity": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        13.2,
+        [
+          "match",
+          ["get", "heightClass"],
+          "documented",
+          0.62,
+          "estimated",
+          0.5,
+          "illustrative",
+          0.32,
+          0.28,
+        ],
+        15.2,
+        [
+          "match",
+          ["get", "heightClass"],
+          "documented",
+          0.86,
+          "estimated",
+          0.74,
+          "illustrative",
+          0.48,
+          0.4,
+        ],
+        17.5,
+        [
+          "match",
+          ["get", "heightClass"],
+          "documented",
+          0.96,
+          "estimated",
+          0.88,
+          "illustrative",
+          0.62,
+          0.55,
+        ],
+      ],
       "fill-extrusion-vertical-gradient": true,
     },
   });
+
+  // Names resolve on zoom-in so a person can tell what a mass is and where it sits.
+  map.addLayer({
+    id: "ge-structures-3d-labels",
+    type: "symbol",
+    source: "ge-structures-src",
+    minzoom: 15.4,
+    layout: {
+      visibility: "none",
+      "text-field": ["get", "name"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        15.4,
+        10,
+        17,
+        12,
+        18.5,
+        14,
+      ],
+      "text-anchor": "center",
+      "text-allow-overlap": false,
+      "text-optional": true,
+      "text-max-width": 10,
+      "symbol-sort-key": ["-", ["to-number", ["get", "extrusionHeight"], 0]],
+    },
+    paint: {
+      "text-color": "#f4efe6",
+      "text-halo-color": "rgba(18, 20, 18, 0.88)",
+      "text-halo-width": 1.4,
+      "text-opacity": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        15.4,
+        0,
+        15.9,
+        0.85,
+        17,
+        0.95,
+      ],
+    },
+    filter: [
+      "all",
+      ["==", ["get", "isActiveInYear"], true],
+      ["==", ["get", "isResearched"], true],
+    ],
+  });
+
+  // City-scale contemporary fabric (illustrative) — same stone family, denser place.
+  if (map.getSource("openmaptiles") && !map.getLayer("ge-city-buildings-extrusion")) {
+    map.addLayer(
+      {
+        id: "ge-city-buildings-extrusion",
+        type: "fill-extrusion",
+        source: "openmaptiles",
+        "source-layer": "building",
+        minzoom: 12.5,
+        layout: { visibility: "none" },
+        paint: {
+          "fill-extrusion-color": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            13,
+            "#a8a49a",
+            16.5,
+            "#c4bfb4",
+            18,
+            "#d2cdc4",
+          ],
+          // Always give fabric a readable height — OFM tiles often omit render_height.
+          "fill-extrusion-height": [
+            "max",
+            ["coalesce", ["get", "render_height"], 0],
+            8,
+          ],
+          "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+          "fill-extrusion-opacity": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            12.8,
+            0.35,
+            14.2,
+            0.52,
+            16,
+            0.7,
+            18,
+            0.85,
+          ],
+          "fill-extrusion-vertical-gradient": true,
+        },
+      },
+      "ge-structures-extrusion",
+    );
+  }
 
   // Mode V — Urban Change polygons
   map.addSource("ge-change-src", { type: "geojson", data: EMPTY_FC });
@@ -831,7 +964,7 @@ export function GhostMapPane({
       zoom: bootZoom,
       minZoom: 10.2,
       maxZoom: 19.5,
-      maxPitch: 60,
+      maxPitch: 65,
       pitch: bootPitch,
       bearing: bootBearing,
       attributionControl: false,
@@ -1295,8 +1428,72 @@ export function GhostMapPane({
     }
 
     setLayerVisibility(map, "ge-structures-extrusion", isRecon);
-    if (isRecon && map.getLayer("ge-structures-extrusion")) {
-      map.setPaintProperty("ge-structures-extrusion", "fill-extrusion-opacity", 0.92);
+    if (map.getLayer("ge-structures-3d-labels")) {
+      setLayerVisibility(map, "ge-structures-3d-labels", isRecon);
+      if (isRecon) {
+        map.setFilter("ge-structures-3d-labels", [
+          "all",
+          ["==", ["get", "isActiveInYear"], true],
+          ["==", ["get", "isResearched"], true],
+        ]);
+      }
+    }
+
+    // Citywide OSM fabric (illustrative) only for the contemporary baseline year —
+    // never under a historical aerial, where modern massing would be a lie.
+    const epochs = dataset?.epochs ?? [];
+    const baselineYear =
+      epochs.find((e) => e.isBaseline)?.year ??
+      [...epochs].sort((a, b) => b.year - a.year)[0]?.year ??
+      2026;
+    const showCityFabric = isRecon && year >= baselineYear - 1;
+    if (map.getLayer("ge-city-buildings-extrusion")) {
+      setLayerVisibility(map, "ge-city-buildings-extrusion", showCityFabric);
+    }
+    // Avoid stacking OFM's flat building fill under our city extrusions.
+    if (map.getLayer("building")) {
+      setLayerVisibility(map, "building", !(isRecon && showCityFabric));
+    }
+
+    // Dim modern ortho under archival ground so highways do not dominate the 3D place.
+    if (map.getLayer("ge-usgs-imagery-layer")) {
+      map.setPaintProperty(
+        "ge-usgs-imagery-layer",
+        "raster-opacity",
+        isRecon ? (showCityFabric ? 0.5 : 0.18) : 0.82,
+      );
+    }
+    // Soften OFM road casings in reconstruction without permanently rewriting the style.
+    const roadOpacityStore = ((map as unknown as { __geRoadOpacity?: Map<string, unknown> })
+      .__geRoadOpacity ??= new Map<string, unknown>());
+    const styleLayers = map.getStyle()?.layers ?? [];
+    for (const layer of styleLayers) {
+      if (!layer.id || layer.id.startsWith("ge-")) continue;
+      if (layer.type !== "line") continue;
+      const idLower = layer.id.toLowerCase();
+      const isRoadish =
+        idLower.includes("road") ||
+        idLower.includes("highway") ||
+        idLower.includes("bridge") ||
+        idLower.includes("tunnel");
+      if (!isRoadish) continue;
+      try {
+        if (!roadOpacityStore.has(layer.id)) {
+          roadOpacityStore.set(layer.id, map.getPaintProperty(layer.id, "line-opacity"));
+        }
+        const original = roadOpacityStore.get(layer.id);
+        map.setPaintProperty(
+          layer.id,
+          "line-opacity",
+          isRecon
+            ? 0.2
+            : original === undefined || original === null
+              ? 1
+              : original,
+        );
+      } catch {
+        // OFM layer paint varies; skip layers that reject opacity overrides.
+      }
     }
 
     setLayerVisibility(map, "ge-change-fill", isChange);
@@ -1312,6 +1509,8 @@ export function GhostMapPane({
   }, [
     styleReadyVersion,
     mode,
+    year,
+    dataset,
     contemporaryGeoJSON,
     structuresGeoJSON,
     pinsGeoJSON,
@@ -1342,13 +1541,18 @@ export function GhostMapPane({
     if (mode === "reconstruction") {
       const needsPitch = reconstructionCameraNeedsNudge(map.getPitch());
       if (modeChanged || needsPitch) {
+        // Frame downtown massing so the place reads continuous, not a high sparse overview.
         const nextZoom = Math.max(
           map.getZoom(),
-          modeChanged ? RECONSTRUCTION_MIN_ZOOM : map.getZoom(),
+          modeChanged ? Math.max(RECONSTRUCTION_MIN_ZOOM, 15.05) : map.getZoom(),
         );
         map.easeTo({
+          center: modeChanged ? [-96.8005, 32.7808] : map.getCenter(),
           pitch: RECONSTRUCTION_PITCH,
-          bearing: modeChanged || Math.abs(map.getBearing()) < 4 ? RECONSTRUCTION_BEARING : map.getBearing(),
+          bearing:
+            modeChanged || Math.abs(map.getBearing()) < 4
+              ? RECONSTRUCTION_BEARING
+              : map.getBearing(),
           zoom: nextZoom,
           duration: needsPitch || modeChanged ? duration : 0,
           essential: true,

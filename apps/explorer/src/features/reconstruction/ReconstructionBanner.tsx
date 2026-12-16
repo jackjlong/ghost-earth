@@ -31,11 +31,10 @@ export function ReconstructionBanner({
           </span>
         </div>
         <p className="ge-reconstruction-banner__copy">
-          Massing is schematic, not photographic. Geometry classes:{" "}
-          <strong>documented</strong> footprints from archival plates or surveys;{" "}
-          <strong>estimated</strong> heights from recorded story counts;{" "}
-          <strong>illustrative</strong> only when a derivation note says so. Modern satellite
-          context remains visible underneath for orientation.
+          Reconstructed massing on real ground — not colored legend blocks. One limestone material;
+          <strong> documented</strong> reads solid, <strong>estimated</strong> softer,{" "}
+          <strong>illustrative</strong> airier (OSM city fabric in present-day years only). Names
+          resolve as you zoom in. Historical years keep the archival map as the streetscape.
         </p>
       </div>
     </div>
