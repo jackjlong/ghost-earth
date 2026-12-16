@@ -4,6 +4,8 @@ Research draft checked **16 December 2026** against National Map HTMC product AP
 
 **Rule followed here:** only catalog facts measured this session. No fabricated RMS, no implied citywide aerial mosaic, no claim that a commercial reprint proves a free downloadable sheet.
 
+**Dataset wiring (coverage only):** `public/datasets/rockwall-core.json` catalogs the 1912 USGS neatline source, UNT IIIF Sanborn sheets (1900/1905/1911), and the three UT GeoData COG envelopes that have measured WGS84 bounds. It publishes **no** map-sheet webps, **no** fabricated structures, and **no** mid-century aerial epoch.
+
 ---
 
 ## Suggested module boxes (WGS84)

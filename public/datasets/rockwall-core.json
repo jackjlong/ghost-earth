@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-16T22:15:00Z",
+  "city": {
+    "id": "rockwall-tx",
+    "name": "Rockwall",
+    "subtitle": "Coverage catalog (no published imagery yet)",
+    "region": "Texas",
+    "country": "United States",
+    "crs": "EPSG:4326",
+    "centroid": [-96.4597, 32.9312],
+    "bbox": [-96.5, 32.875, -96.375, 33.0],
+    "downtownStudyBbox": [-96.47, 32.92, -96.45, 32.94],
+    "studyAreaDescription": "City exploration uses the USGS Rockwall 7.5′ neatline [-96.50, 32.875, -96.375, 33.0] (~163 km² degree-span). Downtown research core is [-96.470, 32.920, -96.450, 32.940]. This dataset wires researched sources and documented coverage polygons only — no map-sheet webps, no fabricated structures, and no mid-century aerial epoch until a named Rockwall frame is in hand (see research/coverage/rockwall-tx-coverage-candidates.md).",
+    "defaultYear": 1912,
+    "historicalCorridors": [
+      "Rockwall Courthouse Square / Historic Commercial Core"
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-usgs-rockwall-1912",
+      "title": "USGS Topographic Map: Rockwall, Texas (1912, 1:31,680)",
+      "shortTitle": "1912 USGS Rockwall 1:31,680",
+      "institution": "U.S. Geological Survey — Historical Topographic Map Collection (HTMC)",
+      "sourceType": "official_survey",
+      "dateLabel": "1912",
+      "year": 1912,
+      "url": "https://ngmdb.usgs.gov/topoview/",
+      "manifestUrl": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Rockwall_128280_1912_31680_geo.tif",
+      "callNumber": "TX_Rockwall_128280_1912_31680",
+      "collection": "USGS Historical Topographic Map Collection",
+      "rights": "Public Domain (U.S. Federal Government work — USGS)",
+      "citation": "U.S. Geological Survey, Rockwall Quadrangle, Texas, 1:31,680, 1912. HTMC GeoTIFF product TX_Rockwall_128280_1912_31680_geo.tif (S3 HEAD verified 16 Dec 2026, 6,782,434 bytes). Neatline [-96.5, 32.875, -96.375, 33.0].",
+      "reliability": "primary_institutional",
+      "notes": "Pre–Lake Ray Hubbard topographic context for the Rockwall 7.5′ cell. A second HTMC product id (128279) exists for the same year; this record uses 128280 pending collar comparison. No webp published in this dataset.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1900-s1",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1900, Sheet 1]",
+      "shortTitle": "1900 Rockwall Sanborn Sheet 1",
+      "institution": "University of North Texas / UT Austin Libraries GeoData",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1900",
+      "year": 1900,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth553380/",
+      "manifestUrl": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-0b7250d5-d0c7-46d2-94b6-f793f8b2ff0c-cog.tif",
+      "callNumber": "ark:/67531/metapth553380",
+      "collection": "UNT Portal Sanborn (collection:SANBORN) + UT Libraries GeoData COG",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd; UT GeoData Creative Commons Public Domain Mark 1.0)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1900, Sheet 1. UNT ARK ark:/67531/metapth553380; georeferenced COG via UT GeoData utlmaps:0b7250d5-d0c7-46d2-94b6-f793f8b2ff0c (envelope measured from raw.json).",
+      "reliability": "primary_institutional",
+      "notes": "Downtown plate only. UT GeoData COG envelope [-96.46138, 32.92892, -96.45763, 32.93250]. Auto-georeferenced by UT; residuals not measured here. No published Ghost Earth webp.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1900-s2",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1900, Sheet 2]",
+      "shortTitle": "1900 Rockwall Sanborn Sheet 2",
+      "institution": "University of North Texas",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1900",
+      "year": 1900,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth550793/",
+      "manifestUrl": "https://texashistory.unt.edu/iiif/ark:/67531/metapth550793/m1/1/full/max/0/default.jpg",
+      "callNumber": "ark:/67531/metapth550793",
+      "collection": "UNT Portal Sanborn (collection:SANBORN)",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1900, Sheet 2. UNT ARK ark:/67531/metapth550793.",
+      "reliability": "primary_institutional",
+      "notes": "Verified in UNT OAI harvest. No UT GeoData COG and no measured WGS84 envelope this session — catalogued as a source only (no coverage polygon).",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1905-s1",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1905, Sheet 1]",
+      "shortTitle": "1905 Rockwall Sanborn Sheet 1",
+      "institution": "University of North Texas",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1905",
+      "year": 1905,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth553233/",
+      "manifestUrl": "https://texashistory.unt.edu/iiif/ark:/67531/metapth553233/m1/1/full/max/0/default.jpg",
+      "callNumber": "ark:/67531/metapth553233",
+      "collection": "UNT Portal Sanborn (collection:SANBORN)",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1905, Sheet 1. UNT ARK ark:/67531/metapth553233. IIIF JPEG verified HTTP 200 (304,840 bytes) on 16 Dec 2026.",
+      "reliability": "primary_institutional",
+      "notes": "IIIF max derivative ~1500×1789. No measured WGS84 envelope this session — source only.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1905-s2",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1905, Sheet 2]",
+      "shortTitle": "1905 Rockwall Sanborn Sheet 2",
+      "institution": "University of North Texas",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1905",
+      "year": 1905,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth550709/",
+      "manifestUrl": "https://texashistory.unt.edu/iiif/ark:/67531/metapth550709/m1/1/full/max/0/default.jpg",
+      "callNumber": "ark:/67531/metapth550709",
+      "collection": "UNT Portal Sanborn (collection:SANBORN)",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1905, Sheet 2. UNT ARK ark:/67531/metapth550709.",
+      "reliability": "primary_institutional",
+      "notes": "Verified in UNT OAI harvest. No measured WGS84 envelope — source only.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1905-s3",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1905, Sheet 3]",
+      "shortTitle": "1905 Rockwall Sanborn Sheet 3",
+      "institution": "University of North Texas / UT Austin Libraries GeoData",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1905",
+      "year": 1905,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth551165/",
+      "manifestUrl": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-254a80f6-5708-489b-8e8c-c93da7eba33e-cog.tif",
+      "callNumber": "ark:/67531/metapth551165",
+      "collection": "UNT Portal Sanborn (collection:SANBORN) + UT Libraries GeoData COG",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd; UT GeoData Creative Commons Public Domain Mark 1.0)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1905, Sheet 3. UNT ARK ark:/67531/metapth551165; georeferenced COG via UT GeoData utlmaps:254a80f6-5708-489b-8e8c-c93da7eba33e (envelope measured from raw.json).",
+      "reliability": "primary_institutional",
+      "notes": "UT GeoData COG envelope [-96.45903, 32.92897, -96.45548, 32.93263]. Auto-georeferenced by UT; residuals not measured here. No published Ghost Earth webp.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1911-s1",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1911, Sheet 1]",
+      "shortTitle": "1911 Rockwall Sanborn Sheet 1",
+      "institution": "University of North Texas",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1911",
+      "year": 1911,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth551263/",
+      "manifestUrl": "https://texashistory.unt.edu/iiif/ark:/67531/metapth551263/m1/1/full/max/0/default.jpg",
+      "callNumber": "ark:/67531/metapth551263",
+      "collection": "UNT Portal Sanborn (collection:SANBORN)",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1911, Sheet 1. UNT ARK ark:/67531/metapth551263.",
+      "reliability": "primary_institutional",
+      "notes": "Verified in UNT OAI harvest. No measured WGS84 envelope — source only.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1911-s2",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1911, Sheet 2]",
+      "shortTitle": "1911 Rockwall Sanborn Sheet 2",
+      "institution": "University of North Texas",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1911",
+      "year": 1911,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth553154/",
+      "manifestUrl": "https://texashistory.unt.edu/iiif/ark:/67531/metapth553154/m1/1/full/max/0/default.jpg",
+      "callNumber": "ark:/67531/metapth553154",
+      "collection": "UNT Portal Sanborn (collection:SANBORN)",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1911, Sheet 2. UNT ARK ark:/67531/metapth553154.",
+      "reliability": "primary_institutional",
+      "notes": "Verified in UNT OAI harvest. No measured WGS84 envelope — source only.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1911-s3",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1911, Sheet 3]",
+      "shortTitle": "1911 Rockwall Sanborn Sheet 3",
+      "institution": "University of North Texas",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1911",
+      "year": 1911,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth551127/",
+      "manifestUrl": "https://texashistory.unt.edu/iiif/ark:/67531/metapth551127/m1/1/full/max/0/default.jpg",
+      "callNumber": "ark:/67531/metapth551127",
+      "collection": "UNT Portal Sanborn (collection:SANBORN)",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1911, Sheet 3. UNT ARK ark:/67531/metapth551127.",
+      "reliability": "primary_institutional",
+      "notes": "Verified in UNT OAI harvest. No measured WGS84 envelope — source only.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    },
+    {
+      "id": "src-sanborn-rockwall-1911-s4",
+      "title": "Sanborn Fire Insurance Maps [Rockwall, Texas, 1911, Sheet 4]",
+      "shortTitle": "1911 Rockwall Sanborn Sheet 4",
+      "institution": "University of North Texas / UT Austin Libraries GeoData",
+      "sourceType": "sanborn_map",
+      "dateLabel": "1911",
+      "year": 1911,
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth551501/",
+      "manifestUrl": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-bfab2506-6ff9-4b39-92bf-ea48e6e730f5-cog.tif",
+      "callNumber": "ark:/67531/metapth551501",
+      "collection": "UNT Portal Sanborn (collection:SANBORN) + UT Libraries GeoData COG",
+      "rights": "Public Domain (UNT IIIF rights metadata: pd; UT GeoData Creative Commons Public Domain Mark 1.0)",
+      "citation": "Sanborn Map Company, Rockwall, Texas, 1911, Sheet 4. UNT ARK ark:/67531/metapth551501; georeferenced COG via UT GeoData utlmaps:bfab2506-6ff9-4b39-92bf-ea48e6e730f5 (envelope measured from raw.json).",
+      "reliability": "primary_institutional",
+      "notes": "UT GeoData COG envelope [-96.45873, 32.92920, -96.45502, 32.93238]. Auto-georeferenced by UT; residuals not measured here. No published Ghost Earth webp.",
+      "retrievedAt": "2026-12-16T22:15:00Z"
+    }
+  ],
+  "epochs": [
+    {
+      "id": "epoch-rockwall-1900",
+      "year": 1900,
+      "label": "1900 Rockwall Sanborn",
+      "dateLabel": "1900",
+      "epochType": "historical_map",
+      "primarySourceIds": [
+        "src-sanborn-rockwall-1900-s1",
+        "src-sanborn-rockwall-1900-s2"
+      ],
+      "mapSheetIds": [],
+      "coveragePolygonIds": ["cov-rockwall-sanborn-1900-s1"],
+      "summary": "Two downtown Sanborn sheets catalogued via UNT IIIF. Coverage polygon only for Sheet 1 (UT GeoData COG envelope). No footprints or published imagery in this release."
+    },
+    {
+      "id": "epoch-rockwall-1905",
+      "year": 1905,
+      "label": "1905 Rockwall Sanborn",
+      "dateLabel": "1905",
+      "epochType": "historical_map",
+      "primarySourceIds": [
+        "src-sanborn-rockwall-1905-s1",
+        "src-sanborn-rockwall-1905-s2",
+        "src-sanborn-rockwall-1905-s3"
+      ],
+      "mapSheetIds": [],
+      "coveragePolygonIds": ["cov-rockwall-sanborn-1905-s3"],
+      "summary": "Three downtown Sanborn sheets via UNT IIIF. Coverage polygon only for Sheet 3 (UT GeoData COG envelope). No footprints or published imagery in this release."
+    },
+    {
+      "id": "epoch-rockwall-1911",
+      "year": 1911,
+      "label": "1911 Rockwall Sanborn",
+      "dateLabel": "1911",
+      "epochType": "historical_map",
+      "primarySourceIds": [
+        "src-sanborn-rockwall-1911-s1",
+        "src-sanborn-rockwall-1911-s2",
+        "src-sanborn-rockwall-1911-s3",
+        "src-sanborn-rockwall-1911-s4"
+      ],
+      "mapSheetIds": [],
+      "coveragePolygonIds": ["cov-rockwall-sanborn-1911-s4"],
+      "summary": "Four downtown Sanborn sheets via UNT IIIF. Coverage polygon only for Sheet 4 (UT GeoData COG envelope). No footprints or published imagery in this release."
+    },
+    {
+      "id": "epoch-rockwall-1912",
+      "year": 1912,
+      "label": "1912 USGS Rockwall Topo",
+      "dateLabel": "1912",
+      "epochType": "historical_map",
+      "primarySourceIds": ["src-usgs-rockwall-1912"],
+      "mapSheetIds": [],
+      "coveragePolygonIds": ["cov-rockwall-usgs-1912-neatline"],
+      "summary": "USGS Rockwall 1:31,680 topographic sheet covering the full 7.5′ neatline. Streets/rails/drainage context only — not parcel footprints. GeoTIFF catalogued; no webp published here."
+    }
+  ],
+  "mapSheets": [],
+  "places": [],
+  "structures": [],
+  "organizations": [],
+  "occupancies": [],
+  "observations": [],
+  "events": [],
+  "claims": [],
+  "edges": [],
+  "photographs": [],
+  "infrastructure": [],
+  "coveragePolygons": [
+    {
+      "id": "cov-rockwall-sanborn-1900-s1",
+      "epochId": "epoch-rockwall-1900",
+      "year": 1900,
+      "sourceId": "src-sanborn-rockwall-1900-s1",
+      "label": "1900 Rockwall Sanborn Sheet 1 — UT GeoData COG envelope",
+      "coverageKind": "partial_block_mapping",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-96.46138, 32.92892],
+            [-96.45763, 32.92892],
+            [-96.45763, 32.9325],
+            [-96.46138, 32.9325],
+            [-96.46138, 32.92892]
+          ]
+        ]
+      },
+      "notes": "Measured envelope from UT GeoData raw.json for utlmaps:0b7250d5-d0c7-46d2-94b6-f793f8b2ff0c. Downtown blocks only; not townwide. Auto-georef residuals not measured."
+    },
+    {
+      "id": "cov-rockwall-sanborn-1905-s3",
+      "epochId": "epoch-rockwall-1905",
+      "year": 1905,
+      "sourceId": "src-sanborn-rockwall-1905-s3",
+      "label": "1905 Rockwall Sanborn Sheet 3 — UT GeoData COG envelope",
+      "coverageKind": "partial_block_mapping",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-96.45903, 32.92897],
+            [-96.45548, 32.92897],
+            [-96.45548, 32.93263],
+            [-96.45903, 32.93263],
+            [-96.45903, 32.92897]
+          ]
+        ]
+      },
+      "notes": "Measured envelope from UT GeoData raw.json for utlmaps:254a80f6-5708-489b-8e8c-c93da7eba33e. Downtown blocks only; not townwide. Auto-georef residuals not measured."
+    },
+    {
+      "id": "cov-rockwall-sanborn-1911-s4",
+      "epochId": "epoch-rockwall-1911",
+      "year": 1911,
+      "sourceId": "src-sanborn-rockwall-1911-s4",
+      "label": "1911 Rockwall Sanborn Sheet 4 — UT GeoData COG envelope",
+      "coverageKind": "partial_block_mapping",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-96.45873, 32.9292],
+            [-96.45502, 32.9292],
+            [-96.45502, 32.93238],
+            [-96.45873, 32.93238],
+            [-96.45873, 32.9292]
+          ]
+        ]
+      },
+      "notes": "Measured envelope from UT GeoData raw.json for utlmaps:bfab2506-6ff9-4b39-92bf-ea48e6e730f5. Downtown blocks only; not townwide. Auto-georef residuals not measured."
+    },
+    {
+      "id": "cov-rockwall-usgs-1912-neatline",
+      "epochId": "epoch-rockwall-1912",
+      "year": 1912,
+      "sourceId": "src-usgs-rockwall-1912",
+      "label": "1912 USGS Rockwall 7.5′ neatline",
+      "coverageKind": "corridor_survey",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-96.5, 32.875],
+            [-96.375, 32.875],
+            [-96.375, 33.0],
+            [-96.5, 33.0],
+            [-96.5, 32.875]
+          ]
+        ]
+      },
+      "notes": "Exact USGS Rockwall 7.5′ neatline from research/coverage/rockwall-tx-coverage-candidates.md. Topographic context only — not footprint mapping. No published webp in this release."
+    }
+  ]
+}
