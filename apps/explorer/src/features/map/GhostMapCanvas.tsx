@@ -8,6 +8,8 @@ import { ReconstructionBanner } from "../reconstruction/ReconstructionBanner";
 import {
   GhostMapPane,
   RECONSTRUCTION_BEARING,
+  RECONSTRUCTION_FRAME_ZOOM,
+  RECONSTRUCTION_MIN_PITCH,
   RECONSTRUCTION_MIN_ZOOM,
   RECONSTRUCTION_PITCH,
   type HoverTooltipData,
@@ -90,16 +92,16 @@ export function GhostMapCanvas() {
   const isReconstruction = mode === "reconstruction";
   const bootCenter = lastViewport?.center;
   const bootZoom = isReconstruction
-    ? Math.max(lastViewport?.zoom ?? RECONSTRUCTION_MIN_ZOOM, RECONSTRUCTION_MIN_ZOOM)
+    ? Math.max(lastViewport?.zoom ?? RECONSTRUCTION_FRAME_ZOOM, RECONSTRUCTION_MIN_ZOOM)
     : lastViewport?.zoom;
   // Deep-link / remount: never boot Reconstruction from a flat lastViewport pitch.
   const bootPitch = isReconstruction
-    ? lastViewport && lastViewport.pitch >= 40
+    ? lastViewport && lastViewport.pitch >= RECONSTRUCTION_MIN_PITCH
       ? lastViewport.pitch
       : RECONSTRUCTION_PITCH
     : lastViewport?.pitch;
   const bootBearing = isReconstruction
-    ? lastViewport && lastViewport.pitch >= 40
+    ? lastViewport && lastViewport.pitch >= RECONSTRUCTION_MIN_PITCH
       ? lastViewport.bearing
       : RECONSTRUCTION_BEARING
     : lastViewport?.bearing;

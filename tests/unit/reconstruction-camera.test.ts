@@ -19,4 +19,9 @@ describe("reconstruction camera constants", () => {
     expect(RECONSTRUCTION_FRAME_ZOOM).toBeGreaterThanOrEqual(RECONSTRUCTION_MIN_ZOOM);
     expect(RECONSTRUCTION_MIN_ZOOM).toBeGreaterThanOrEqual(14.5);
   });
+
+  it("exports a single pitch floor used by both canvas boot and pane limits", () => {
+    expect(RECONSTRUCTION_MIN_PITCH).toBeGreaterThanOrEqual(50);
+    expect(RECONSTRUCTION_PITCH).toBeGreaterThanOrEqual(RECONSTRUCTION_MIN_PITCH);
+  });
 });
