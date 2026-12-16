@@ -15,6 +15,7 @@ import {
   type ObservationResolution,
 } from "@ghost-earth/temporal-engine";
 import { detectUrbanChange, type UrbanChangeReport } from "@ghost-earth/spatial-engine";
+import { classifyStructureMassing } from "./structureMassing";
 
 export interface SheetRasterSpec {
   sheet: HistoricalMapSheet;
@@ -247,24 +248,11 @@ export function buildStructuresGeoJSON(
     const isHighlighted =
       highlightSet.has(structure.id) || highlightSet.has(structure.placeId);
 
-    const hasKnownHeight =
-      structure.estimatedHeightMeters !== null &&
-      Number.isFinite(structure.estimatedHeightMeters) &&
-      structure.estimatedHeightMeters > 0;
-    const extrusionHeight = hasKnownHeight ? structure.estimatedHeightMeters! : 0.8;
-    const note = (structure.heightDerivationNote ?? "").toLowerCase();
-    const heightClass = !hasKnownHeight
-      ? "unknown"
-      : note.includes("illustrative")
-        ? "illustrative"
-        : "estimated";
-    // Archival / survey footprints are documented; story-count heights are estimated unless marked illustrative.
-    const geometryClass =
-      heightClass === "illustrative"
-        ? "illustrative"
-        : hasKnownHeight
-          ? "estimated"
-          : "documented";
+    const massing = classifyStructureMassing({
+      estimatedHeightMeters: structure.estimatedHeightMeters,
+      heightDerivationNote: structure.heightDerivationNote,
+      sourceReliability: structure.confidence.sourceReliability,
+    });
 
     features.push({
       type: "Feature",
@@ -283,12 +271,12 @@ export function buildStructuresGeoJSON(
         isHighlighted,
         stories: structure.stories ?? -1,
         estimatedHeightMeters: structure.estimatedHeightMeters ?? -1,
-        hasKnownHeight,
-        extrusionHeight,
+        hasKnownHeight: massing.hasKnownHeight,
+        extrusionHeight: massing.extrusionHeight,
         primaryUseCategory: structure.primaryUseCategory,
         heightDerivationNote: structure.heightDerivationNote,
-        geometryClass,
-        heightClass,
+        geometryClass: massing.geometryClass,
+        heightClass: massing.heightClass,
       },
       geometry: selectBestFootprintForYear(structure, year),
     });

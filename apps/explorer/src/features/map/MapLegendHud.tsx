@@ -134,7 +134,7 @@ export function MapLegendHud({
                   style={{ fontSize: "0.66rem", color: "var(--accent-evidence)" }}
                   data-testid="reconstruction-legend-badge"
                 >
-                  Extruded · pitched view
+                  Pitched volumes · clearer on zoom
                 </span>
               ) : null}
             </div>
@@ -144,42 +144,34 @@ export function MapLegendHud({
                 <div className="ge-legend-row">
                   <span
                     className="ge-swatch"
-                    style={{ background: "rgba(193, 108, 82, 0.72)", borderColor: "var(--status-vanished)" }}
+                    style={{ background: "rgba(216, 208, 194, 0.95)", borderColor: "#d8d0c2" }}
                     aria-hidden="true"
                   />
-                  <span>Vanished massing</span>
+                  <span>Documented (solid)</span>
                 </div>
                 <div className="ge-legend-row">
                   <span
                     className="ge-swatch"
-                    style={{ background: "rgba(125, 156, 145, 0.72)", borderColor: "var(--status-surviving)" }}
+                    style={{ background: "rgba(216, 208, 194, 0.55)", borderColor: "#d8d0c2" }}
                     aria-hidden="true"
                   />
-                  <span>Surviving massing</span>
+                  <span>Estimated (softer)</span>
                 </div>
                 <div className="ge-legend-row">
                   <span
                     className="ge-swatch"
-                    style={{ background: "rgba(200, 164, 110, 0.72)", borderColor: "var(--status-altered)" }}
+                    style={{ background: "rgba(197, 194, 184, 0.4)", borderColor: "#c5c2b8" }}
                     aria-hidden="true"
                   />
-                  <span>Altered massing</span>
+                  <span>Illustrative fabric</span>
                 </div>
                 <div className="ge-legend-row">
                   <span
                     className="ge-swatch"
-                    style={{ background: "rgba(60, 71, 65, 0.85)", borderColor: "#3c4741" }}
+                    style={{ background: "rgba(244, 239, 230, 0.15)", borderColor: "#f4efe6" }}
                     aria-hidden="true"
                   />
-                  <span>Documented footprint / unknown height</span>
-                </div>
-                <div className="ge-legend-row">
-                  <span
-                    className="ge-swatch"
-                    style={{ background: "rgba(138, 122, 92, 0.85)", borderColor: "#8a7a5c" }}
-                    aria-hidden="true"
-                  />
-                  <span>Illustrative height</span>
+                  <span>Names appear on zoom</span>
                 </div>
                 {showInfrastructure ? (
                   <div className="ge-legend-row" style={{ gridColumn: "1 / -1" }}>

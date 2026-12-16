@@ -68,6 +68,98 @@ async function waitForExplorerReady(page: Page): Promise<void> {
   await page.waitForTimeout(800);
 }
 
+/** Live MapLibre probe via canvas React fiber (same pattern as prior agent probes). */
+async function probeReconstructionMap(page: Page): Promise<{
+  pitch: number;
+  outlineVis: string | null;
+  buildingVis: string | null;
+  extrusionCount: number;
+  error?: string;
+}> {
+  return page.evaluate(() => {
+    const canvas = document.querySelector("canvas.maplibregl-canvas");
+    if (!canvas) {
+      return {
+        pitch: 0,
+        outlineVis: null,
+        buildingVis: null,
+        extrusionCount: 0,
+        error: "no canvas",
+      };
+    }
+
+    const seen = new Set<object>();
+    for (let a: Element | null = canvas; a; a = a.parentElement) {
+      const fiberKey = Object.getOwnPropertyNames(a).find((x) =>
+        x.startsWith("__reactFiber$"),
+      );
+      if (!fiberKey) continue;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      for (let f = (a as any)[fiberKey], i = 0; f && i < 40; f = f.return, i++) {
+        if (seen.has(f)) continue;
+        seen.add(f);
+        let hook = f.memoizedState;
+        for (let j = 0; hook && j < 100; j++, hook = hook.next) {
+          let value = hook.memoizedState ?? hook;
+          if (value && typeof value === "object" && "current" in value) {
+            value = value.current;
+          }
+          if (
+            !value ||
+            typeof value.getStyle !== "function" ||
+            typeof value.getPitch !== "function"
+          ) {
+            continue;
+          }
+
+          const map = value;
+          const layoutVis = (layerId: string): string | null => {
+            if (!map.getLayer(layerId)) return null;
+            try {
+              const vis = map.getLayoutProperty(layerId, "visibility");
+              return typeof vis === "string" ? vis : "visible";
+            } catch {
+              return null;
+            }
+          };
+
+          // Painted features only — never treat layer visibility as a stand-in for massing.
+          const structureExtrusionIds = [
+            "ge-structures-extrusion-documented",
+            "ge-structures-extrusion-estimated",
+            "ge-structures-extrusion-illustrative",
+            "ge-structures-extrusion-unknown",
+          ];
+          let extrusionCount = 0;
+          for (const id of structureExtrusionIds) {
+            if (!map.getLayer(id)) continue;
+            try {
+              extrusionCount += map.queryRenderedFeatures({ layers: [id] }).length;
+            } catch {
+              // layer may not be queryable mid-transition
+            }
+          }
+
+          return {
+            pitch: map.getPitch() as number,
+            outlineVis: layoutVis("ge-structures-outline"),
+            buildingVis: layoutVis("building"),
+            extrusionCount,
+          };
+        }
+      }
+    }
+
+    return {
+      pitch: 0,
+      outlineVis: null,
+      buildingVis: null,
+      extrusionCount: 0,
+      error: "map not found",
+    };
+  });
+}
+
 async function dismissIntroIfVisible(page: Page): Promise<void> {
   const skipBtn = page.getByRole("button", { name: /skip intro/i }).first();
   if (await skipBtn.isVisible({ timeout: 1500 }).catch(() => false)) {
@@ -302,8 +394,26 @@ test.describe("Ghost Earth — Dallas E2E Verification Suite", () => {
     expect(page.url()).toContain("mode=reconstruction");
     await expect(page.getByTestId("reconstruction-disclosure-banner")).toBeVisible();
     await expect(page.getByTestId("reconstruction-disclosure-banner")).toContainText(
-      /Massing is schematic|documented footprints|documented/i,
+      /Pitched limestone massing|documented|estimated|illustrative|no invented buildings/i,
     );
+
+    // Fail if reconstruction falls flat: pitch floor + painted extrusions (not merely visible layers).
+    await expect
+      .poll(
+        async () => {
+          const live = await probeReconstructionMap(page);
+          return live.pitch >= 50 && live.extrusionCount > 0;
+        },
+        { timeout: 12_000 },
+      )
+      .toBe(true);
+    const probe = await probeReconstructionMap(page);
+    expect(probe.error, `reconstruction map probe failed: ${probe.error}`).toBeUndefined();
+    expect(probe.pitch).toBeGreaterThanOrEqual(50);
+    expect(probe.outlineVis).not.toBe("visible");
+    expect(probe.buildingVis).not.toBe("visible");
+    expect(probe.extrusionCount).toBeGreaterThan(0);
+
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "05-desktop-1440-reconstruction-3d.png"),
       fullPage: false,

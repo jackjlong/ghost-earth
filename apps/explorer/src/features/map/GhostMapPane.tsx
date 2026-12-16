@@ -9,7 +9,7 @@ import {
   DALLAS_STREET_CORRIDORS,
   OPENFREEMAP_DARK_STYLE_URL,
 } from "./basemapStyle";
-import type { StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 import { registerArchivalHatchPatterns } from "./hatchPatterns";
 import {
   buildContemporaryContextGeoJSON,
@@ -23,6 +23,10 @@ import {
   buildXRayOverlayGeoJSON,
   getActiveEpochSheets,
 } from "./mapDataBuilders";
+import {
+  resolveBaselineYear,
+  resolveReconstructionVisibility,
+} from "./reconstructionVisibility";
 
 export interface HoverTooltipData {
   x: number;
@@ -76,12 +80,99 @@ export interface GhostMapPaneProps {
 const DEFAULT_CENTER: LonLat = [-96.805, 32.8];
 const DEFAULT_ZOOM = 12.4;
 
-/** Mode IV — schematic 3D Reconstruction camera defaults ( pitched massing, not nadir). */
-export const RECONSTRUCTION_PITCH = 58;
-export const RECONSTRUCTION_BEARING = -24;
-export const RECONSTRUCTION_MIN_ZOOM = 16.2;
+/** Mode IV — city-scale pitched reconstruction (massing on archival / modern ground). */
+export const RECONSTRUCTION_PITCH = 62;
+export const RECONSTRUCTION_BEARING = -32;
+/** Keep the camera pitched enough that extrusions read as volumes, not flat footprints. */
+export const RECONSTRUCTION_MIN_PITCH = 54;
+/** Floor zoom so massing reads as buildings, not sparse dots on a dark basemap. */
+export const RECONSTRUCTION_MIN_ZOOM = 14.8;
+/** Opening frame: downtown city scale with readable limestone volumes. */
+export const RECONSTRUCTION_FRAME_ZOOM = 15.2;
+export const RECONSTRUCTION_FRAME_CENTER: LonLat = [-96.8005, 32.7808];
+export const RECONSTRUCTION_MAX_PITCH = 72;
+/** Researched structure names fade in on zoom — not labels alone without extrusions. */
+export const RECONSTRUCTION_LABEL_MIN_ZOOM = 15.0;
 
 const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
+
+/**
+ * MapLibre rejects data-driven stops on fill-extrusion-opacity (layer is dropped).
+ * Honesty levels therefore use separate layers with zoom-only constant opacities.
+ */
+export const STRUCTURE_EXTRUSION_LAYERS = [
+  {
+    id: "ge-structures-extrusion-documented",
+    heightClass: "documented",
+    color: "#e4ddd0",
+    opacity: [0.78, 0.92, 0.98] as const,
+  },
+  {
+    id: "ge-structures-extrusion-estimated",
+    heightClass: "estimated",
+    color: "#d8d0c2",
+    opacity: [0.64, 0.82, 0.92] as const,
+  },
+  {
+    id: "ge-structures-extrusion-illustrative",
+    heightClass: "illustrative",
+    color: "#c9c4b8",
+    opacity: [0.42, 0.58, 0.72] as const,
+  },
+  {
+    id: "ge-structures-extrusion-unknown",
+    heightClass: "unknown",
+    color: "#bbb6aa",
+    opacity: [0.38, 0.52, 0.66] as const,
+  },
+] as const;
+
+/** Zoom-only opacity stops — never nest data-driven `match`/`get` (MapLibre drops the layer). */
+export function buildStructureExtrusionOpacity(
+  opacity: readonly [number, number, number],
+): ExpressionSpecification {
+  return [
+    "interpolate",
+    ["linear"],
+    ["zoom"],
+    13.2,
+    opacity[0],
+    15.2,
+    opacity[1],
+    17.5,
+    opacity[2],
+  ];
+}
+
+/** True if any nested expression uses data-driven `match` or `get`. */
+function containsDataDrivenLookup(value: unknown): boolean {
+  if (!Array.isArray(value)) return false;
+  const op = value[0];
+  if (op === "match" || op === "get") return true;
+  return value.some((child) => containsDataDrivenLookup(child));
+}
+
+/**
+ * True only for zoom interpolations whose opacity outputs are finite numbers.
+ * Rejects data-driven `match`/`get` in any opacity stop, including nested forms.
+ */
+export function isZoomOnlyOpacityExpression(expr: unknown): boolean {
+  if (!Array.isArray(expr) || expr[0] !== "interpolate") return false;
+  if (!Array.isArray(expr[2]) || expr[2][0] !== "zoom") return false;
+  // stops: ["interpolate", ["linear"], ["zoom"], z0, o0, z1, o1, ...]
+  if (expr.length < 5 || (expr.length - 3) % 2 !== 0) return false;
+  for (let i = 3; i < expr.length; i += 2) {
+    const zoomInput = expr[i];
+    const opacityOutput = expr[i + 1];
+    if (typeof zoomInput !== "number" || !Number.isFinite(zoomInput)) return false;
+    if (typeof opacityOutput !== "number" || !Number.isFinite(opacityOutput)) return false;
+    if (containsDataDrivenLookup(opacityOutput)) return false;
+  }
+  return true;
+}
+
+/** First researched extrusion id — used as the beforeId anchor for city fabric. */
+const STRUCTURE_EXTRUSION_ANCHOR_ID = STRUCTURE_EXTRUSION_LAYERS[0].id;
 
 const INTERACTIVE_LAYER_IDS = [
   "ge-photo-points",
@@ -89,7 +180,7 @@ const INTERACTIVE_LAYER_IDS = [
   "ge-change-demolished-hatch",
   "ge-change-unobserved-hatch",
   "ge-change-fill",
-  "ge-structures-extrusion",
+  ...STRUCTURE_EXTRUSION_LAYERS.map((layer) => layer.id),
   "ge-structures-vanished-hatch",
   "ge-structures-altered-hatch",
   "ge-structures-fill",
@@ -109,15 +200,26 @@ function effectiveRasterOpacity(mode: ExplorerMode, baseOpacity: number): number
     case "ghost":
       return Math.min(baseOpacity, 0.45);
     case "reconstruction":
-      // Keep a faint archival wash so context remains, but let extruded massing dominate.
-      return Math.min(baseOpacity, 0.12);
+      // Archival aerial / topo is the ground plane of the place — keep it readable.
+      // Extrusions sit on top; modern highways are dimmed separately in reconstruction.
+      return Math.min(Math.max(baseOpacity, 0.62), 0.86);
     case "change":
       return Math.min(baseOpacity, 0.3);
   }
 }
 
 function reconstructionCameraNeedsNudge(pitch: number): boolean {
-  return pitch < 40;
+  return pitch < RECONSTRUCTION_MIN_PITCH;
+}
+
+function applyReconstructionCameraLimits(map: maplibregl.Map): void {
+  map.setMinPitch(RECONSTRUCTION_MIN_PITCH);
+  map.setMaxPitch(RECONSTRUCTION_MAX_PITCH);
+}
+
+function clearReconstructionCameraLimits(map: maplibregl.Map): void {
+  map.setMinPitch(0);
+  map.setMaxPitch(65);
 }
 
 function statusAccentColor(status: string): string {
@@ -407,42 +509,136 @@ function installOverlayLayers(map: maplibregl.Map): void {
     },
   });
 
-  // Mode IV — 3D Schematic Reconstruction extrusion layer
-  map.addLayer({
-    id: "ge-structures-extrusion",
-    type: "fill-extrusion",
-    source: "ge-structures-src",
-    layout: { visibility: "none" },
-    filter: ["==", ["get", "isActiveInYear"], true],
-    paint: {
-      "fill-extrusion-color": [
-        "case",
-        ["boolean", ["get", "isSelected"], false],
-        "#e4d9bf",
-        ["boolean", ["get", "isHighlighted"], false],
-        "#f0d59c",
-        ["==", ["get", "heightClass"], "illustrative"],
-        "#8a7a5c",
-        ["!", ["boolean", ["get", "hasKnownHeight"], false]],
-        "#3c4741",
-        [
-          "match",
-          ["get", "status"],
-          "vanished",
-          "#c16c52",
-          "surviving",
-          "#7d9c91",
-          "altered",
-          "#c8a46e",
-          "#5f747f",
-        ],
+  // Mode IV — researched massing.
+  // Failure mode to avoid: sparse tan/orange/green boxes on a dark highway map.
+  // One limestone family; honesty is opacity (split layers — MapLibre drops data-driven
+  // fill-extrusion-opacity) and labels, not candy hues.
+  for (const layer of STRUCTURE_EXTRUSION_LAYERS) {
+    map.addLayer({
+      id: layer.id,
+      type: "fill-extrusion",
+      source: "ge-structures-src",
+      layout: { visibility: "none" },
+      filter: [
+        "all",
+        ["==", ["get", "isActiveInYear"], true],
+        ["==", ["get", "heightClass"], layer.heightClass],
       ],
-      "fill-extrusion-height": ["get", "extrusionHeight"],
-      "fill-extrusion-base": 0,
-      "fill-extrusion-opacity": 0.92,
-      "fill-extrusion-vertical-gradient": true,
+      paint: {
+        "fill-extrusion-color": [
+          "case",
+          ["boolean", ["get", "isSelected"], false],
+          "#f2ebe0",
+          ["boolean", ["get", "isHighlighted"], false],
+          "#e8dfd0",
+          layer.color,
+        ],
+        "fill-extrusion-height": ["get", "extrusionHeight"],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-opacity": buildStructureExtrusionOpacity(layer.opacity),
+        "fill-extrusion-vertical-gradient": true,
+      },
+    });
+  }
+
+  // Names resolve on zoom-in so a person can tell what a mass is and where it sits.
+  map.addLayer({
+    id: "ge-structures-3d-labels",
+    type: "symbol",
+    source: "ge-structures-src",
+    minzoom: RECONSTRUCTION_LABEL_MIN_ZOOM,
+    layout: {
+      visibility: "none",
+      "text-field": ["get", "name"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        RECONSTRUCTION_LABEL_MIN_ZOOM,
+        11,
+        16.5,
+        13,
+        18.5,
+        15,
+      ],
+      "text-anchor": "center",
+      "text-allow-overlap": false,
+      "text-optional": true,
+      "text-max-width": 10,
+      "symbol-sort-key": ["-", ["to-number", ["get", "extrusionHeight"], 0]],
     },
+    paint: {
+      "text-color": "#f7f2e8",
+      "text-halo-color": "rgba(14, 16, 14, 0.92)",
+      "text-halo-width": 1.6,
+      "text-opacity": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        RECONSTRUCTION_LABEL_MIN_ZOOM,
+        0,
+        15.5,
+        0.88,
+        17,
+        0.98,
+      ],
+    },
+    filter: [
+      "all",
+      ["==", ["get", "isActiveInYear"], true],
+      ["==", ["get", "isResearched"], true],
+    ],
   });
+
+  // City-scale contemporary fabric (illustrative) — same stone family, denser place.
+  if (map.getSource("openmaptiles") && !map.getLayer("ge-city-buildings-extrusion")) {
+    map.addLayer(
+      {
+        id: "ge-city-buildings-extrusion",
+        type: "fill-extrusion",
+        source: "openmaptiles",
+        "source-layer": "building",
+        minzoom: 12.5,
+        layout: { visibility: "none" },
+        paint: {
+          "fill-extrusion-color": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            13,
+            "#a8a49a",
+            16.5,
+            "#c4bfb4",
+            18,
+            "#d2cdc4",
+          ],
+          // Always give fabric a readable height — OFM tiles often omit render_height.
+          "fill-extrusion-height": [
+            "max",
+            ["coalesce", ["get", "render_height"], 0],
+            8,
+          ],
+          "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+          "fill-extrusion-opacity": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            12.8,
+            0.55,
+            14.2,
+            0.72,
+            16,
+            0.84,
+            18,
+            0.92,
+          ],
+          "fill-extrusion-vertical-gradient": true,
+        },
+      },
+      STRUCTURE_EXTRUSION_ANCHOR_ID,
+    );
+  }
 
   // Mode V — Urban Change polygons
   map.addSource("ge-change-src", { type: "geojson", data: EMPTY_FC });
@@ -702,7 +898,8 @@ export function GhostMapPane({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [styleReadyVersion, setStyleReadyVersion] = useState(0);
   const mountedSheetIdsRef = useRef<Set<string>>(new Set());
-  const prevModeRef = useRef<ExplorerMode>(mode);
+  // null until first mode effect runs — deep-link into reconstruction must still frame downtown.
+  const prevModeRef = useRef<ExplorerMode | null>(null);
   const lastAppliedCameraNonceRef = useRef<number>(0);
 
   // Refs for fresh callbacks inside MapLibre DOM event handlers
@@ -816,8 +1013,9 @@ export function GhostMapPane({
       initialPitch ?? (reconBoot ? RECONSTRUCTION_PITCH : 0);
     const bootBearing =
       initialBearing ?? (reconBoot ? RECONSTRUCTION_BEARING : 0);
+    const bootCenter = reconBoot ? RECONSTRUCTION_FRAME_CENTER : initialCenter;
     const bootZoom = reconBoot
-      ? Math.max(initialZoom, RECONSTRUCTION_MIN_ZOOM)
+      ? Math.max(initialZoom, RECONSTRUCTION_FRAME_ZOOM)
       : initialZoom;
 
     const bootStyle: string | StyleSpecification = includeOnlineTiles
@@ -827,11 +1025,12 @@ export function GhostMapPane({
     const map = new maplibregl.Map({
       container,
       style: bootStyle,
-      center: initialCenter,
+      center: bootCenter,
       zoom: bootZoom,
       minZoom: 10.2,
       maxZoom: 19.5,
-      maxPitch: 60,
+      maxPitch: reconBoot ? RECONSTRUCTION_MAX_PITCH : 65,
+      minPitch: reconBoot ? RECONSTRUCTION_MIN_PITCH : 0,
       pitch: bootPitch,
       bearing: bootBearing,
       attributionControl: false,
@@ -1111,7 +1310,7 @@ export function GhostMapPane({
           x: screenX,
           y: screenY,
           kicker:
-            top.layer.id === "ge-structures-extrusion"
+            STRUCTURE_EXTRUSION_LAYERS.some((layer) => layer.id === top.layer.id)
               ? `3D · ${status.toUpperCase()} · ${(heightClass || "schematic").toUpperCase()}`
               : `STRUCTURE · ${status.toUpperCase()}`,
           title: String(props.name ?? "Historical Structure"),
@@ -1213,27 +1412,36 @@ export function GhostMapPane({
     const isChange = mode === "change";
     const isRecon = mode === "reconstruction";
     const isGhost = mode === "ghost";
-    const show2DFootprints = !isChange && !isRecon && (isGhost || showGhostFootprints);
-    // In Reconstruction, keep a thin ground outline under active extrusions for status readability.
-    const showReconGroundOutline = isRecon;
-
+    const epochs = dataset?.epochs ?? [];
+    const baselineYear = resolveBaselineYear(epochs);
+    const visibility = resolveReconstructionVisibility({
+      mode,
+      year,
+      baselineYear,
+      showGhostFootprints,
+    });
+    const show2DFootprints = visibility.showStructureOutlines;
+    // Reconstruction is massing, not a footprint diagram — hide 2D outlines / status strokes.
     setLayerVisibility(map, "ge-research-gaps-fill", showResearchGaps && !isRecon);
     setLayerVisibility(map, "ge-coverage-mask-fill", (showCoverageMask || isChange) && !isRecon);
     setLayerVisibility(map, "ge-coverage-mask-line", (showCoverageMask || isChange) && !isRecon);
     setLayerVisibility(map, "ge-sheet-boundaries-line", showSheetBoundaries && !isRecon);
-    setLayerVisibility(map, "ge-infrastructure-poly", showInfrastructure);
-    setLayerVisibility(map, "ge-infrastructure-line", showInfrastructure);
+    setLayerVisibility(map, "ge-infrastructure-poly", showInfrastructure && !isRecon);
+    setLayerVisibility(map, "ge-infrastructure-line", showInfrastructure && !isRecon);
+
+    // Flat contemporary context competes with pitched massing — keep it off in 3D.
+    setLayerVisibility(map, "ge-contemporary-fill", visibility.showContemporaryContext);
+    setLayerVisibility(map, "ge-contemporary-line", visibility.showContemporaryContext);
 
     setLayerVisibility(map, "ge-structures-fill", show2DFootprints);
     setLayerVisibility(map, "ge-structures-vanished-hatch", show2DFootprints);
     setLayerVisibility(map, "ge-structures-altered-hatch", show2DFootprints);
-    setLayerVisibility(map, "ge-structures-outline", show2DFootprints || showReconGroundOutline);
+    setLayerVisibility(map, "ge-structures-outline", show2DFootprints);
     setLayerVisibility(map, "ge-structures-unresolved-dash", show2DFootprints);
     setLayerVisibility(map, "ge-landmark-pins", show2DFootprints);
 
-    if (show2DFootprints || showReconGroundOutline) {
-      // Always restore the baseline outline filter/paint before mode-specific tweaks,
-      // so leaving Reconstruction does not leave a stale active-only filter behind.
+    if (show2DFootprints) {
+      // Restore baseline outline filter/paint when leaving Reconstruction.
       map.setFilter("ge-structures-outline", ["!=", ["get", "status"], "unresolved"]);
       map.setPaintProperty("ge-structures-outline", "line-opacity", [
         "case",
@@ -1255,9 +1463,6 @@ export function GhostMapPane({
         1.8,
         0.9,
       ]);
-    }
-
-    if (show2DFootprints) {
       map.setPaintProperty(
         "ge-structures-vanished-hatch",
         "fill-opacity",
@@ -1277,26 +1482,122 @@ export function GhostMapPane({
           ? ["case", ["boolean", ["get", "isResearched"], false], 0.42, 0.14]
           : ["case", ["boolean", ["get", "isResearched"], false], 0.24, 0.08],
       );
-    } else if (showReconGroundOutline) {
-      map.setFilter("ge-structures-outline", [
-        "all",
-        ["==", ["get", "isActiveInYear"], true],
-        ["!=", ["get", "status"], "unresolved"],
-      ]);
-      map.setPaintProperty("ge-structures-outline", "line-opacity", 0.55);
-      map.setPaintProperty("ge-structures-outline", "line-width", [
-        "case",
-        ["boolean", ["get", "isSelected"], false],
-        2.4,
-        ["boolean", ["get", "isHighlighted"], false],
-        2.0,
-        1.1,
-      ]);
     }
 
-    setLayerVisibility(map, "ge-structures-extrusion", isRecon);
-    if (isRecon && map.getLayer("ge-structures-extrusion")) {
-      map.setPaintProperty("ge-structures-extrusion", "fill-extrusion-opacity", 0.92);
+    for (const layer of STRUCTURE_EXTRUSION_LAYERS) {
+      setLayerVisibility(map, layer.id, visibility.showExtrusions);
+    }
+    if (map.getLayer("ge-structures-3d-labels")) {
+      setLayerVisibility(map, "ge-structures-3d-labels", visibility.showExtrusions);
+      if (visibility.showExtrusions) {
+        map.setFilter("ge-structures-3d-labels", [
+          "all",
+          ["==", ["get", "isActiveInYear"], true],
+          ["==", ["get", "isResearched"], true],
+        ]);
+      }
+    }
+
+    // Citywide OSM fabric (illustrative) only for the contemporary baseline year —
+    // never under a historical aerial, where modern massing would be a lie.
+    const showCityFabric = visibility.showCityFabric;
+    // Late-attach if style load raced before openmaptiles was ready.
+    if (
+      showCityFabric &&
+      map.getSource("openmaptiles") &&
+      !map.getLayer("ge-city-buildings-extrusion")
+    ) {
+      const beforeId = map.getLayer(STRUCTURE_EXTRUSION_ANCHOR_ID)
+        ? STRUCTURE_EXTRUSION_ANCHOR_ID
+        : undefined;
+      map.addLayer(
+        {
+          id: "ge-city-buildings-extrusion",
+          type: "fill-extrusion",
+          source: "openmaptiles",
+          "source-layer": "building",
+          minzoom: 12.5,
+          layout: { visibility: "visible" },
+          paint: {
+            "fill-extrusion-color": "#c4bfb4",
+            "fill-extrusion-height": [
+              "max",
+              ["coalesce", ["get", "render_height"], 0],
+              8,
+            ],
+            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+            "fill-extrusion-opacity": 0.82,
+            "fill-extrusion-vertical-gradient": true,
+          },
+        },
+        beforeId,
+      );
+    }
+    if (map.getLayer("ge-city-buildings-extrusion")) {
+      setLayerVisibility(map, "ge-city-buildings-extrusion", showCityFabric);
+    }
+    // Never fall back to OFM's flat building fill in reconstruction (historical or present).
+    if (map.getLayer("building")) {
+      setLayerVisibility(map, "building", visibility.showOfmBuildingFill);
+    }
+    if (isRecon) {
+      applyReconstructionCameraLimits(map);
+    } else {
+      clearReconstructionCameraLimits(map);
+    }
+    // Quiet OFM place/road labels in 3D so massing and ground stay readable.
+    for (const layer of map.getStyle()?.layers ?? []) {
+      if (!layer.id || layer.id.startsWith("ge-") || layer.type !== "symbol") continue;
+      try {
+        map.setLayoutProperty(
+          layer.id,
+          "visibility",
+          isRecon ? "none" : "visible",
+        );
+      } catch {
+        // ignore non-toggleable label layers
+      }
+    }
+
+    // Dim modern ortho under archival ground so highways do not dominate the 3D place.
+    if (map.getLayer("ge-usgs-imagery-layer")) {
+      map.setPaintProperty(
+        "ge-usgs-imagery-layer",
+        "raster-opacity",
+        isRecon ? (showCityFabric ? 0.5 : 0.18) : 0.82,
+      );
+    }
+    // Soften OFM road casings in reconstruction without permanently rewriting the style.
+    const roadOpacityStore = ((map as unknown as { __geRoadOpacity?: Map<string, unknown> })
+      .__geRoadOpacity ??= new Map<string, unknown>());
+    const styleLayers = map.getStyle()?.layers ?? [];
+    for (const layer of styleLayers) {
+      if (!layer.id || layer.id.startsWith("ge-")) continue;
+      if (layer.type !== "line") continue;
+      const idLower = layer.id.toLowerCase();
+      const isRoadish =
+        idLower.includes("road") ||
+        idLower.includes("highway") ||
+        idLower.includes("bridge") ||
+        idLower.includes("tunnel");
+      if (!isRoadish) continue;
+      try {
+        if (!roadOpacityStore.has(layer.id)) {
+          roadOpacityStore.set(layer.id, map.getPaintProperty(layer.id, "line-opacity"));
+        }
+        const original = roadOpacityStore.get(layer.id);
+        map.setPaintProperty(
+          layer.id,
+          "line-opacity",
+          isRecon
+            ? 0.2
+            : original === undefined || original === null
+              ? 1
+              : original,
+        );
+      } catch {
+        // OFM layer paint varies; skip layers that reject opacity overrides.
+      }
     }
 
     setLayerVisibility(map, "ge-change-fill", isChange);
@@ -1312,6 +1613,8 @@ export function GhostMapPane({
   }, [
     styleReadyVersion,
     mode,
+    year,
+    dataset,
     contemporaryGeoJSON,
     structuresGeoJSON,
     pinsGeoJSON,
@@ -1336,25 +1639,36 @@ export function GhostMapPane({
     const map = mapRef.current;
     if (!map || styleReadyVersion === 0) return;
 
-    const modeChanged = prevModeRef.current !== mode;
+    const firstPaint = prevModeRef.current === null;
+    const modeChanged = firstPaint || prevModeRef.current !== mode;
     const duration = prefersReducedMotion() ? 0 : 700;
 
     if (mode === "reconstruction") {
+      applyReconstructionCameraLimits(map);
       const needsPitch = reconstructionCameraNeedsNudge(map.getPitch());
-      if (modeChanged || needsPitch) {
-        const nextZoom = Math.max(
-          map.getZoom(),
-          modeChanged ? RECONSTRUCTION_MIN_ZOOM : map.getZoom(),
-        );
+      const needsFrame =
+        modeChanged ||
+        needsPitch ||
+        map.getZoom() < RECONSTRUCTION_MIN_ZOOM - 0.05;
+      if (needsFrame) {
+        // Frame downtown massing so the place reads continuous, not a high sparse overview.
         map.easeTo({
+          center: modeChanged || firstPaint ? RECONSTRUCTION_FRAME_CENTER : map.getCenter(),
           pitch: RECONSTRUCTION_PITCH,
-          bearing: modeChanged || Math.abs(map.getBearing()) < 4 ? RECONSTRUCTION_BEARING : map.getBearing(),
-          zoom: nextZoom,
-          duration: needsPitch || modeChanged ? duration : 0,
+          bearing:
+            modeChanged || firstPaint || Math.abs(map.getBearing()) < 4
+              ? RECONSTRUCTION_BEARING
+              : map.getBearing(),
+          zoom: Math.max(
+            map.getZoom(),
+            modeChanged || firstPaint ? RECONSTRUCTION_FRAME_ZOOM : RECONSTRUCTION_MIN_ZOOM,
+          ),
+          duration: firstPaint ? 0 : duration,
           essential: true,
         });
       }
     } else if (modeChanged && prevModeRef.current === "reconstruction") {
+      clearReconstructionCameraLimits(map);
       map.easeTo({ pitch: 0, bearing: 0, duration });
     }
 
@@ -1382,10 +1696,14 @@ export function GhostMapPane({
       cameraTarget.zoom ??
       Math.max(map.getZoom(), isRecon ? RECONSTRUCTION_MIN_ZOOM : 16.8);
 
+    if (isRecon) {
+      applyReconstructionCameraLimits(map);
+    }
+
     map.flyTo({
       center: [cameraTarget.lon, cameraTarget.lat],
       zoom: targetZoom,
-      pitch: targetPitch,
+      pitch: Math.max(targetPitch, isRecon ? RECONSTRUCTION_MIN_PITCH : 0),
       bearing: targetBearing,
       duration,
       essential: true,

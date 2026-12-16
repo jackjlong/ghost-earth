@@ -31,11 +31,10 @@ export function ReconstructionBanner({
           </span>
         </div>
         <p className="ge-reconstruction-banner__copy">
-          Massing is schematic, not photographic. Geometry classes:{" "}
-          <strong>documented</strong> footprints from archival plates or surveys;{" "}
-          <strong>estimated</strong> heights from recorded story counts;{" "}
-          <strong>illustrative</strong> only when a derivation note says so. Modern satellite
-          context remains visible underneath for orientation.
+          Pitched limestone massing on real ground. <strong>Documented</strong> solid,{" "}
+          <strong>estimated</strong> softer, <strong>illustrative</strong> airier. Present-day years
+          add OSM city fabric (illustrative only). Historical years extrude researched structures on
+          the archival streetscape — no invented buildings. Names resolve as you zoom in.
         </p>
       </div>
     </div>
