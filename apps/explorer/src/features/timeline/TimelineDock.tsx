@@ -13,6 +13,7 @@ import {
 } from "@ghost-earth/temporal-engine";
 import { InstrumentButton } from "../../design-system/primitives";
 import { useExplorerStore } from "../../state/explorerStore";
+import { buildTimelineEpochTicks } from "./timelineEpochTicks";
 
 export function TimelineDock() {
   const dataset = useExplorerStore((s) => s.dataset);
@@ -34,8 +35,17 @@ export function TimelineDock() {
     return [...dataset.epochs].sort((a, b) => a.year - b.year);
   }, [dataset]);
 
-  const minYear = sortedEpochs[0]?.year ?? 1892;
-  const maxYear = sortedEpochs[sortedEpochs.length - 1]?.year ?? 2026;
+  // Area 3 — tick marks only for epochs already in the dataset (no invented years).
+  const epochTicks = useMemo(
+    () => buildTimelineEpochTicks(sortedEpochs),
+    [sortedEpochs],
+  );
+
+  const minYear = epochTicks[0]?.year ?? sortedEpochs[0]?.year ?? 1892;
+  const maxYear =
+    epochTicks[epochTicks.length - 1]?.year ??
+    sortedEpochs[sortedEpochs.length - 1]?.year ??
+    2026;
   const span = Math.max(1, maxYear - minYear);
 
   const resolution = useMemo(
@@ -366,21 +376,24 @@ export function TimelineDock() {
             />
           ))}
 
-          {/* Verified Observation Epoch Markers */}
-          {sortedEpochs.map((ep) => {
-            const pct = toPercent(ep.year);
-            const isMatched = resolution.matchedEpoch?.id === ep.id;
+          {/* Verified Observation Epoch Markers — years present in the dataset only */}
+          {epochTicks.map((tick) => {
+            const isMatched = resolution.matchedEpoch?.id === tick.id;
             return (
               <button
-                key={ep.id}
+                key={tick.id}
                 type="button"
-                className={`ge-epoch-tick ${isMatched ? "is-active" : ""}`}
-                style={{ left: `${pct}%` }}
-                onClick={() => setSelectedYear(ep.year)}
-                title={`${ep.year} — ${ep.label}`}
-                aria-label={`Jump to ${ep.year} ${ep.label}`}
+                className={`ge-epoch-tick ${isMatched ? "is-active" : ""}${tick.isBaseline ? " ge-epoch-tick--baseline" : ""}`}
+                style={{ left: `${tick.percent}%` }}
+                onClick={() => setSelectedYear(tick.year)}
+                title={`${tick.year} — ${tick.label}`}
+                aria-label={`Jump to ${tick.year} ${tick.label}`}
+                data-testid={`timeline-epoch-tick-${tick.year}`}
+                data-epoch-id={tick.id}
               >
-                <span className="ge-epoch-tick-label">{ep.year}</span>
+                <span className="ge-epoch-tick-label">
+                  {tick.isBaseline ? `${tick.year} Present` : tick.year}
+                </span>
               </button>
             );
           })}
