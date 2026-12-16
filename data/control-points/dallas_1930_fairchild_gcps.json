@@ -1,0 +1,570 @@
+{
+  "sheet_id": "dallas_1930_fairchild",
+  "generated_at": "2026-12-16T10:39:59Z",
+  "source_image": "data/raw/smu_1930/dmp052b_downtown_unlabeled.jpg",
+  "output_webp": "/imagery/maps/dallas_1930_fairchild.webp",
+  "local_file": "public/imagery/maps/dallas_1930_fairchild.webp",
+  "bytes": 847574,
+  "raw_width_px": 2800,
+  "raw_height_px": 2277,
+  "width_px": 2009,
+  "height_px": 1216,
+  "crs": "EPSG:3857",
+  "audit_crs": "EPSG:32614",
+  "method": "affine",
+  "is_orthorectified": false,
+  "bounds_3857": [
+    -10777283.605358604,
+    3865079.7333084326,
+    -10774335.215153966,
+    3866864.815853733
+  ],
+  "transform_3857": [
+    1.4675909430752825,
+    0.0,
+    -10777283.605358604,
+    0.0,
+    -1.4679955142273684,
+    3866864.815853733
+  ],
+  "bounds": [
+    -96.8139858,
+    32.772,
+    -96.7875,
+    32.7854823
+  ],
+  "cornerCoordinates": [
+    [
+      -96.8139858,
+      32.7854823
+    ],
+    [
+      -96.7875,
+      32.7854823
+    ],
+    [
+      -96.7875,
+      32.772
+    ],
+    [
+      -96.8139858,
+      32.772
+    ]
+  ],
+  "coveragePolygon": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -96.8133992,
+          32.7720388
+        ],
+        [
+          -96.8134519,
+          32.7723049
+        ],
+        [
+          -96.8139792,
+          32.7854767
+        ],
+        [
+          -96.7875066,
+          32.7851663
+        ],
+        [
+          -96.7875066,
+          32.7720388
+        ],
+        [
+          -96.8133992,
+          32.7720388
+        ]
+      ]
+    ]
+  },
+  "coverageAreaM2": 3616634.5,
+  "metrics_utm14_meters": {
+    "controlPointCount": 15,
+    "independentCheckpointCount": 6,
+    "combinedRmsMeters": 5.39,
+    "trainRmsMeters": 5.94,
+    "independentCheckpointRmsMeters": 3.86,
+    "leaveOneOutRmsMeters": 6.76,
+    "maxResidualMeters": 9.9
+  },
+  "georef_audit": {
+    "method": "affine",
+    "version": "ghost-earth-aerial-affine-v1-2026",
+    "auditCrs": "EPSG:32614",
+    "controlPoints": [
+      {
+        "id": "gcp-dallas_1930_fairchild-01",
+        "pixelX": 449.21,
+        "pixelY": 533.34,
+        "lon": -96.8080637,
+        "lat": 32.7795692,
+        "label": "Elm Street & North Houston Street (control)",
+        "residualMeters": 5.87
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-02",
+        "pixelX": 466.68,
+        "pixelY": 599.25,
+        "lon": -96.8078333,
+        "lat": 32.7788384,
+        "label": "Main Street & South Houston Street (checkpoint)",
+        "residualMeters": 2.0
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-03",
+        "pixelX": 483.83,
+        "pixelY": 666.74,
+        "lon": -96.8076072,
+        "lat": 32.7780901,
+        "label": "Commerce Street & South Houston Street (control)",
+        "residualMeters": 5.25
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-04",
+        "pixelX": 535.3,
+        "pixelY": 873.78,
+        "lon": -96.8069287,
+        "lat": 32.7757945,
+        "label": "South Houston Street & Young Street (control)",
+        "residualMeters": 9.9
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-05",
+        "pixelX": 584.27,
+        "pixelY": 498.44,
+        "lon": -96.806283,
+        "lat": 32.7799561,
+        "label": "Elm Street & North Market Street (checkpoint)",
+        "residualMeters": 2.11
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-06",
+        "pixelX": 600.79,
+        "pixelY": 565.99,
+        "lon": -96.8060653,
+        "lat": 32.7792072,
+        "label": "Main Street & South Market Street (control)",
+        "residualMeters": 3.36
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-07",
+        "pixelX": 617.44,
+        "pixelY": 633.33,
+        "lon": -96.8058458,
+        "lat": 32.7784605,
+        "label": "Commerce Street & South Market Street (control)",
+        "residualMeters": 7.94
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-08",
+        "pixelX": 718.08,
+        "pixelY": 464.48,
+        "lon": -96.804519,
+        "lat": 32.7803326,
+        "label": "Elm Street & North Lamar Street (control)",
+        "residualMeters": 4.59
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-09",
+        "pixelX": 734.98,
+        "pixelY": 532.78,
+        "lon": -96.8042961,
+        "lat": 32.7795754,
+        "label": "Main Street & South Lamar Street (checkpoint)",
+        "residualMeters": 6.1
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-10",
+        "pixelX": 802.35,
+        "pixelY": 801.41,
+        "lon": -96.803408,
+        "lat": 32.776597,
+        "label": "South Lamar Street & Young Street (control)",
+        "residualMeters": 5.34
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-11",
+        "pixelX": 1079.2,
+        "pixelY": 374.31,
+        "lon": -96.7997581,
+        "lat": 32.7813324,
+        "label": "Elm Street & North Akard Street (control)",
+        "residualMeters": 2.95
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-12",
+        "pixelX": 1096.13,
+        "pixelY": 441.93,
+        "lon": -96.7995349,
+        "lat": 32.7805827,
+        "label": "Main Street & North Akard Street (checkpoint)",
+        "residualMeters": 4.04
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-13",
+        "pixelX": 1112.51,
+        "pixelY": 509.17,
+        "lon": -96.7993189,
+        "lat": 32.7798371,
+        "label": "Commerce Street & South Akard Street (control)",
+        "residualMeters": 5.87
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-14",
+        "pixelX": 1262.79,
+        "pixelY": 328.89,
+        "lon": -96.7973377,
+        "lat": 32.7818359,
+        "label": "Elm Street & North Ervay Street (control)",
+        "residualMeters": 5.22
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-15",
+        "pixelX": 1279.6,
+        "pixelY": 396.65,
+        "lon": -96.7971161,
+        "lat": 32.7810847,
+        "label": "Main Street & North Ervay Street (checkpoint)",
+        "residualMeters": 3.8
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-16",
+        "pixelX": 1296.63,
+        "pixelY": 463.57,
+        "lon": -96.7968916,
+        "lat": 32.7803427,
+        "label": "Commerce Street & South Ervay Street (control)",
+        "residualMeters": 3.95
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-17",
+        "pixelX": 1488.19,
+        "pixelY": 272.97,
+        "lon": -96.7943661,
+        "lat": 32.7824559,
+        "label": "Elm Street & North Harwood Street (control)",
+        "residualMeters": 5.7
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-18",
+        "pixelX": 1504.96,
+        "pixelY": 340.07,
+        "lon": -96.794145,
+        "lat": 32.781712,
+        "label": "Main Street & North Harwood Street (checkpoint)",
+        "residualMeters": 0.9
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-19",
+        "pixelX": 1516.62,
+        "pixelY": 406.53,
+        "lon": -96.7939913,
+        "lat": 32.7809751,
+        "label": "Commerce Street & South Harwood Street (control)",
+        "residualMeters": 5.31
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-20",
+        "pixelX": 1633.0,
+        "pixelY": 238.06,
+        "lon": -96.792457,
+        "lat": 32.782843,
+        "label": "Elm Street & North Pearl Expressway (control)",
+        "residualMeters": 8.67
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild-21",
+        "pixelX": 1649.42,
+        "pixelY": 374.11,
+        "lon": -96.7922406,
+        "lat": 32.7813346,
+        "label": "Commerce Street & South Pearl Expressway (control)",
+        "residualMeters": 5.28
+      }
+    ],
+    "rmsErrorMeters": 5.39,
+    "maxResidualMeters": 9.9,
+    "estimatedUncertaintyMeters": 6.76,
+    "notes": "October 1930 Fairchild Aerial Surveys photograph of Downtown Dallas (SMU Central University Libraries dmp052b). Affine warp of unrectified historical aerial photograph (NOT DEM-orthorectified; skyscraper rooflines exhibit ~5\u201315 m radial perspective displacement). Audited in EPSG:32614 (UTM 14N): 15 control points (RMS 5.94 m), 6 independent checkpoints (RMS 3.86 m), LOO CV RMS 6.76 m, combined RMS 5.39 m."
+  },
+  "gcp_audit_detail": [
+    {
+      "id": "gcp-dallas_1930_fairchild-01",
+      "intersection": "Elm Street & North Houston Street",
+      "role": "control_point",
+      "rawPixelX": 552.0,
+      "rawPixelY": 566.0,
+      "warpedPixelX": 449.21,
+      "warpedPixelY": 533.34,
+      "lon": -96.8080637,
+      "lat": 32.7795692,
+      "fitResidualMeters": 5.87,
+      "looResidualMeters": 7.35
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-02",
+      "intersection": "Main Street & South Houston Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 569.0,
+      "rawPixelY": 642.0,
+      "warpedPixelX": 466.68,
+      "warpedPixelY": 599.25,
+      "lon": -96.8078333,
+      "lat": 32.7788384,
+      "fitResidualMeters": 2.0,
+      "looResidualMeters": 2.31
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-03",
+      "intersection": "Commerce Street & South Houston Street",
+      "role": "control_point",
+      "rawPixelX": 586.0,
+      "rawPixelY": 716.0,
+      "warpedPixelX": 483.83,
+      "warpedPixelY": 666.74,
+      "lon": -96.8076072,
+      "lat": 32.7780901,
+      "fitResidualMeters": 5.25,
+      "looResidualMeters": 6.0
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-04",
+      "intersection": "South Houston Street & Young Street",
+      "role": "control_point",
+      "rawPixelX": 640.0,
+      "rawPixelY": 922.0,
+      "warpedPixelX": 535.3,
+      "warpedPixelY": 873.78,
+      "lon": -96.8069287,
+      "lat": 32.7757945,
+      "fitResidualMeters": 9.9,
+      "looResidualMeters": 15.84
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-05",
+      "intersection": "Elm Street & North Market Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 720.0,
+      "rawPixelY": 530.0,
+      "warpedPixelX": 584.27,
+      "warpedPixelY": 498.44,
+      "lon": -96.806283,
+      "lat": 32.7799561,
+      "fitResidualMeters": 2.11,
+      "looResidualMeters": 2.5
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-06",
+      "intersection": "Main Street & South Market Street",
+      "role": "control_point",
+      "rawPixelX": 737.0,
+      "rawPixelY": 606.0,
+      "warpedPixelX": 600.79,
+      "warpedPixelY": 565.99,
+      "lon": -96.8060653,
+      "lat": 32.7792072,
+      "fitResidualMeters": 3.36,
+      "looResidualMeters": 3.73
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-07",
+      "intersection": "Commerce Street & South Market Street",
+      "role": "control_point",
+      "rawPixelX": 754.0,
+      "rawPixelY": 681.0,
+      "warpedPixelX": 617.44,
+      "warpedPixelY": 633.33,
+      "lon": -96.8058458,
+      "lat": 32.7784605,
+      "fitResidualMeters": 7.94,
+      "looResidualMeters": 8.76
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-08",
+      "intersection": "Elm Street & North Lamar Street",
+      "role": "control_point",
+      "rawPixelX": 884.0,
+      "rawPixelY": 492.0,
+      "warpedPixelX": 718.08,
+      "warpedPixelY": 464.48,
+      "lon": -96.804519,
+      "lat": 32.7803326,
+      "fitResidualMeters": 4.59,
+      "looResidualMeters": 5.26
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-09",
+      "intersection": "Main Street & South Lamar Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 902.0,
+      "rawPixelY": 570.0,
+      "warpedPixelX": 734.98,
+      "warpedPixelY": 532.78,
+      "lon": -96.8042961,
+      "lat": 32.7795754,
+      "fitResidualMeters": 6.1,
+      "looResidualMeters": 6.57
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-10",
+      "intersection": "South Lamar Street & Young Street",
+      "role": "control_point",
+      "rawPixelX": 980.0,
+      "rawPixelY": 845.0,
+      "warpedPixelX": 802.35,
+      "warpedPixelY": 801.41,
+      "lon": -96.803408,
+      "lat": 32.776597,
+      "fitResidualMeters": 5.34,
+      "looResidualMeters": 8.2
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-11",
+      "intersection": "Elm Street & North Akard Street",
+      "role": "control_point",
+      "rawPixelX": 1345.0,
+      "rawPixelY": 392.0,
+      "warpedPixelX": 1079.2,
+      "warpedPixelY": 374.31,
+      "lon": -96.7997581,
+      "lat": 32.7813324,
+      "fitResidualMeters": 2.95,
+      "looResidualMeters": 3.24
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-12",
+      "intersection": "Main Street & North Akard Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 1364.0,
+      "rawPixelY": 466.0,
+      "warpedPixelX": 1096.13,
+      "warpedPixelY": 441.93,
+      "lon": -96.7995349,
+      "lat": 32.7805827,
+      "fitResidualMeters": 4.04,
+      "looResidualMeters": 4.27
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-13",
+      "intersection": "Commerce Street & South Akard Street",
+      "role": "control_point",
+      "rawPixelX": 1382.0,
+      "rawPixelY": 539.0,
+      "warpedPixelX": 1112.51,
+      "warpedPixelY": 509.17,
+      "lon": -96.7993189,
+      "lat": 32.7798371,
+      "fitResidualMeters": 5.87,
+      "looResidualMeters": 6.29
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-14",
+      "intersection": "Elm Street & North Ervay Street",
+      "role": "control_point",
+      "rawPixelX": 1577.0,
+      "rawPixelY": 339.0,
+      "warpedPixelX": 1262.79,
+      "warpedPixelY": 328.89,
+      "lon": -96.7973377,
+      "lat": 32.7818359,
+      "fitResidualMeters": 5.22,
+      "looResidualMeters": 5.82
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-15",
+      "intersection": "Main Street & North Ervay Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 1595.0,
+      "rawPixelY": 413.0,
+      "warpedPixelX": 1279.6,
+      "warpedPixelY": 396.65,
+      "lon": -96.7971161,
+      "lat": 32.7810847,
+      "fitResidualMeters": 3.8,
+      "looResidualMeters": 4.09
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-16",
+      "intersection": "Commerce Street & South Ervay Street",
+      "role": "control_point",
+      "rawPixelX": 1612.0,
+      "rawPixelY": 487.0,
+      "warpedPixelX": 1296.63,
+      "warpedPixelY": 463.57,
+      "lon": -96.7968916,
+      "lat": 32.7803427,
+      "fitResidualMeters": 3.95,
+      "looResidualMeters": 4.35
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-17",
+      "intersection": "Elm Street & North Harwood Street",
+      "role": "control_point",
+      "rawPixelX": 1855.0,
+      "rawPixelY": 275.0,
+      "warpedPixelX": 1488.19,
+      "warpedPixelY": 272.97,
+      "lon": -96.7943661,
+      "lat": 32.7824559,
+      "fitResidualMeters": 5.7,
+      "looResidualMeters": 6.66
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-18",
+      "intersection": "Main Street & North Harwood Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 1874.0,
+      "rawPixelY": 350.0,
+      "warpedPixelX": 1504.96,
+      "warpedPixelY": 340.07,
+      "lon": -96.794145,
+      "lat": 32.781712,
+      "fitResidualMeters": 0.9,
+      "looResidualMeters": 1.02
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-19",
+      "intersection": "Commerce Street & South Harwood Street",
+      "role": "control_point",
+      "rawPixelX": 1888.0,
+      "rawPixelY": 425.0,
+      "warpedPixelX": 1516.62,
+      "warpedPixelY": 406.53,
+      "lon": -96.7939913,
+      "lat": 32.7809751,
+      "fitResidualMeters": 5.31,
+      "looResidualMeters": 6.24
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-20",
+      "intersection": "Elm Street & North Pearl Expressway",
+      "role": "control_point",
+      "rawPixelX": 2032.0,
+      "rawPixelY": 236.0,
+      "warpedPixelX": 1633.0,
+      "warpedPixelY": 238.06,
+      "lon": -96.792457,
+      "lat": 32.782843,
+      "fitResidualMeters": 8.67,
+      "looResidualMeters": 10.61
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild-21",
+      "intersection": "Commerce Street & South Pearl Expressway",
+      "role": "control_point",
+      "rawPixelX": 2050.0,
+      "rawPixelY": 388.0,
+      "warpedPixelX": 1649.42,
+      "warpedPixelY": 374.11,
+      "lon": -96.7922406,
+      "lat": 32.7813346,
+      "fitResidualMeters": 5.28,
+      "looResidualMeters": 6.55
+    }
+  ]
+}

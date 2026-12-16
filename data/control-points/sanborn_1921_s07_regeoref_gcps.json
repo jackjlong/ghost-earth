@@ -1,0 +1,104 @@
+{
+  "method": "affine",
+  "version": "ghost-earth-gcp-v1-regeoref-2026",
+  "auditCrs": "EPSG:32614",
+  "controlPoints": [
+    {
+      "id": "gcp-1921-s07-01",
+      "pixelX": 327.4,
+      "pixelY": 606.96,
+      "lon": -96.8017221,
+      "lat": 32.7801213,
+      "label": "Main Street & Murphy Drive (control)",
+      "residualMeters": 2.67
+    },
+    {
+      "id": "gcp-1921-s07-02",
+      "pixelX": 622.16,
+      "pixelY": 533.32,
+      "lon": -96.8009635,
+      "lat": 32.7802806,
+      "label": "Main Street & South Field Street (control)",
+      "residualMeters": 6.43
+    },
+    {
+      "id": "gcp-1921-s07-03",
+      "pixelX": 1177.27,
+      "pixelY": 393.67,
+      "lon": -96.7995349,
+      "lat": 32.7805827,
+      "label": "Main Street & South Akard Street (control)",
+      "residualMeters": 3.43
+    },
+    {
+      "id": "gcp-1921-s07-04",
+      "pixelX": 412.84,
+      "pixelY": 952.1,
+      "lon": -96.8015022,
+      "lat": 32.7793747,
+      "label": "Commerce Street & Murphy Drive (checkpoint)",
+      "residualMeters": 1.49
+    },
+    {
+      "id": "gcp-1921-s07-05",
+      "pixelX": 717.9,
+      "pixelY": 877.72,
+      "lon": -96.8007171,
+      "lat": 32.7795356,
+      "label": "Commerce Street & South Field Street (control)",
+      "residualMeters": 1.24
+    },
+    {
+      "id": "gcp-1921-s07-06",
+      "pixelX": 1261.2,
+      "pixelY": 738.34,
+      "lon": -96.7993189,
+      "lat": 32.7798371,
+      "label": "Commerce Street & South Akard Street (control)",
+      "residualMeters": 6.28
+    },
+    {
+      "id": "gcp-1921-s07-07",
+      "pixelX": 806.89,
+      "pixelY": 1196.82,
+      "lon": -96.8004881,
+      "lat": 32.7788453,
+      "label": "Jackson Street & South Field Street (checkpoint)",
+      "residualMeters": 7.01
+    },
+    {
+      "id": "gcp-1921-s07-08",
+      "pixelX": 1279.54,
+      "pixelY": 1080.14,
+      "lon": -96.7992717,
+      "lat": 32.7790977,
+      "label": "Jackson Street & South Akard Street (control)",
+      "residualMeters": 5.8
+    },
+    {
+      "id": "gcp-1921-s07-09",
+      "pixelX": 845.04,
+      "pixelY": 1506.49,
+      "lon": -96.8003899,
+      "lat": 32.7781754,
+      "label": "South Field Street & Wood Street (control)",
+      "residualMeters": 2.66
+    },
+    {
+      "id": "gcp-1921-s07-10",
+      "pixelX": 1343.45,
+      "pixelY": 1389.12,
+      "lon": -96.7991072,
+      "lat": 32.7784293,
+      "label": "South Akard Street & Wood Street (checkpoint)",
+      "residualMeters": 4.94
+    }
+  ],
+  "rmsErrorMeters": 4.67,
+  "trainRmsErrorMeters": 4.14,
+  "checkpointRmsErrorMeters": 6.67,
+  "maxResidualMeters": 7.01,
+  "originalUtGeoDataShiftRmsMeters": 83.66,
+  "estimatedUncertaintyMeters": 6.67,
+  "notes": "Re-georeferenced via 10-point affine transform against OSM street intersections in EPSG:32614 (7 control points RMS 4.14 m; 3 independent checkpoints RMS 6.67 m; combined RMS 4.67 m). Corrects a 83.7 m (~1-block northward) registration offset detected during visual QA of the upstream UT GeoData GeoTIFF."
+}

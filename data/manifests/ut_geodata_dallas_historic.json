@@ -1,0 +1,82 @@
+{
+  "links": {
+    "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=20&q=Dallas+historical+map",
+    "last": "https://geodata.lib.utexas.edu/catalog.json?page=0&per_page=20&q=Dallas+historical+map"
+  },
+  "meta": {
+    "pages": {
+      "current_page": 1,
+      "next_page": null,
+      "prev_page": null,
+      "total_pages": 0,
+      "limit_value": 20,
+      "offset_value": 0,
+      "total_count": 0,
+      "first_page?": true,
+      "last_page?": false
+    }
+  },
+  "data": [],
+  "included": [
+    {
+      "type": "search_field",
+      "id": "all_fields",
+      "attributes": {
+        "label": "All Fields"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=20&q=Dallas+historical+map&search_field=all_fields"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "score desc, dct_title_sort asc",
+      "attributes": {
+        "label": "Relevance"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=20&q=Dallas+historical+map&sort=score+desc%2C+dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "gbl_indexYear_im desc, dct_title_sort asc",
+      "attributes": {
+        "label": "Year (Newest first)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=20&q=Dallas+historical+map&sort=gbl_indexYear_im+desc%2C+dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "gbl_indexYear_im asc, dct_title_sort asc",
+      "attributes": {
+        "label": "Year (Oldest first)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=20&q=Dallas+historical+map&sort=gbl_indexYear_im+asc%2C+dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "dct_title_sort asc",
+      "attributes": {
+        "label": "Title (A-Z)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=20&q=Dallas+historical+map&sort=dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "dct_title_sort desc",
+      "attributes": {
+        "label": "Title (Z-A)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=20&q=Dallas+historical+map&sort=dct_title_sort+desc"
+      }
+    }
+  ]
+}

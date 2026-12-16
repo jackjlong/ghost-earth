@@ -1,0 +1,462 @@
+{
+  "alignmentOverlays": [
+    {
+      "sheetId": "dallas_1905_sanborn_mosaic",
+      "outputPlot": "data/validated/alignment_check_1905_mosaic.png",
+      "rasterSizePx": [
+        2396,
+        1384
+      ],
+      "manifestSizePx": [
+        2396,
+        1384
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 237,
+      "historicStructuresOverlaid": 137,
+      "keyIntersectionsOverlaid": 98,
+      "projectionDelta": {
+        "centerDeltaPx": 0.014,
+        "centerDeltaMeters": 0.008,
+        "metersPerPxGround": 0.6
+      }
+    },
+    {
+      "sheetId": "dallas_1921_sanborn_mosaic",
+      "outputPlot": "data/validated/alignment_check_1921_mosaic.png",
+      "rasterSizePx": [
+        2396,
+        1132
+      ],
+      "manifestSizePx": [
+        2396,
+        1132
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 189,
+      "historicStructuresOverlaid": 117,
+      "keyIntersectionsOverlaid": 83,
+      "projectionDelta": {
+        "centerDeltaPx": 0.005,
+        "centerDeltaMeters": 0.003,
+        "metersPerPxGround": 0.569
+      }
+    },
+    {
+      "sheetId": "dallas_1930_fairchild",
+      "outputPlot": "data/validated/alignment_check_1930_fairchild.png",
+      "rasterSizePx": [
+        2009,
+        1216
+      ],
+      "manifestSizePx": [
+        2009,
+        1216
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 297,
+      "historicStructuresOverlaid": 170,
+      "keyIntersectionsOverlaid": 141,
+      "projectionDelta": {
+        "centerDeltaPx": 0.022,
+        "centerDeltaMeters": 0.027,
+        "metersPerPxGround": 1.234
+      }
+    },
+    {
+      "sheetId": "dallas_1945_usda",
+      "outputPlot": "data/validated/alignment_check_1945_usda.png",
+      "rasterSizePx": [
+        2048,
+        961
+      ],
+      "manifestSizePx": [
+        2048,
+        961
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 240,
+      "historicStructuresOverlaid": 127,
+      "keyIntersectionsOverlaid": 110,
+      "projectionDelta": {
+        "centerDeltaPx": 0.016,
+        "centerDeltaMeters": 0.021,
+        "metersPerPxGround": 1.325
+      }
+    },
+    {
+      "sheetId": "sanborn_1892_s07",
+      "outputPlot": "data/validated/alignment_check_1892_s07.png",
+      "rasterSizePx": [
+        1834,
+        2048
+      ],
+      "manifestSizePx": [
+        1834,
+        2048
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 46,
+      "historicStructuresOverlaid": 26,
+      "keyIntersectionsOverlaid": 26,
+      "projectionDelta": {
+        "centerDeltaPx": 0.014,
+        "centerDeltaMeters": 0.003,
+        "metersPerPxGround": 0.232
+      }
+    },
+    {
+      "sheetId": "sanborn_1892_s16",
+      "outputPlot": "data/validated/alignment_check_1892_s16.png",
+      "rasterSizePx": [
+        1910,
+        2035
+      ],
+      "manifestSizePx": [
+        1910,
+        2035
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 73,
+      "historicStructuresOverlaid": 45,
+      "keyIntersectionsOverlaid": 18,
+      "projectionDelta": {
+        "centerDeltaPx": 0.009,
+        "centerDeltaMeters": 0.002,
+        "metersPerPxGround": 0.263
+      }
+    },
+    {
+      "sheetId": "sanborn_1921_s07",
+      "outputPlot": "data/validated/alignment_check_1921_s07.png",
+      "rasterSizePx": [
+        1689,
+        2023
+      ],
+      "manifestSizePx": [
+        1689,
+        2023
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 51,
+      "historicStructuresOverlaid": 33,
+      "keyIntersectionsOverlaid": 19,
+      "projectionDelta": {
+        "centerDeltaPx": 0.003,
+        "centerDeltaMeters": 0.001,
+        "metersPerPxGround": 0.241
+      }
+    },
+    {
+      "sheetId": "sanborn_1921_s1c",
+      "outputPlot": "data/validated/alignment_check_1921_s1c.png",
+      "rasterSizePx": [
+        2018,
+        2048
+      ],
+      "manifestSizePx": [
+        2018,
+        2048
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 297,
+      "historicStructuresOverlaid": 169,
+      "keyIntersectionsOverlaid": 142,
+      "projectionDelta": {
+        "centerDeltaPx": 0.053,
+        "centerDeltaMeters": 0.052,
+        "metersPerPxGround": 0.997
+      }
+    },
+    {
+      "sheetId": "dallas_1958_usgs_24k",
+      "outputPlot": "data/validated/alignment_check_1958_usgs.png",
+      "rasterSizePx": [
+        1800,
+        1318
+      ],
+      "manifestSizePx": [
+        1800,
+        1318
+      ],
+      "sizeMatchesDisk": true,
+      "osmBuildingsOverlaid": 297,
+      "historicStructuresOverlaid": 170,
+      "keyIntersectionsOverlaid": 147,
+      "projectionDelta": {
+        "centerDeltaPx": 0.03,
+        "centerDeltaMeters": 0.04,
+        "metersPerPxGround": 1.352
+      }
+    }
+  ],
+  "datasetPresent": true,
+  "datasetAudit": {
+    "counts": {
+      "epochs": 7,
+      "epochYears": [
+        1892,
+        1905,
+        1921,
+        1930,
+        1945,
+        1958,
+        2026
+      ],
+      "mapSheets": 15,
+      "sources": 47,
+      "places": 39,
+      "structuresTotal": 170,
+      "structuresVanished": 20,
+      "structuresSurviving": 135,
+      "structuresAltered": 15,
+      "structuresUnresolved": 0,
+      "organizations": 24,
+      "occupancies": 32,
+      "observations": 239,
+      "events": 19,
+      "claims": 67,
+      "claimsWithEvidenceRegion": 67,
+      "edges": 63,
+      "replacementEdges": 26,
+      "placesWithMultipleStructures": 14,
+      "photographs": 23,
+      "infrastructure": 8,
+      "coveragePolygons": 16
+    },
+    "errors": [],
+    "warnings": [
+      "Claim claim-0062 (Old Channel of the Trinity River (Pre-1930 Meander)) on dallas_1930_fairchild: crop center is 276.46 m from entity centroid",
+      "Claim claim-0063 (Texas & Pacific Railway / Pacific Avenue Grade Tracks) on sanborn_1905_s07: crop center is 167.35 m from entity centroid",
+      "Claim claim-0064 (GC&SF Railway Murphy Street Freight Spur) on sanborn_1905_s106: crop center is 330.71 m from entity centroid",
+      "Claim claim-0065 (Houston & Texas Central (H&TC) Railroad Corridor (now Central Expressway)) on dallas_1958_usgs_24k: crop center is 241.11 m from entity centroid"
+    ],
+    "mapSheetsAudit": [
+      {
+        "id": "sanborn_1892_s07",
+        "year": 1892,
+        "imagePx": [
+          1834,
+          2048
+        ],
+        "bytes": 350364,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1892_s16",
+        "year": 1892,
+        "imagePx": [
+          1910,
+          2035
+        ],
+        "bytes": 228564,
+        "method": "native_georeferenced",
+        "gcpCount": 7,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1905_s04",
+        "year": 1905,
+        "imagePx": [
+          1857,
+          2047
+        ],
+        "bytes": 275422,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1905_s07",
+        "year": 1905,
+        "imagePx": [
+          1871,
+          2047
+        ],
+        "bytes": 268430,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1905_s106",
+        "year": 1905,
+        "imagePx": [
+          2046,
+          2027
+        ],
+        "bytes": 268994,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1905_s107",
+        "year": 1905,
+        "imagePx": [
+          1887,
+          2048
+        ],
+        "bytes": 292150,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1905_s108",
+        "year": 1905,
+        "imagePx": [
+          1811,
+          2048
+        ],
+        "bytes": 385420,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1921_s1c",
+        "year": 1921,
+        "imagePx": [
+          2018,
+          2048
+        ],
+        "bytes": 485162,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 4.5
+      },
+      {
+        "id": "sanborn_1921_s02",
+        "year": 1921,
+        "imagePx": [
+          1839,
+          2048
+        ],
+        "bytes": 431354,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1921_s07",
+        "year": 1921,
+        "imagePx": [
+          1689,
+          2023
+        ],
+        "bytes": 251690,
+        "method": "affine",
+        "gcpCount": 10,
+        "rmsErrorMeters": 4.67,
+        "maxResidualMeters": 7.01,
+        "estimatedUncertaintyMeters": 6.67
+      },
+      {
+        "id": "sanborn_1921_s08",
+        "year": 1921,
+        "imagePx": [
+          1818,
+          2048
+        ],
+        "bytes": 399108,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "sanborn_1921_s11",
+        "year": 1921,
+        "imagePx": [
+          1776,
+          2048
+        ],
+        "bytes": 424832,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5
+      },
+      {
+        "id": "dallas_1930_fairchild",
+        "year": 1930,
+        "imagePx": [
+          2009,
+          1216
+        ],
+        "bytes": 847574,
+        "method": "affine",
+        "gcpCount": 21,
+        "rmsErrorMeters": 5.39,
+        "maxResidualMeters": 9.9,
+        "estimatedUncertaintyMeters": 6.76
+      },
+      {
+        "id": "dallas_1945_usda",
+        "year": 1945,
+        "imagePx": [
+          2048,
+          961
+        ],
+        "bytes": 225052,
+        "method": "affine",
+        "gcpCount": 12,
+        "rmsErrorMeters": 5.72,
+        "maxResidualMeters": 9.6,
+        "estimatedUncertaintyMeters": 9.81
+      },
+      {
+        "id": "dallas_1958_usgs_24k",
+        "year": 1958,
+        "imagePx": [
+          1800,
+          1318
+        ],
+        "bytes": 739914,
+        "method": "native_georeferenced",
+        "gcpCount": 8,
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 12.2
+      }
+    ],
+    "photographsChecked": 23,
+    "evidenceRegionsChecked": 67,
+    "evidenceRegionsInBounds": 67,
+    "evidenceRegionsMedianCentroidOffsetM": 0.35,
+    "evidenceRegionsMaxCentroidOffsetM": 330.71,
+    "evidenceSpotcheckImage": "data/validated/evidence_lens_spotcheck.png",
+    "coveragePolygonsByEpoch": {
+      "1892": 2,
+      "1905": 5,
+      "1921": 5,
+      "1930": 1,
+      "1945": 1,
+      "1958": 1,
+      "2026": 1
+    }
+  }
+}

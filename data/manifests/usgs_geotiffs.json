@@ -1,0 +1,366 @@
+[
+  {
+    "title": "USGS 1:100000-scale Quadrangle for Dallas, TX 1986",
+    "publicationDate": "1986-01-01",
+    "dateCreated": "2018-02-18T18:52:11.630-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_122224_1986_100000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/100000/TX_Dallas_122224_1986_100000_tn.jpg",
+    "sizeInBytes": 23038580,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.0,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:100000-scale Quadrangle for Dallas, TX 1986",
+    "publicationDate": "1986-01-01",
+    "dateCreated": "2018-02-18T18:52:11.495-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_122223_1986_100000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/100000/TX_Dallas_122223_1986_100000_tn.jpg",
+    "sizeInBytes": 23362521,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.0,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:100000-scale Quadrangle for Dallas, TX 1986",
+    "publicationDate": "1986-01-01",
+    "dateCreated": "2018-02-18T18:52:12.176-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_122225_1986_100000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/100000/TX_Dallas_122225_1986_100000_tn.jpg",
+    "sizeInBytes": 19574200,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.0,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:125000-scale Quadrangle for Dallas, TX 1891",
+    "publicationDate": "1891-01-01",
+    "dateCreated": "2018-02-18T19:49:18.566-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_123904_1891_125000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/125000/TX_Dallas_123904_1891_125000_tn.jpg",
+    "sizeInBytes": 5958039,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.5,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+    "publicationDate": "1893-01-01",
+    "dateCreated": "2018-02-18T19:49:18.347-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109076_1893_125000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/125000/TX_Dallas_109076_1893_125000_tn.jpg",
+    "sizeInBytes": 5752958,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.5,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+    "publicationDate": "1893-01-01",
+    "dateCreated": "2018-02-18T19:49:19.478-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_123909_1893_125000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/125000/TX_Dallas_123909_1893_125000_tn.jpg",
+    "sizeInBytes": 6208615,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.5,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+    "publicationDate": "1893-01-01",
+    "dateCreated": "2018-02-18T19:49:19.075-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_123906_1893_125000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/125000/TX_Dallas_123906_1893_125000_tn.jpg",
+    "sizeInBytes": 6721594,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.5,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+    "publicationDate": "1893-01-01",
+    "dateCreated": "2018-02-18T19:49:18.733-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_123905_1893_125000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/125000/TX_Dallas_123905_1893_125000_tn.jpg",
+    "sizeInBytes": 5647752,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.5,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+    "publicationDate": "1893-01-01",
+    "dateCreated": "2018-02-18T19:49:19.300-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_123907_1893_125000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/125000/TX_Dallas_123907_1893_125000_tn.jpg",
+    "sizeInBytes": 6563267,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.5,
+      "minY": 32.5,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:19.233-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109078_1958_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_109078_1958_24000_tn.jpg",
+    "sizeInBytes": 12069055,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:19.810-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109087_1958_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_109087_1958_24000_tn.jpg",
+    "sizeInBytes": 14938839,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:19.506-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109083_1958_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_109083_1958_24000_tn.jpg",
+    "sizeInBytes": 13970570,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:20.086-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_122222_1958_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_122222_1958_24000_tn.jpg",
+    "sizeInBytes": 15799729,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:19.643-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109085_1958_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_109085_1958_24000_tn.jpg",
+    "sizeInBytes": 14322884,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:19.372-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109079_1958_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_109079_1958_24000_tn.jpg",
+    "sizeInBytes": 11866724,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:19.910-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_122221_1958_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_122221_1958_24000_tn.jpg",
+    "sizeInBytes": 15946209,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:24000-scale Quadrangle for Dallas, TX 1995",
+    "publicationDate": "1995-01-01",
+    "dateCreated": "2018-02-18T21:06:20.210-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_122226_1995_24000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Dallas_122226_1995_24000_tn.jpg",
+    "sizeInBytes": 14099014,
+    "bbox": {
+      "minX": -96.875,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 32.875
+    }
+  },
+  {
+    "title": "USGS 1:250000-scale Quadrangle for Dallas, TX 1954",
+    "publicationDate": "1954-01-01",
+    "dateCreated": "2018-02-18T21:06:22.452-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109081_1954_250000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/250000/TX_Dallas_109081_1954_250000_tn.jpg",
+    "sizeInBytes": 18030723,
+    "bbox": {
+      "minX": -98.0,
+      "maxX": -96.0,
+      "minY": 32.0,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:250000-scale Quadrangle for Dallas, TX 1954",
+    "publicationDate": "1954-01-01",
+    "dateCreated": "2018-02-18T21:06:23.013-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109086_1954_250000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/250000/TX_Dallas_109086_1954_250000_tn.jpg",
+    "sizeInBytes": 20264255,
+    "bbox": {
+      "minX": -98.0,
+      "maxX": -96.0,
+      "minY": 32.0,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:250000-scale Quadrangle for Dallas, TX 1954",
+    "publicationDate": "1954-01-01",
+    "dateCreated": "2018-02-18T21:06:22.735-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109082_1954_250000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/250000/TX_Dallas_109082_1954_250000_tn.jpg",
+    "sizeInBytes": 17706580,
+    "bbox": {
+      "minX": -98.0,
+      "maxX": -96.0,
+      "minY": 32.0,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:250000-scale Quadrangle for Dallas, TX 1954",
+    "publicationDate": "1954-01-01",
+    "dateCreated": "2018-02-18T21:06:21.891-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_107710_1954_250000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/250000/TX_Dallas_107710_1954_250000_tn.jpg",
+    "sizeInBytes": 19157761,
+    "bbox": {
+      "minX": -98.0,
+      "maxX": -96.0,
+      "minY": 32.0,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:250000-scale Quadrangle for Dallas, TX 1958",
+    "publicationDate": "1958-01-01",
+    "dateCreated": "2018-02-18T21:06:22.103-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_109080_1958_250000_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/250000/TX_Dallas_109080_1958_250000_tn.jpg",
+    "sizeInBytes": 18892816,
+    "bbox": {
+      "minX": -98.0,
+      "maxX": -96.0,
+      "minY": 32.0,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:62500-scale Quadrangle for Carrollton, TX 1931",
+    "publicationDate": "1931-01-01",
+    "dateCreated": "2018-02-18T20:46:17.427-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Carrollton_105510_1931_62500_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/62500/TX_Carrollton_105510_1931_62500_tn.jpg",
+    "sizeInBytes": 3483333,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:62500-scale Quadrangle for Carrollton, TX 1931",
+    "publicationDate": "1931-01-01",
+    "dateCreated": "2018-02-18T20:46:17.679-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Carrollton_123850_1931_62500_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/62500/TX_Carrollton_123850_1931_62500_tn.jpg",
+    "sizeInBytes": 3589101,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:62500-scale Quadrangle for Carrollton, TX 1931",
+    "publicationDate": "1931-01-01",
+    "dateCreated": "2018-02-18T20:46:17.283-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Carrollton_105509_1931_62500_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/62500/TX_Carrollton_105509_1931_62500_tn.jpg",
+    "sizeInBytes": 3677771,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 33.0
+    }
+  },
+  {
+    "title": "USGS 1:62500-scale Quadrangle for Carrollton, TX 1959",
+    "publicationDate": "1959-01-01",
+    "dateCreated": "2018-02-18T20:46:17.571-07:00",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Carrollton_105513_1959_62500_geo.tif",
+    "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/62500/TX_Carrollton_105513_1959_62500_tn.jpg",
+    "sizeInBytes": 7884369,
+    "bbox": {
+      "minX": -97.0,
+      "maxX": -96.75,
+      "minY": 32.75,
+      "maxY": 33.0
+    }
+  }
+]

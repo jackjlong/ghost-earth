@@ -1,0 +1,2265 @@
+{
+  "generated_at": "2026-12-16T10:54:55Z",
+  "sanborn_sheets": {
+    "sanborn_1892_s07": {
+      "sheet_id": "sanborn_1892_s07",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1892_s07.tif",
+      "output_webp": "/imagery/maps/sanborn_1892_s07.webp",
+      "local_file": "public/imagery/maps/sanborn_1892_s07.webp",
+      "bytes": 350364,
+      "native_width": 4317,
+      "native_height": 4820,
+      "width_px": 1834,
+      "height_px": 2048,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776587.181131933,
+        3865651.277388672,
+        -10776080.040299328,
+        3866217.5082928073
+      ],
+      "transform_3857": [
+        0.27652171897755745,
+        0.0,
+        -10776587.181131933,
+        0.0,
+        -0.2764799336598571,
+        3866217.5082928073
+      ],
+      "bounds": [
+        -96.8077298,
+        32.7763169,
+        -96.803174,
+        32.7805936
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8077298,
+          32.7805936
+        ],
+        [
+          -96.803174,
+          32.7805936
+        ],
+        [
+          -96.803174,
+          32.7763169
+        ],
+        [
+          -96.8077298,
+          32.7763169
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.8066678,
+              32.7763243
+            ],
+            [
+              -96.8077285,
+              32.7798324
+            ],
+            [
+              -96.8042335,
+              32.7805925
+            ],
+            [
+              -96.8031902,
+              32.7770698
+            ],
+            [
+              -96.8066678,
+              32.7763243
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 135600.0,
+      "validPixelFraction": 0.6733,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1892_s07-01",
+            "label": "Commerce Street & South Austin Street",
+            "pixelX": 1115.95,
+            "pixelY": 934.44,
+            "lon": -96.8049577,
+            "lat": 32.7786423
+          },
+          {
+            "id": "gcp-sanborn_1892_s07-02",
+            "label": "Elm Street & North Record Street",
+            "pixelX": 220.95,
+            "pixelY": 393.06,
+            "lon": -96.8071809,
+            "lat": 32.7797728
+          },
+          {
+            "id": "gcp-sanborn_1892_s07-03",
+            "label": "South Record Street & Wood Street",
+            "pixelX": 570.83,
+            "pixelY": 1825.3,
+            "lon": -96.8063118,
+            "lat": 32.776782
+          },
+          {
+            "id": "gcp-sanborn_1892_s07-04",
+            "label": "South Lamar Street & Wood Street",
+            "pixelX": 1654.95,
+            "pixelY": 1581.22,
+            "lon": -96.8036188,
+            "lat": 32.7772917
+          },
+          {
+            "id": "gcp-sanborn_1892_s07-05",
+            "label": "Elm Street & North Lamar Street",
+            "pixelX": 1292.56,
+            "pixelY": 124.97,
+            "lon": -96.804519,
+            "lat": 32.7803326
+          },
+          {
+            "id": "gcp-sanborn_1892_s07-06",
+            "label": "Main Street & North Market Street",
+            "pixelX": 670.06,
+            "pixelY": 663.92,
+            "lon": -96.8060653,
+            "lat": 32.7792072
+          },
+          {
+            "id": "gcp-sanborn_1892_s07-07",
+            "label": "Jackson Street & South Market Street",
+            "pixelX": 850.45,
+            "pixelY": 1377.74,
+            "lon": -96.8056172,
+            "lat": 32.7777166
+          },
+          {
+            "id": "gcp-sanborn_1892_s07-08",
+            "label": "Jackson Street & South Lamar Street",
+            "pixelX": 1558.49,
+            "pixelY": 1193.37,
+            "lon": -96.8038584,
+            "lat": 32.7781016
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1892_s16": {
+      "sheet_id": "sanborn_1892_s16",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1892_s16.tif",
+      "output_webp": "/imagery/maps/sanborn_1892_s16.webp",
+      "local_file": "public/imagery/maps/sanborn_1892_s16.webp",
+      "bytes": 228564,
+      "native_width": 16384,
+      "native_height": 17152,
+      "width_px": 1910,
+      "height_px": 2035,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10775885.973179014,
+        3866198.5088090855,
+        -10775288.85774333,
+        3866834.6054046396
+      ],
+      "transform_3857": [
+        0.3126258825571203,
+        0.0,
+        -10775885.973179014,
+        0.0,
+        -0.31257817963348744,
+        3866834.6054046396
+      ],
+      "bounds": [
+        -96.8014307,
+        32.7804501,
+        -96.7960667,
+        32.7852541
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8014307,
+          32.7852541
+        ],
+        [
+          -96.7960667,
+          32.7852541
+        ],
+        [
+          -96.7960667,
+          32.7804501
+        ],
+        [
+          -96.8014307,
+          32.7804501
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7987754,
+              32.7804607
+            ],
+            [
+              -96.8014293,
+              32.7830551
+            ],
+            [
+              -96.7987164,
+              32.7852364
+            ],
+            [
+              -96.7961805,
+              32.7827742
+            ],
+            [
+              -96.7960822,
+              32.7826751
+            ],
+            [
+              -96.7960822,
+              32.7826255
+            ],
+            [
+              -96.7987754,
+              32.7804607
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 133545.2,
+      "validPixelFraction": 0.5036,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1892_s16-01",
+            "label": "Bryan Street & North Akard Street",
+            "pixelX": 514.32,
+            "pixelY": 1326.82,
+            "lon": -96.7999863,
+            "lat": 32.7821219
+          },
+          {
+            "id": "gcp-sanborn_1892_s16-02",
+            "label": "Bryan Street & North Saint Paul Street",
+            "pixelX": 1368.45,
+            "pixelY": 593.48,
+            "lon": -96.7975876,
+            "lat": 32.7838531
+          },
+          {
+            "id": "gcp-sanborn_1892_s16-03",
+            "label": "Elm Street & North Ervay Street",
+            "pixelX": 1457.43,
+            "pixelY": 1447.97,
+            "lon": -96.7973377,
+            "lat": 32.7818359
+          },
+          {
+            "id": "gcp-sanborn_1892_s16-04",
+            "label": "Bryan Street & North Ervay Street",
+            "pixelX": 1113.53,
+            "pixelY": 870.31,
+            "lon": -96.7983035,
+            "lat": 32.7831996
+          },
+          {
+            "id": "gcp-sanborn_1892_s16-05",
+            "label": "North Ervay Street & Pacific Avenue",
+            "pixelX": 1367.31,
+            "pixelY": 1139.89,
+            "lon": -96.7975908,
+            "lat": 32.7825632
+          },
+          {
+            "id": "gcp-sanborn_1892_s16-06",
+            "label": "North Akard Street & Pacific Avenue",
+            "pixelX": 521.55,
+            "pixelY": 1358.0,
+            "lon": -96.799966,
+            "lat": 32.7820483
+          },
+          {
+            "id": "gcp-sanborn_1892_s16-07",
+            "label": "Bryan Street & Pacific Avenue",
+            "pixelX": 514.32,
+            "pixelY": 1326.82,
+            "lon": -96.7999863,
+            "lat": 32.7821219
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced UT Austin Libraries GeoTIFF. Note: Sheet 16 is a split-panel 1892 Sanborn sheet; the primary georeferenced panel covers Pacific Ave north to Paterson St (Akard to Masten/St. Paul, verified within ~2\u20133 m against OSM), while the lower panel south of the dashed cut line is a printed inset of adjacent Ross Ave/San Jacinto blocks."
+      }
+    },
+    "sanborn_1905_s04": {
+      "sheet_id": "sanborn_1905_s04",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1905_s04.tif",
+      "output_webp": "/imagery/maps/sanborn_1905_s04.webp",
+      "local_file": "public/imagery/maps/sanborn_1905_s04.webp",
+      "bytes": 275422,
+      "native_width": 11096,
+      "native_height": 12235,
+      "width_px": 1857,
+      "height_px": 2047,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776652.025970602,
+        3865976.024919473,
+        -10776149.696534818,
+        3866529.647816909
+      ],
+      "transform_3857": [
+        0.27050588895227234,
+        0.0,
+        -10776652.025970602,
+        0.0,
+        -0.2704557388548661,
+        3866529.647816909
+      ],
+      "bounds": [
+        -96.8083123,
+        32.7787697,
+        -96.8037998,
+        32.782951
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8083123,
+          32.782951
+        ],
+        [
+          -96.8037998,
+          32.782951
+        ],
+        [
+          -96.8037998,
+          32.7787697
+        ],
+        [
+          -96.8083123,
+          32.7787697
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.8072905,
+              32.7787748
+            ],
+            [
+              -96.808294,
+              32.7821922
+            ],
+            [
+              -96.804824,
+              32.7829357
+            ],
+            [
+              -96.8038034,
+              32.7795327
+            ],
+            [
+              -96.8072905,
+              32.7787748
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 131170.5,
+      "validPixelFraction": 0.6745,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1905_s04-01",
+            "label": "Brians Walk & Ross Avenue",
+            "pixelX": 985.63,
+            "pixelY": 629.58,
+            "lon": -96.8059172,
+            "lat": 32.781665
+          },
+          {
+            "id": "gcp-sanborn_1905_s04-02",
+            "label": "Main Street & North Lamar Street",
+            "pixelX": 1652.75,
+            "pixelY": 1652.57,
+            "lon": -96.8042961,
+            "lat": 32.7795754
+          },
+          {
+            "id": "gcp-sanborn_1905_s04-03",
+            "label": "Elm Street & North Record Street",
+            "pixelX": 465.58,
+            "pixelY": 1555.93,
+            "lon": -96.8071809,
+            "lat": 32.7797728
+          },
+          {
+            "id": "gcp-sanborn_1905_s04-04",
+            "label": "North Record Street & Ross Avenue",
+            "pixelX": 271.84,
+            "pixelY": 835.2,
+            "lon": -96.8076517,
+            "lat": 32.781245
+          },
+          {
+            "id": "gcp-sanborn_1905_s04-05",
+            "label": "North Lamar Street & Pacific Avenue",
+            "pixelX": 1489.04,
+            "pixelY": 918.97,
+            "lon": -96.8046939,
+            "lat": 32.7810739
+          },
+          {
+            "id": "gcp-sanborn_1905_s04-06",
+            "label": "Elm Street & North Austin Street",
+            "pixelX": 1188.34,
+            "pixelY": 1378.27,
+            "lon": -96.8054246,
+            "lat": 32.7801357
+          },
+          {
+            "id": "gcp-sanborn_1905_s04-07",
+            "label": "Main Street & North Market Street",
+            "pixelX": 924.68,
+            "pixelY": 1832.83,
+            "lon": -96.8060653,
+            "lat": 32.7792072
+          },
+          {
+            "id": "gcp-sanborn_1905_s04-08",
+            "label": "North Market Street & Pacific Avenue",
+            "pixelX": 748.79,
+            "pixelY": 1105.59,
+            "lon": -96.8064927,
+            "lat": 32.7806927
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1905_s07": {
+      "sheet_id": "sanborn_1905_s07",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1905_s07.tif",
+      "output_webp": "/imagery/maps/sanborn_1905_s07.webp",
+      "local_file": "public/imagery/maps/sanborn_1905_s07.webp",
+      "bytes": 268430,
+      "native_width": 11220,
+      "native_height": 12271,
+      "width_px": 1871,
+      "height_px": 2047,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10775829.026025962,
+        3866148.9640827496,
+        -10775326.139417965,
+        3866699.2761673452
+      ],
+      "transform_3857": [
+        0.2687795873848848,
+        0.0,
+        -10775829.026025962,
+        0.0,
+        -0.2688383412778079,
+        3866699.2761673452
+      ],
+      "bounds": [
+        -96.8009191,
+        32.7800759,
+        -96.7964016,
+        32.7842321
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8009191,
+          32.7842321
+        ],
+        [
+          -96.7964016,
+          32.7842321
+        ],
+        [
+          -96.7964016,
+          32.7800759
+        ],
+        [
+          -96.8009191,
+          32.7800759
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7998362,
+              32.7800809
+            ],
+            [
+              -96.8009179,
+              32.7832646
+            ],
+            [
+              -96.7974869,
+              32.7842168
+            ],
+            [
+              -96.7964052,
+              32.7806921
+            ],
+            [
+              -96.7998362,
+              32.7800809
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 128380.7,
+      "validPixelFraction": 0.6625,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1905_s07-01",
+            "label": "Bryan Street & North Akard Street",
+            "pixelX": 386.35,
+            "pixelY": 1039.31,
+            "lon": -96.7999863,
+            "lat": 32.7821219
+          },
+          {
+            "id": "gcp-sanborn_1905_s07-02",
+            "label": "Bryan Street & North Saint Paul Street",
+            "pixelX": 1379.81,
+            "pixelY": 186.66,
+            "lon": -96.7975876,
+            "lat": 32.7838531
+          },
+          {
+            "id": "gcp-sanborn_1905_s07-03",
+            "label": "Main Street & North Ervay Street",
+            "pixelX": 1575.09,
+            "pixelY": 1550.14,
+            "lon": -96.7971161,
+            "lat": 32.7810847
+          },
+          {
+            "id": "gcp-sanborn_1905_s07-04",
+            "label": "Main Street & North Akard Street",
+            "pixelX": 573.3,
+            "pixelY": 1797.38,
+            "lon": -96.7995349,
+            "lat": 32.7805827
+          },
+          {
+            "id": "gcp-sanborn_1905_s07-05",
+            "label": "North Ervay Street & Pacific Avenue",
+            "pixelX": 1378.48,
+            "pixelY": 821.96,
+            "lon": -96.7975908,
+            "lat": 32.7825632
+          },
+          {
+            "id": "gcp-sanborn_1905_s07-06",
+            "label": "Bryan Street & North Ervay Street",
+            "pixelX": 1083.31,
+            "pixelY": 508.52,
+            "lon": -96.7983035,
+            "lat": 32.7831996
+          },
+          {
+            "id": "gcp-sanborn_1905_s07-07",
+            "label": "Elm Street & North Akard Street",
+            "pixelX": 480.86,
+            "pixelY": 1428.15,
+            "lon": -96.7997581,
+            "lat": 32.7813324
+          },
+          {
+            "id": "gcp-sanborn_1905_s07-08",
+            "label": "Elm Street & North Ervay Street",
+            "pixelX": 1483.31,
+            "pixelY": 1180.17,
+            "lon": -96.7973377,
+            "lat": 32.7818359
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1905_s106": {
+      "sheet_id": "sanborn_1905_s106",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1905_s106.tif",
+      "output_webp": "/imagery/maps/sanborn_1905_s106.webp",
+      "local_file": "public/imagery/maps/sanborn_1905_s106.webp",
+      "bytes": 268994,
+      "native_width": 11669,
+      "native_height": 11553,
+      "width_px": 2046,
+      "height_px": 2027,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776028.762673099,
+        3865709.1835423,
+        -10775466.641629828,
+        3866265.9859416834
+      ],
+      "transform_3857": [
+        0.27474146787412207,
+        0.0,
+        -10776028.762673099,
+        0.0,
+        -0.2746928462670904,
+        3866265.9859416834
+      ],
+      "bounds": [
+        -96.8027134,
+        32.7767543,
+        -96.7976638,
+        32.7809597
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8027134,
+          32.7809597
+        ],
+        [
+          -96.7976638,
+          32.7809597
+        ],
+        [
+          -96.7976638,
+          32.7767543
+        ],
+        [
+          -96.8027134,
+          32.7767543
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.8015892,
+              32.7767616
+            ],
+            [
+              -96.8026949,
+              32.7800002
+            ],
+            [
+              -96.7988423,
+              32.7809587
+            ],
+            [
+              -96.7976675,
+              32.7775168
+            ],
+            [
+              -96.8015892,
+              32.7767616
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 145088.6,
+      "validPixelFraction": 0.6615,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1905_s106-01",
+            "label": "Commerce Street & Murphy Drive",
+            "pixelX": 490.75,
+            "pixelY": 763.98,
+            "lon": -96.8015022,
+            "lat": 32.7793747
+          },
+          {
+            "id": "gcp-sanborn_1905_s106-02",
+            "label": "South Akard Street & Wood Street",
+            "pixelX": 1461.16,
+            "pixelY": 1219.66,
+            "lon": -96.7991072,
+            "lat": 32.7784293
+          },
+          {
+            "id": "gcp-sanborn_1905_s106-03",
+            "label": "Main Street & North Akard Street",
+            "pixelX": 1287.86,
+            "pixelY": 181.71,
+            "lon": -96.7995349,
+            "lat": 32.7805827
+          },
+          {
+            "id": "gcp-sanborn_1905_s106-04",
+            "label": "South Field Street & Wood Street",
+            "pixelX": 941.43,
+            "pixelY": 1342.04,
+            "lon": -96.8003899,
+            "lat": 32.7781754
+          },
+          {
+            "id": "gcp-sanborn_1905_s106-05",
+            "label": "Commerce Street & South Akard Street",
+            "pixelX": 1375.38,
+            "pixelY": 541.1,
+            "lon": -96.7993189,
+            "lat": 32.7798371
+          },
+          {
+            "id": "gcp-sanborn_1905_s106-06",
+            "label": "Jackson Street & South Akard Street",
+            "pixelX": 1394.5,
+            "pixelY": 897.49,
+            "lon": -96.7992717,
+            "lat": 32.7790977
+          },
+          {
+            "id": "gcp-sanborn_1905_s106-07",
+            "label": "Commerce Street & South Field Street",
+            "pixelX": 808.86,
+            "pixelY": 686.42,
+            "lon": -96.8007171,
+            "lat": 32.7795356
+          },
+          {
+            "id": "gcp-sanborn_1905_s106-08",
+            "label": "Jackson Street & South Field Street",
+            "pixelX": 901.64,
+            "pixelY": 1019.15,
+            "lon": -96.8004881,
+            "lat": 32.7788453
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1905_s107": {
+      "sheet_id": "sanborn_1905_s107",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1905_s107.tif",
+      "output_webp": "/imagery/maps/sanborn_1905_s107.webp",
+      "local_file": "public/imagery/maps/sanborn_1905_s107.webp",
+      "bytes": 292150,
+      "native_width": 11043,
+      "native_height": 11980,
+      "width_px": 1887,
+      "height_px": 2048,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10775762.862673992,
+        3865761.706050976,
+        -10775255.651414225,
+        3866312.2458522045
+      ],
+      "transform_3857": [
+        0.26879240051267256,
+        0.0,
+        -10775762.862673992,
+        0.0,
+        -0.26881826231851846,
+        3866312.2458522045
+      ],
+      "bounds": [
+        -96.8003248,
+        32.777151,
+        -96.7957684,
+        32.7813091
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8003248,
+          32.7813091
+        ],
+        [
+          -96.7957684,
+          32.7813091
+        ],
+        [
+          -96.7957684,
+          32.777151
+        ],
+        [
+          -96.8003248,
+          32.777151
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7992587,
+              32.7771581
+            ],
+            [
+              -96.8003067,
+              32.7805832
+            ],
+            [
+              -96.7968248,
+              32.7813081
+            ],
+            [
+              -96.7957769,
+              32.7778829
+            ],
+            [
+              -96.7992587,
+              32.7771581
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 131830.4,
+      "validPixelFraction": 0.6747,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1905_s107-01",
+            "label": "Browder Street & Jackson Street",
+            "pixelX": 839.42,
+            "pixelY": 989.26,
+            "lon": -96.7982979,
+            "lat": 32.7793006
+          },
+          {
+            "id": "gcp-sanborn_1905_s107-02",
+            "label": "South Ervay Street & Young Street",
+            "pixelX": 1693.68,
+            "pixelY": 1642.31,
+            "lon": -96.7962352,
+            "lat": 32.7779747
+          },
+          {
+            "id": "gcp-sanborn_1905_s107-03",
+            "label": "Main Street & North Ervay Street",
+            "pixelX": 1328.86,
+            "pixelY": 110.51,
+            "lon": -96.7971161,
+            "lat": 32.7810847
+          },
+          {
+            "id": "gcp-sanborn_1905_s107-04",
+            "label": "Main Street & North Akard Street",
+            "pixelX": 327.12,
+            "pixelY": 357.77,
+            "lon": -96.7995349,
+            "lat": 32.7805827
+          },
+          {
+            "id": "gcp-sanborn_1905_s107-05",
+            "label": "Jackson Street & South Ervay Street",
+            "pixelX": 1494.36,
+            "pixelY": 820.91,
+            "lon": -96.7967165,
+            "lat": 32.7796424
+          },
+          {
+            "id": "gcp-sanborn_1905_s107-06",
+            "label": "South Akard Street & Wood Street",
+            "pixelX": 504.26,
+            "pixelY": 1418.4,
+            "lon": -96.7991072,
+            "lat": 32.7784293
+          },
+          {
+            "id": "gcp-sanborn_1905_s107-07",
+            "label": "Commerce Street & Lane Street",
+            "pixelX": 1088.04,
+            "pixelY": 560.5,
+            "lon": -96.7976976,
+            "lat": 32.7801711
+          },
+          {
+            "id": "gcp-sanborn_1905_s107-08",
+            "label": "Commerce Street & South Akard Street",
+            "pixelX": 416.58,
+            "pixelY": 725.01,
+            "lon": -96.7993189,
+            "lat": 32.7798371
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1905_s108": {
+      "sheet_id": "sanborn_1905_s108",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1905_s108.tif",
+      "output_webp": "/imagery/maps/sanborn_1905_s108.webp",
+      "local_file": "public/imagery/maps/sanborn_1905_s108.webp",
+      "bytes": 385420,
+      "native_width": 4310,
+      "native_height": 4875,
+      "width_px": 1811,
+      "height_px": 2048,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10775448.755751798,
+        3865821.6105133207,
+        -10774940.06719822,
+        3866396.983297239
+      ],
+      "transform_3857": [
+        0.2808882129084975,
+        0.0,
+        -10775448.755751798,
+        0.0,
+        -0.28094374214765594,
+        3866396.983297239
+      ],
+      "bounds": [
+        -96.7975031,
+        32.7776035,
+        -96.7929335,
+        32.781949
+      ],
+      "cornerCoordinates": [
+        [
+          -96.7975031,
+          32.781949
+        ],
+        [
+          -96.7929335,
+          32.781949
+        ],
+        [
+          -96.7929335,
+          32.7776035
+        ],
+        [
+          -96.7975031,
+          32.7776035
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7964067,
+              32.7776109
+            ],
+            [
+              -96.7975018,
+              32.7811608
+            ],
+            [
+              -96.7940223,
+              32.7819331
+            ],
+            [
+              -96.7929448,
+              32.7783981
+            ],
+            [
+              -96.7964067,
+              32.7776109
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 136576.1,
+      "validPixelFraction": 0.6671,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1905_s108-01",
+            "label": "Commerce Street & Prather Street",
+            "pixelX": 550.12,
+            "pixelY": 680.71,
+            "lon": -96.796115,
+            "lat": 32.7805047
+          },
+          {
+            "id": "gcp-sanborn_1905_s108-02",
+            "label": "Park Avenue & Young Street",
+            "pixelX": 1483.64,
+            "pixelY": 1602.3,
+            "lon": -96.7937595,
+            "lat": 32.7785492
+          },
+          {
+            "id": "gcp-sanborn_1905_s108-03",
+            "label": "South Ervay Street & Young Street",
+            "pixelX": 502.49,
+            "pixelY": 1873.04,
+            "lon": -96.7962352,
+            "lat": 32.7779747
+          },
+          {
+            "id": "gcp-sanborn_1905_s108-04",
+            "label": "Main Street & North Harwood Street",
+            "pixelX": 1330.86,
+            "pixelY": 111.72,
+            "lon": -96.794145,
+            "lat": 32.781712
+          },
+          {
+            "id": "gcp-sanborn_1905_s108-05",
+            "label": "Jackson Street & South Harwood Street",
+            "pixelX": 1456.25,
+            "pixelY": 804.18,
+            "lon": -96.7938286,
+            "lat": 32.7802427
+          },
+          {
+            "id": "gcp-sanborn_1905_s108-06",
+            "label": "South Saint Paul Street & Wood Street",
+            "pixelX": 977.31,
+            "pixelY": 1233.85,
+            "lon": -96.7950371,
+            "lat": 32.779331
+          },
+          {
+            "id": "gcp-sanborn_1905_s108-07",
+            "label": "Evergreen Street & Young Street",
+            "pixelX": 994.71,
+            "pixelY": 1735.9,
+            "lon": -96.7949932,
+            "lat": 32.7782657
+          },
+          {
+            "id": "gcp-sanborn_1905_s108-08",
+            "label": "South Ervay Street & Wood Street",
+            "pixelX": 360.33,
+            "pixelY": 1392.53,
+            "lon": -96.7965939,
+            "lat": 32.7789943
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1921_s02": {
+      "sheet_id": "sanborn_1921_s02",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1921_s02.tif",
+      "output_webp": "/imagery/maps/sanborn_1921_s02.webp",
+      "local_file": "public/imagery/maps/sanborn_1921_s02.webp",
+      "bytes": 431354,
+      "native_width": 10952,
+      "native_height": 12198,
+      "width_px": 1839,
+      "height_px": 2048,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776600.419213505,
+        3865773.6288634306,
+        -10776100.327045146,
+        3866330.616104997
+      ],
+      "transform_3857": [
+        0.2719370137896063,
+        0.0,
+        -10776600.419213505,
+        0.0,
+        -0.2719664265462143,
+        3866330.616104997
+      ],
+      "bounds": [
+        -96.8078487,
+        32.7772411,
+        -96.8033563,
+        32.7814478
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8078487,
+          32.7814478
+        ],
+        [
+          -96.8033563,
+          32.7814478
+        ],
+        [
+          -96.8033563,
+          32.7772411
+        ],
+        [
+          -96.8078487,
+          32.7772411
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.8067531,
+              32.7772482
+            ],
+            [
+              -96.8078475,
+              32.7807566
+            ],
+            [
+              -96.8043591,
+              32.7814468
+            ],
+            [
+              -96.8033673,
+              32.7779959
+            ],
+            [
+              -96.8067531,
+              32.7772482
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 132081.7,
+      "validPixelFraction": 0.6757,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1921_s02-01",
+            "label": "Commerce Street & South Austin Street",
+            "pixelX": 1183.44,
+            "pixelY": 1365.84,
+            "lon": -96.8049577,
+            "lat": 32.7786423
+          },
+          {
+            "id": "gcp-sanborn_1921_s02-02",
+            "label": "North Record Street & Pacific Avenue",
+            "pixelX": 179.29,
+            "pixelY": 468.98,
+            "lon": -96.8074107,
+            "lat": 32.7804845
+          },
+          {
+            "id": "gcp-sanborn_1921_s02-03",
+            "label": "North Lamar Street & Pacific Avenue",
+            "pixelX": 1291.43,
+            "pixelY": 182.04,
+            "lon": -96.8046939,
+            "lat": 32.7810739
+          },
+          {
+            "id": "gcp-sanborn_1921_s02-04",
+            "label": "Jackson Street & South Record Street",
+            "pixelX": 547.79,
+            "pixelY": 1909.38,
+            "lon": -96.8065105,
+            "lat": 32.7775258
+          },
+          {
+            "id": "gcp-sanborn_1921_s02-05",
+            "label": "Elm Street & North Austin Street",
+            "pixelX": 992.31,
+            "pixelY": 638.79,
+            "lon": -96.8054246,
+            "lat": 32.7801357
+          },
+          {
+            "id": "gcp-sanborn_1921_s02-06",
+            "label": "Main Street & North Lamar Street",
+            "pixelX": 1454.27,
+            "pixelY": 911.57,
+            "lon": -96.8042961,
+            "lat": 32.7795754
+          },
+          {
+            "id": "gcp-sanborn_1921_s02-07",
+            "label": "Main Street & North Market Street",
+            "pixelX": 730.04,
+            "pixelY": 1090.82,
+            "lon": -96.8060653,
+            "lat": 32.7792072
+          },
+          {
+            "id": "gcp-sanborn_1921_s02-08",
+            "label": "Jackson Street & South Lamar Street",
+            "pixelX": 1633.45,
+            "pixelY": 1629.06,
+            "lon": -96.8038584,
+            "lat": 32.7781016
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1921_s07": {
+      "sheet_id": "sanborn_1921_s07",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1921_s07.tif",
+      "output_webp": "/imagery/maps/sanborn_1921_s07.webp",
+      "local_file": "public/imagery/maps/sanborn_1921_s07.webp",
+      "bytes": 251690,
+      "native_width": 10325,
+      "native_height": 12384,
+      "width_px": 1689,
+      "height_px": 2023,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776012.20779768,
+        3865749.3988336786,
+        -10775528.327831412,
+        3866328.824872822
+      ],
+      "transform_3857": [
+        0.28648902680184485,
+        0.0,
+        -10776012.20779768,
+        0.0,
+        -0.2864191987856972,
+        3866328.824872822
+      ],
+      "bounds": [
+        -96.8025647,
+        32.7770581,
+        -96.7982179,
+        32.7814343
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8025647,
+          32.7814343
+        ],
+        [
+          -96.7982179,
+          32.7814343
+        ],
+        [
+          -96.7982179,
+          32.7770581
+        ],
+        [
+          -96.8025647,
+          32.7770581
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.8016832,
+              32.7770591
+            ],
+            [
+              -96.8025634,
+              32.7807583
+            ],
+            [
+              -96.799228,
+              32.7814202
+            ],
+            [
+              -96.7982243,
+              32.7778379
+            ],
+            [
+              -96.8016832,
+              32.7770591
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 135583.4,
+      "validPixelFraction": 0.6897,
+      "georef_audit": {
+        "method": "affine",
+        "version": "ghost-earth-gcp-v1-regeoref-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-1921-s07-01",
+            "pixelX": 327.4,
+            "pixelY": 606.96,
+            "lon": -96.8017221,
+            "lat": 32.7801213,
+            "label": "Main Street & Murphy Drive (control)",
+            "residualMeters": 2.67
+          },
+          {
+            "id": "gcp-1921-s07-02",
+            "pixelX": 622.16,
+            "pixelY": 533.32,
+            "lon": -96.8009635,
+            "lat": 32.7802806,
+            "label": "Main Street & South Field Street (control)",
+            "residualMeters": 6.43
+          },
+          {
+            "id": "gcp-1921-s07-03",
+            "pixelX": 1177.27,
+            "pixelY": 393.67,
+            "lon": -96.7995349,
+            "lat": 32.7805827,
+            "label": "Main Street & South Akard Street (control)",
+            "residualMeters": 3.43
+          },
+          {
+            "id": "gcp-1921-s07-04",
+            "pixelX": 412.84,
+            "pixelY": 952.1,
+            "lon": -96.8015022,
+            "lat": 32.7793747,
+            "label": "Commerce Street & Murphy Drive (checkpoint)",
+            "residualMeters": 1.49
+          },
+          {
+            "id": "gcp-1921-s07-05",
+            "pixelX": 717.9,
+            "pixelY": 877.72,
+            "lon": -96.8007171,
+            "lat": 32.7795356,
+            "label": "Commerce Street & South Field Street (control)",
+            "residualMeters": 1.24
+          },
+          {
+            "id": "gcp-1921-s07-06",
+            "pixelX": 1261.2,
+            "pixelY": 738.34,
+            "lon": -96.7993189,
+            "lat": 32.7798371,
+            "label": "Commerce Street & South Akard Street (control)",
+            "residualMeters": 6.28
+          },
+          {
+            "id": "gcp-1921-s07-07",
+            "pixelX": 806.89,
+            "pixelY": 1196.82,
+            "lon": -96.8004881,
+            "lat": 32.7788453,
+            "label": "Jackson Street & South Field Street (checkpoint)",
+            "residualMeters": 7.01
+          },
+          {
+            "id": "gcp-1921-s07-08",
+            "pixelX": 1279.54,
+            "pixelY": 1080.14,
+            "lon": -96.7992717,
+            "lat": 32.7790977,
+            "label": "Jackson Street & South Akard Street (control)",
+            "residualMeters": 5.8
+          },
+          {
+            "id": "gcp-1921-s07-09",
+            "pixelX": 845.04,
+            "pixelY": 1506.49,
+            "lon": -96.8003899,
+            "lat": 32.7781754,
+            "label": "South Field Street & Wood Street (control)",
+            "residualMeters": 2.66
+          },
+          {
+            "id": "gcp-1921-s07-10",
+            "pixelX": 1343.45,
+            "pixelY": 1389.12,
+            "lon": -96.7991072,
+            "lat": 32.7784293,
+            "label": "South Akard Street & Wood Street (checkpoint)",
+            "residualMeters": 4.94
+          }
+        ],
+        "rmsErrorMeters": 4.67,
+        "trainRmsErrorMeters": 4.14,
+        "checkpointRmsErrorMeters": 6.67,
+        "maxResidualMeters": 7.01,
+        "originalUtGeoDataShiftRmsMeters": 83.66,
+        "estimatedUncertaintyMeters": 6.67,
+        "notes": "Re-georeferenced via 10-point affine transform against OSM street intersections in EPSG:32614 (7 control points RMS 4.14 m; 3 independent checkpoints RMS 6.67 m; combined RMS 4.67 m). Corrects a 83.7 m (~1-block northward) registration offset detected during visual QA of the upstream UT GeoData GeoTIFF."
+      }
+    },
+    "sanborn_1921_s08": {
+      "sheet_id": "sanborn_1921_s08",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1921_s08.tif",
+      "output_webp": "/imagery/maps/sanborn_1921_s08.webp",
+      "local_file": "public/imagery/maps/sanborn_1921_s08.webp",
+      "bytes": 399108,
+      "native_width": 10900,
+      "native_height": 12282,
+      "width_px": 1818,
+      "height_px": 2048,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10775794.013841309,
+        3865923.792762318,
+        -10775301.034682041,
+        3866479.2762516863
+      ],
+      "transform_3857": [
+        0.27116565416260685,
+        0.0,
+        -10775794.013841309,
+        0.0,
+        -0.2712321725430229,
+        3866479.2762516863
+      ],
+      "bounds": [
+        -96.8006046,
+        32.7783752,
+        -96.7961761,
+        32.7825706
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8006046,
+          32.7825706
+        ],
+        [
+          -96.7961761,
+          32.7825706
+        ],
+        [
+          -96.7961761,
+          32.7783752
+        ],
+        [
+          -96.8006046,
+          32.7783752
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7995292,
+              32.7783824
+            ],
+            [
+              -96.8006034,
+              32.7818813
+            ],
+            [
+              -96.7970908,
+              32.7825695
+            ],
+            [
+              -96.7961871,
+              32.7791424
+            ],
+            [
+              -96.7995292,
+              32.7783824
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 130786.2,
+      "validPixelFraction": 0.681,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1921_s08-01",
+            "label": "Browder Street & Jackson Street",
+            "pixelX": 946.96,
+            "pixelY": 1596.27,
+            "lon": -96.7982979,
+            "lat": 32.7793006
+          },
+          {
+            "id": "gcp-sanborn_1921_s08-02",
+            "label": "Elm Street & North Ervay Street",
+            "pixelX": 1341.14,
+            "pixelY": 358.64,
+            "lon": -96.7973377,
+            "lat": 32.7818359
+          },
+          {
+            "id": "gcp-sanborn_1921_s08-03",
+            "label": "Elm Street & North Akard Street",
+            "pixelX": 347.51,
+            "pixelY": 604.43,
+            "lon": -96.7997581,
+            "lat": 32.7813324
+          },
+          {
+            "id": "gcp-sanborn_1921_s08-04",
+            "label": "Commerce Street & South Ervay Street",
+            "pixelX": 1524.27,
+            "pixelY": 1087.57,
+            "lon": -96.7968916,
+            "lat": 32.7803427
+          },
+          {
+            "id": "gcp-sanborn_1921_s08-05",
+            "label": "Commerce Street & South Akard Street",
+            "pixelX": 527.81,
+            "pixelY": 1334.38,
+            "lon": -96.7993189,
+            "lat": 32.7798371
+          },
+          {
+            "id": "gcp-sanborn_1921_s08-06",
+            "label": "Main Street & North Akard Street",
+            "pixelX": 439.14,
+            "pixelY": 970.41,
+            "lon": -96.7995349,
+            "lat": 32.7805827
+          },
+          {
+            "id": "gcp-sanborn_1921_s08-07",
+            "label": "Main Street & North Ervay Street",
+            "pixelX": 1432.11,
+            "pixelY": 725.35,
+            "lon": -96.7971161,
+            "lat": 32.7810847
+          },
+          {
+            "id": "gcp-sanborn_1921_s08-08",
+            "label": "Jackson Street & South Akard Street",
+            "pixelX": 547.19,
+            "pixelY": 1695.32,
+            "lon": -96.7992717,
+            "lat": 32.7790977
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1921_s11": {
+      "sheet_id": "sanborn_1921_s11",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1921_s11.tif",
+      "output_webp": "/imagery/maps/sanborn_1921_s11.webp",
+      "local_file": "public/imagery/maps/sanborn_1921_s11.webp",
+      "bytes": 424832,
+      "native_width": 4251,
+      "native_height": 4903,
+      "width_px": 1776,
+      "height_px": 2048,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10775470.630754005,
+        3865947.950501717,
+        -10774976.009687502,
+        3866518.434408814
+      ],
+      "transform_3857": [
+        0.27850285276082587,
+        0.0,
+        -10775470.630754005,
+        0.0,
+        -0.27855659526221643,
+        3866518.434408814
+      ],
+      "bounds": [
+        -96.7976996,
+        32.7785577,
+        -96.7932564,
+        32.7828663
+      ],
+      "cornerCoordinates": [
+        [
+          -96.7976996,
+          32.7828663
+        ],
+        [
+          -96.7932564,
+          32.7828663
+        ],
+        [
+          -96.7932564,
+          32.7785577
+        ],
+        [
+          -96.7976996,
+          32.7785577
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7967076,
+              32.7785608
+            ],
+            [
+              -96.7976984,
+              32.7821458
+            ],
+            [
+              -96.7942458,
+              32.7828526
+            ],
+            [
+              -96.7932701,
+              32.7792804
+            ],
+            [
+              -96.7967076,
+              32.7785608
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 135405.9,
+      "validPixelFraction": 0.6847,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1921_s11-01",
+            "label": "Commerce Street & Prather Street",
+            "pixelX": 633.38,
+            "pixelY": 1122.54,
+            "lon": -96.796115,
+            "lat": 32.7805047
+          },
+          {
+            "id": "gcp-sanborn_1921_s11-02",
+            "label": "Elm Street & North Harwood Street",
+            "pixelX": 1332.43,
+            "pixelY": 195.08,
+            "lon": -96.7943661,
+            "lat": 32.7824559
+          },
+          {
+            "id": "gcp-sanborn_1921_s11-03",
+            "label": "Jackson Street & South Harwood Street",
+            "pixelX": 1547.27,
+            "pixelY": 1247.08,
+            "lon": -96.7938286,
+            "lat": 32.7802427
+          },
+          {
+            "id": "gcp-sanborn_1921_s11-04",
+            "label": "Elm Street & North Ervay Street",
+            "pixelX": 144.66,
+            "pixelY": 489.78,
+            "lon": -96.7973377,
+            "lat": 32.7818359
+          },
+          {
+            "id": "gcp-sanborn_1921_s11-05",
+            "label": "South Ervay Street & Wood Street",
+            "pixelX": 441.96,
+            "pixelY": 1840.47,
+            "lon": -96.7965939,
+            "lat": 32.7789943
+          },
+          {
+            "id": "gcp-sanborn_1921_s11-06",
+            "label": "South Saint Paul Street & Wood Street",
+            "pixelX": 1064.22,
+            "pixelY": 1680.43,
+            "lon": -96.7950371,
+            "lat": 32.779331
+          },
+          {
+            "id": "gcp-sanborn_1921_s11-07",
+            "label": "Elm Street & North Saint Paul Street",
+            "pixelX": 710.84,
+            "pixelY": 350.04,
+            "lon": -96.7959212,
+            "lat": 32.7821299
+          },
+          {
+            "id": "gcp-sanborn_1921_s11-08",
+            "label": "Main Street & North Ervay Street",
+            "pixelX": 233.23,
+            "pixelY": 846.85,
+            "lon": -96.7971161,
+            "lat": 32.7810847
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 2.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    },
+    "sanborn_1921_s1c": {
+      "sheet_id": "sanborn_1921_s1c",
+      "source_tif": "data/raw/sanborn_geotiffs/sanborn_1921_s1c.tif",
+      "output_webp": "/imagery/maps/sanborn_1921_s1c.webp",
+      "local_file": "public/imagery/maps/sanborn_1921_s1c.webp",
+      "bytes": 485162,
+      "native_width": 13316,
+      "native_height": 13513,
+      "width_px": 2018,
+      "height_px": 2048,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776809.198381195,
+        3864904.009589324,
+        -10774417.3682779,
+        3867331.224983272
+      ],
+      "transform_3857": [
+        1.1852478212561566,
+        0.0,
+        -10776809.198381195,
+        0.0,
+        -1.185163766576352,
+        3867331.224983272
+      ],
+      "bounds": [
+        -96.8097242,
+        32.7706727,
+        -96.788238,
+        32.7890046
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8097242,
+          32.7890046
+        ],
+        [
+          -96.788238,
+          32.7890046
+        ],
+        [
+          -96.788238,
+          32.7706727
+        ],
+        [
+          -96.8097242,
+          32.7706727
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7999553,
+              32.770704
+            ],
+            [
+              -96.8089735,
+              32.7784741
+            ],
+            [
+              -96.8096443,
+              32.7791006
+            ],
+            [
+              -96.8096443,
+              32.7791633
+            ],
+            [
+              -96.7995827,
+              32.7876844
+            ],
+            [
+              -96.798092,
+              32.7889375
+            ],
+            [
+              -96.7980175,
+              32.7889375
+            ],
+            [
+              -96.795707,
+              32.7869953
+            ],
+            [
+              -96.788254,
+              32.7805418
+            ],
+            [
+              -96.7998808,
+              32.770704
+            ],
+            [
+              -96.7999553,
+              32.770704
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 2028473.1,
+      "validPixelFraction": 0.497,
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "ut-geodata-v1-audited-2026",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-sanborn_1921_s1c-01",
+            "label": "Browder Street & Jackson Street",
+            "pixelX": 1073.17,
+            "pixelY": 1084.16,
+            "lon": -96.7982979,
+            "lat": 32.7793006
+          },
+          {
+            "id": "gcp-sanborn_1921_s1c-02",
+            "label": "North Olive Street & Ross Avenue",
+            "pixelX": 1067.45,
+            "pixelY": 146.96,
+            "lon": -96.7983587,
+            "lat": 32.7876893
+          },
+          {
+            "id": "gcp-sanborn_1921_s1c-03",
+            "label": "Elm Street & North Houston Street",
+            "pixelX": 155.95,
+            "pixelY": 1054.15,
+            "lon": -96.8080637,
+            "lat": 32.7795692
+          },
+          {
+            "id": "gcp-sanborn_1921_s1c-04",
+            "label": "Main Street & North C\u00e9sar Ch\u00e1vez Boulevard",
+            "pixelX": 1740.65,
+            "pixelY": 744.73,
+            "lon": -96.791191,
+            "lat": 32.7823389
+          },
+          {
+            "id": "gcp-sanborn_1921_s1c-05",
+            "label": "North Field Street & San Jacinto Street",
+            "pixelX": 723.33,
+            "pixelY": 599.64,
+            "lon": -96.8020227,
+            "lat": 32.7836375
+          },
+          {
+            "id": "gcp-sanborn_1921_s1c-06",
+            "label": "South Lamar Street & Young Street",
+            "pixelX": 593.22,
+            "pixelY": 1386.2,
+            "lon": -96.803408,
+            "lat": 32.776597
+          },
+          {
+            "id": "gcp-sanborn_1921_s1c-07",
+            "label": "North Saint Paul Street & Pacific Avenue",
+            "pixelX": 1272.79,
+            "pixelY": 686.13,
+            "lon": -96.7961724,
+            "lat": 32.7828634
+          },
+          {
+            "id": "gcp-sanborn_1921_s1c-08",
+            "label": "Canton Street & South Harwood Street",
+            "pixelX": 1659.33,
+            "pixelY": 1172.55,
+            "lon": -96.7920569,
+            "lat": 32.7785094
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 4.5,
+        "notes": "Natively georeferenced Cloud-Optimized GeoTIFF from UT Austin Libraries GeoData; visually verified against OpenStreetMap downtown Dallas street intersections (EPSG:32614). Street centerlines align within ~2\u20133 m across mapped blocks."
+      }
+    }
+  },
+  "mosaics": {
+    "dallas_1905_sanborn_mosaic": {
+      "sheet_id": "dallas_1905_sanborn_mosaic",
+      "component_sheets": [
+        "sanborn_1905_s04",
+        "sanborn_1905_s106",
+        "sanborn_1905_s07",
+        "sanborn_1905_s107",
+        "sanborn_1905_s108"
+      ],
+      "output_webp": "/imagery/maps/dallas_1905_sanborn_mosaic.webp",
+      "local_file": "public/imagery/maps/dallas_1905_sanborn_mosaic.webp",
+      "bytes": 284730,
+      "width_px": 2396,
+      "height_px": 1384,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776650.599338291,
+        3865710.610188734,
+        -10774941.493830532,
+        3866697.8495209115
+      ],
+      "transform_3857": [
+        0.7133161551583378,
+        0.0,
+        -10776650.599338291,
+        0.0,
+        -0.7133232168913846,
+        3866697.8495209115
+      ],
+      "bounds": [
+        -96.8082995,
+        32.7767651,
+        -96.7929463,
+        32.7842213
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8082995,
+          32.7842213
+        ],
+        [
+          -96.7929463,
+          32.7842213
+        ],
+        [
+          -96.7929463,
+          32.7767651
+        ],
+        [
+          -96.8082995,
+          32.7767651
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.801568,
+              32.7767839
+            ],
+            [
+              -96.807271,
+              32.7788043
+            ],
+            [
+              -96.8082001,
+              32.7818482
+            ],
+            [
+              -96.8082642,
+              32.7821714
+            ],
+            [
+              -96.8048681,
+              32.7829257
+            ],
+            [
+              -96.7974991,
+              32.7841917
+            ],
+            [
+              -96.7940388,
+              32.781929
+            ],
+            [
+              -96.7929495,
+              32.7784002
+            ],
+            [
+              -96.7962816,
+              32.777646
+            ],
+            [
+              -96.801568,
+              32.7767839
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 822087.4
+    },
+    "dallas_1921_sanborn_mosaic": {
+      "sheet_id": "dallas_1921_sanborn_mosaic",
+      "component_sheets": [
+        "sanborn_1921_s02",
+        "sanborn_1921_s08",
+        "sanborn_1921_s07",
+        "sanborn_1921_s11"
+      ],
+      "output_webp": "/imagery/maps/dallas_1921_sanborn_mosaic.webp",
+      "local_file": "public/imagery/maps/dallas_1921_sanborn_mosaic.webp",
+      "bytes": 293416,
+      "width_px": 2396,
+      "height_px": 1132,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10776599.0655389,
+        3865750.7527695503,
+        -10774977.363362107,
+        3866517.0804729424
+      ],
+      "transform_3857": [
+        0.6768373025010631,
+        0.0,
+        -10776599.0655389,
+        0.0,
+        -0.6769679358587748,
+        3866517.0804729424
+      ],
+      "bounds": [
+        -96.8078365,
+        32.7770683,
+        -96.7932685,
+        32.7828561
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8078365,
+          32.7828561
+        ],
+        [
+          -96.7932685,
+          32.7828561
+        ],
+        [
+          -96.7932685,
+          32.7770683
+        ],
+        [
+          -96.8078365,
+          32.7770683
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.8016561,
+              32.7770862
+            ],
+            [
+              -96.8067391,
+              32.7772702
+            ],
+            [
+              -96.8078335,
+              32.780747
+            ],
+            [
+              -96.8044286,
+              32.7814219
+            ],
+            [
+              -96.7971568,
+              32.7825468
+            ],
+            [
+              -96.7942626,
+              32.7828535
+            ],
+            [
+              -96.7932898,
+              32.7793563
+            ],
+            [
+              -96.7933141,
+              32.7792745
+            ],
+            [
+              -96.7983241,
+              32.7778225
+            ],
+            [
+              -96.8016561,
+              32.7770862
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 604941.2
+    }
+  },
+  "usgs": {
+    "dallas_1958_usgs_24k": {
+      "sheet_id": "dallas_1958_usgs_24k",
+      "source_tif": "data/raw/usgs_topo/TX_Dallas_122222_1958_24000_geo.tif",
+      "output_webp": "/imagery/maps/dallas_1958_usgs_24k.webp",
+      "local_file": "public/imagery/maps/dallas_1958_usgs_24k.webp",
+      "bytes": 739914,
+      "width_px": 1800,
+      "height_px": 1318,
+      "crs": "EPSG:3857",
+      "bounds_3857": [
+        -10777285.181659987,
+        3865212.1262453166,
+        -10774390.874899363,
+        3867330.6156002353
+      ],
+      "transform_3857": [
+        1.607948200346695,
+        0.0,
+        -10777285.181659987,
+        0.0,
+        -1.6073515591189005,
+        3867330.6156002353
+      ],
+      "bounds": [
+        -96.814,
+        32.773,
+        -96.788,
+        32.789
+      ],
+      "cornerCoordinates": [
+        [
+          -96.814,
+          32.789
+        ],
+        [
+          -96.788,
+          32.789
+        ],
+        [
+          -96.788,
+          32.773
+        ],
+        [
+          -96.814,
+          32.773
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.814,
+              32.789
+            ],
+            [
+              -96.788,
+              32.789
+            ],
+            [
+              -96.788,
+              32.773
+            ],
+            [
+              -96.814,
+              32.773
+            ],
+            [
+              -96.814,
+              32.789
+            ]
+          ]
+        ]
+      },
+      "coverageAreaM2": 4323113.4,
+      "scaleLabel": "1:24,000 (USGS 7.5-Minute Topographic Quadrangle, 1958 base / photorevised 1981 \u2014 infrastructure & regional reference only, not for building footprint extraction)",
+      "georef_audit": {
+        "method": "native_georeferenced",
+        "version": "usgs-htmc-nad27-to-3857-v1",
+        "auditCrs": "EPSG:32614",
+        "controlPoints": [
+          {
+            "id": "gcp-dallas_1958_usgs_24k-01",
+            "label": "Brians Walk & Ross Avenue",
+            "pixelX": 559.58,
+            "pixelY": 604.25,
+            "lon": -96.8059172,
+            "lat": 32.781665
+          },
+          {
+            "id": "gcp-dallas_1958_usgs_24k-02",
+            "label": "Saint Louis Street & South Harwood Street",
+            "pixelX": 1678.1,
+            "pixelY": 1024.74,
+            "lon": -96.7897608,
+            "lat": 32.7765603
+          },
+          {
+            "id": "gcp-dallas_1958_usgs_24k-03",
+            "label": "Bryan Street & Leonard Street",
+            "pixelX": 1402.19,
+            "pixelY": 144.88,
+            "lon": -96.7937462,
+            "lat": 32.7872413
+          },
+          {
+            "id": "gcp-dallas_1958_usgs_24k-04",
+            "label": "Commerce Street & North Industrial Boulevard",
+            "pixelX": 52.84,
+            "pixelY": 998.78,
+            "lon": -96.8132368,
+            "lat": 32.7768755
+          },
+          {
+            "id": "gcp-dallas_1958_usgs_24k-05",
+            "label": "South Akard Street & Young Street",
+            "pixelX": 1064.01,
+            "pixelY": 961.76,
+            "lon": -96.798631,
+            "lat": 32.7773249
+          },
+          {
+            "id": "gcp-dallas_1958_usgs_24k-06",
+            "label": "North Ervay Street & San Jacinto Street",
+            "pixelX": 941.64,
+            "pixelY": 328.22,
+            "lon": -96.8003985,
+            "lat": 32.7850158
+          },
+          {
+            "id": "gcp-dallas_1958_usgs_24k-07",
+            "label": "South Record Street & Young Street",
+            "pixelX": 547.03,
+            "pixelY": 1068.36,
+            "lon": -96.8060985,
+            "lat": 32.7760307
+          },
+          {
+            "id": "gcp-dallas_1958_usgs_24k-08",
+            "label": "Main Street & North Harwood Street",
+            "pixelX": 1374.58,
+            "pixelY": 600.38,
+            "lon": -96.794145,
+            "lat": 32.781712
+          }
+        ],
+        "rmsErrorMeters": null,
+        "maxResidualMeters": null,
+        "estimatedUncertaintyMeters": 12.2,
+        "notes": "Reprojected from native USGS NAD27 Polyconic GeoTIFF to EPSG:3857 and cropped to the Downtown Dallas study area. Collar states '1958, Photorevised 1981' (1952\u20131958 topographic base with purple photorevision overprint compiled from 1978 aerial imagery, edited 1981). 1:24,000 U.S. National Map Accuracy Standard (<= 12.2 m at 90% confidence). Used strictly for arterial, railway, and Trinity Floodway infrastructure reference \u2014 NOT building footprints."
+      }
+    }
+  }
+}

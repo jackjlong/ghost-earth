@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["vite/client"]
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../../packages/domain" },
+    { "path": "../../packages/data-schema" },
+    { "path": "../../packages/spatial-engine" },
+    { "path": "../../packages/temporal-engine" },
+    { "path": "../../packages/evidence-engine" }
+  ]
+}

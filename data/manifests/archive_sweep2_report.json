@@ -1,0 +1,215 @@
+{
+  "ut_geodata": {
+    "sanborn_dallas": {
+      "ok": true,
+      "count": 30,
+      "sample_ids": [
+        "utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2",
+        "utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4",
+        "utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d",
+        "utlmaps:daec607a-9bff-4bfe-9462-bb7bba42721b",
+        "utlmaps:fc0658f3-064d-4726-ad0d-626f76c7973f",
+        "utlmaps:af25bff4-a53c-4c01-824c-87f4a056b5e1",
+        "utlmaps:f004def8-9fce-4926-b034-8b14c202c891",
+        "utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58",
+        "utlmaps:e3f60241-ad69-4996-87c4-8f5ca833bc1b",
+        "utlmaps:bff10c8f-455e-4ee3-a21f-ff9829228ce1"
+      ]
+    },
+    "dallas_historic": {
+      "ok": true,
+      "count": 0,
+      "sample_ids": []
+    }
+  },
+  "smu_sets": {
+    "matching_sets": [
+      {
+        "spec": "apnd",
+        "name": "Aerial Photos of the Northern Part of Dallas, Texas"
+      },
+      {
+        "spec": "alv",
+        "name": "Alvin Colt Design Drawings and Photographs for Neiman Marcus Fortnights"
+      },
+      {
+        "spec": "han",
+        "name": "Andy Hanson Photographs"
+      },
+      {
+        "spec": "wsw",
+        "name": "Archives of Women of the Southwest"
+      },
+      {
+        "spec": "byw",
+        "name": "Bywaters Special Collections - Texas Artists Archives"
+      },
+      {
+        "spec": "civ",
+        "name": "Civil War - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "dmp",
+        "name": "Dallas Historic Aerial Photographs, 1930 Fairchild Survey"
+      },
+      {
+        "spec": "agr",
+        "name": "Dallas Aerial Photographs, 1945 USDA Survey"
+      },
+      {
+        "spec": "dgl",
+        "name": "DeGolyer Library - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "eaa",
+        "name": "Europe, Asia, and Australia - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "fjd",
+        "name": "Frank J. Davis World War II Photographs"
+      },
+      {
+        "spec": "gcp",
+        "name": "George Albert Converse Papers and Photographs, 1861-1897"
+      },
+      {
+        "spec": "gcd",
+        "name": "George W. Cook Dallas-Texas Image Collection"
+      },
+      {
+        "spec": "hor",
+        "name": "Horton Foote Photographs and Manuscripts"
+      },
+      {
+        "spec": "itk",
+        "name": "Isabel T. Kelly Ethnographic Archive"
+      },
+      {
+        "spec": "wlg",
+        "name": "Jack and Beverly Wilgus History of Photography Collection"
+      },
+      {
+        "spec": "kil",
+        "name": "Jack Kilby Photographs and Manuscripts"
+      },
+      {
+        "spec": "jmm",
+        "name": "John Miller Morris Real Photographic Postcards and Photographs of Texas"
+      },
+      {
+        "spec": "lat",
+        "name": "Latin America and the Caribbean - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "jtx",
+        "name": "Lawrence T. Jones III Texas Photographs"
+      },
+      {
+        "spec": "mcs",
+        "name": "Melvin C. Shaffer World War II Photographs"
+      },
+      {
+        "spec": "mex",
+        "name": "Mexico - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "mav",
+        "name": "Miscellaneous Aerial Views of Dallas, 1930s-1940s"
+      },
+      {
+        "spec": "nam",
+        "name": "North America - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "rwy",
+        "name": "Railroads - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "stn",
+        "name": "Richard Steinheimer Photograph Collection"
+      },
+      {
+        "spec": "ryr",
+        "name": "Robert Yarnall Richie Photograph Collection"
+      },
+      {
+        "spec": "tbn",
+        "name": "Rowe-Barr Collection of Texas Currency"
+      },
+      {
+        "spec": "vsp",
+        "name": "Sir Ellice Victor Elias Sassoon Papers and Photographs"
+      },
+      {
+        "spec": "sit",
+        "name": "SMU in Taos Research Publications"
+      },
+      {
+        "spec": "vas",
+        "name": "SMU Video Archive Series"
+      },
+      {
+        "spec": "tar",
+        "name": "Texas Artists - Paintings, Sculpture, and Works on Paper"
+      },
+      {
+        "spec": "tir",
+        "name": "Texas Instruments Records"
+      },
+      {
+        "spec": "tex",
+        "name": "Texas - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "das",
+        "name": "The Record, Dallas Archeological Society"
+      },
+      {
+        "spec": "ttb",
+        "name": "Tyler, Texas Black Film Collection"
+      },
+      {
+        "spec": "wes",
+        "name": "U.S. West - Photographs, Manuscripts, and Imprints"
+      },
+      {
+        "spec": "wrl",
+        "name": "White Rock Lake Aerial Photographs, 1927 Fairchild Survey"
+      },
+      {
+        "spec": "dlm",
+        "name": "DeGolyer Library Map Collection"
+      }
+    ]
+  },
+  "usgs_geotiffs": {
+    "ok": true,
+    "count": 26
+  },
+  "wiki_landmarks": {
+    "articles": 24,
+    "commons_files": 60
+  },
+  "alt_maps": {
+    "loc_1885_gif": {
+      "status": 200,
+      "bytes": 14554,
+      "ct": "image/gif"
+    },
+    "archive_org_sanborn_dallas": {
+      "status": 200,
+      "bytes": 3640,
+      "ct": "application/json"
+    },
+    "david_rumsey_dallas": {
+      "status": 200,
+      "bytes": 73363,
+      "ct": "application/json;charset=UTF-8"
+    },
+    "smu_foscue_oai": {
+      "status": 200,
+      "bytes": 528,
+      "ct": "text/xml;charset=UTF-8"
+    }
+  }
+}

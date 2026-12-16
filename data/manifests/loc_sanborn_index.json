@@ -1,0 +1,26 @@
+{
+  "1885": {
+    "error": "HTTP 403",
+    "manifest_url": "https://www.loc.gov/resource/g4034dm.g4034dm_g084921885/manifest.json"
+  },
+  "1888": {
+    "error": "HTTP 403",
+    "manifest_url": "https://www.loc.gov/resource/g4034dm.g4034dm_g084921888/manifest.json"
+  },
+  "1892": {
+    "error": "HTTP 403",
+    "manifest_url": "https://www.loc.gov/resource/g4034dm.g4034dm_g084921892/manifest.json"
+  },
+  "1899": {
+    "error": "HTTP 403",
+    "manifest_url": "https://www.loc.gov/resource/g4034dm.g4034dm_g084921899/manifest.json"
+  },
+  "1905_v1": {
+    "error": "HTTP 403",
+    "manifest_url": "https://www.loc.gov/resource/g4034dm.g4034dm_g08492190501/manifest.json"
+  },
+  "1921_v1": {
+    "error": "HTTP 403",
+    "manifest_url": "https://www.loc.gov/resource/g4034dm.g4034dm_g08492192101/manifest.json"
+  }
+}

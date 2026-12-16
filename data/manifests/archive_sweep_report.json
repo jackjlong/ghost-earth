@@ -1,0 +1,151 @@
+{
+  "smu_1930": {
+    "dmp052b_downtown_unlabeled": {
+      "ok": true,
+      "item_id": 168,
+      "title": "Deep Elm 'Deep Ellum' Downtown Dallas (Unlabeled)",
+      "source_url": "https://digitalcollections.smu.edu/digital/collection/dmp/id/168",
+      "iiif_url": "https://digitalcollections.smu.edu/digital/iiif/dmp/168/full/2800,/0/default.jpg",
+      "native_width": 2800,
+      "native_height": 2277,
+      "bytes": 1718200,
+      "sha256": "bff879136674a6fbe0cb672a5470a484eab8f59c4216c3d168edb10f237866de",
+      "local_path": "data/raw/smu_1930/dmp052b_downtown_unlabeled.jpg"
+    },
+    "dmp052a_downtown_labeled": {
+      "ok": true,
+      "item_id": 155,
+      "title": "Deep Elm 'Deep Ellum' Downtown Dallas (Labeled)",
+      "source_url": "https://digitalcollections.smu.edu/digital/collection/dmp/id/155",
+      "iiif_url": "https://digitalcollections.smu.edu/digital/iiif/dmp/155/full/2200,/0/default.jpg",
+      "native_width": 2800,
+      "native_height": 2277,
+      "bytes": 1088689,
+      "sha256": "267f7aacd56ceeb1164c90b671a3c50c8fa842824ed6714db7e103936b5db2ef",
+      "local_path": "data/raw/smu_1930/dmp052a_downtown_labeled.jpg"
+    },
+    "dmp051b_north_downtown_unlabeled": {
+      "ok": true,
+      "item_id": 167,
+      "title": "Downtown Dallas (Unlabeled)",
+      "source_url": "https://digitalcollections.smu.edu/digital/collection/dmp/id/167",
+      "iiif_url": "https://digitalcollections.smu.edu/digital/iiif/dmp/167/full/2800,/0/default.jpg",
+      "native_width": 2800,
+      "native_height": 2189,
+      "bytes": 1481231,
+      "sha256": "3717070e021f9233e6c32c81d8c28369f61b2117fbac65a7d4b1d75d30d04f83",
+      "local_path": "data/raw/smu_1930/dmp051b_north_downtown_unlabeled.jpg"
+    },
+    "dmp051a_north_downtown_labeled": {
+      "ok": true,
+      "item_id": 154,
+      "title": "Downtown Dallas (Labeled)",
+      "source_url": "https://digitalcollections.smu.edu/digital/collection/dmp/id/154",
+      "iiif_url": "https://digitalcollections.smu.edu/digital/iiif/dmp/154/full/2200,/0/default.jpg",
+      "native_width": 2800,
+      "native_height": 2189,
+      "bytes": 1004142,
+      "sha256": "fc6e39bd07141b64b049fddd978b21a43b141e60a424bce84c8d0b0bb5732d6b",
+      "local_path": "data/raw/smu_1930/dmp051a_north_downtown_labeled.jpg"
+    }
+  },
+  "unt": {
+    "sanborn_search": {
+      "ok": true,
+      "format": "html",
+      "arks_found": 0,
+      "sample_arks": []
+    },
+    "dallas_maps": {
+      "ok": true,
+      "format": "html",
+      "arks_found": 0,
+      "sample_arks": []
+    },
+    "dapl_photos": {
+      "ok": true,
+      "format": "html",
+      "arks_found": 0,
+      "sample_arks": []
+    },
+    "dallas_photos_1900_1950": {
+      "ok": true,
+      "format": "html",
+      "arks_found": 0,
+      "sample_arks": []
+    }
+  },
+  "ut_sanborn": {
+    "probe_0": {
+      "url": "https://collections.lib.utexas.edu/?f%5Bplace_sim%5D%5B%5D=Dallas+%28Tex.%29&q=Sanborn&format=json",
+      "status": 200,
+      "bytes": 195406
+    },
+    "probe_1": {
+      "url": "https://collections.lib.utexas.edu/catalog.json?q=Sanborn+Dallas",
+      "status": 404
+    },
+    "probe_2": {
+      "url": "https://maps.lib.utexas.edu/maps/sanborn/dallas.html",
+      "status": 404
+    }
+  },
+  "usgs_topos": {
+    "ok": true,
+    "count": 25,
+    "sample": [
+      [
+        "USGS 1:100000-scale Quadrangle for Dallas, TX 1986",
+        "2018-02-18T18:52:11.630-07:00"
+      ],
+      [
+        "USGS 1:100000-scale Quadrangle for Dallas, TX 1986",
+        "2018-02-18T18:52:11.495-07:00"
+      ],
+      [
+        "USGS 1:100000-scale Quadrangle for Dallas, TX 1986",
+        "2018-02-18T18:52:12.176-07:00"
+      ],
+      [
+        "USGS 1:125000-scale Quadrangle for Dallas, TX 1891",
+        "2018-02-18T19:49:18.566-07:00"
+      ],
+      [
+        "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+        "2018-02-18T19:49:18.347-07:00"
+      ],
+      [
+        "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+        "2018-02-18T19:49:19.478-07:00"
+      ],
+      [
+        "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+        "2018-02-18T19:49:19.075-07:00"
+      ],
+      [
+        "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+        "2018-02-18T19:49:18.733-07:00"
+      ],
+      [
+        "USGS 1:125000-scale Quadrangle for Dallas, TX 1893",
+        "2018-02-18T19:49:19.300-07:00"
+      ],
+      [
+        "USGS 1:24000-scale Quadrangle for Dallas, TX 1958",
+        "2018-02-18T21:06:19.233-07:00"
+      ]
+    ]
+  },
+  "wikimedia": {
+    "Category:History_of_Dallas": 0,
+    "Category:Demolished_buildings_and_structures_in_Dallas": 0,
+    "Category:Adolphus_Hotel": 25,
+    "Category:Baker_Hotel_(Dallas)": 0,
+    "Category:Old_Red_Courthouse_(Dallas)": 0,
+    "Category:Union_Station_(Dallas)": 25,
+    "Category:Elm_Street_(Dallas)": 0,
+    "Category:Main_Street_(Dallas)": 0,
+    "Category:Historic_postcards_of_Dallas": 0,
+    "Category:Sanborn_maps_of_Dallas,_Texas": 0
+  }
+}

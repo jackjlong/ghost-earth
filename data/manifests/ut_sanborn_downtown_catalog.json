@@ -1,0 +1,1039 @@
+[
+  {
+    "id": "utlmaps:13bfc976-db7f-4116-9d63-d0d4947163b4",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1892, Sheet 16]",
+    "year": 1892,
+    "issued": "1892",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8014317,
+    "min_y": 32.7804506,
+    "max_x": -96.7960662,
+    "max_y": 32.7852499,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:13bfc976-db7f-4116-9d63-d0d4947163b4",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_13bfc976-db7f-4116-9d63-d0d4947163b4.tif"
+  },
+  {
+    "id": "utlmaps:2c676fb8-3ab7-482e-88ff-8742bf923cb6",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1892, Sheet 30]",
+    "year": 1892,
+    "issued": "1892",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.80052600974022,
+    "min_y": 32.78781456117364,
+    "max_x": -96.79460320313136,
+    "max_y": 32.79281337135464,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:2c676fb8-3ab7-482e-88ff-8742bf923cb6",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-2c676fb8-3ab7-482e-88ff-8742bf923cb6-cog.tif"
+  },
+  {
+    "id": "utlmaps:977ffdba-7b60-44c3-abe9-26d62c00ca6f",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1892, Sheet 39]",
+    "year": 1892,
+    "issued": "1892",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7935192,
+    "min_y": 32.7858696,
+    "max_x": -96.7878669,
+    "max_y": 32.7906016,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:977ffdba-7b60-44c3-abe9-26d62c00ca6f",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_977ffdba-7b60-44c3-abe9-26d62c00ca6f.tif"
+  },
+  {
+    "id": "utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1892, Sheet 7]",
+    "year": 1892,
+    "issued": "1892",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.80772975457324,
+    "min_y": 32.77631694803885,
+    "max_x": -96.80317403096196,
+    "max_y": 32.78059355845139,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2-cog.tif"
+  },
+  {
+    "id": "utlmaps:bc1b4ff4-02d4-422e-b28d-742548416282",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1899, Sheet 34]",
+    "year": 1899,
+    "issued": "1899",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7883939,
+    "min_y": 32.7722621,
+    "max_x": -96.7831327,
+    "max_y": 32.7761568,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:bc1b4ff4-02d4-422e-b28d-742548416282",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_bc1b4ff4-02d4-422e-b28d-742548416282.tif"
+  },
+  {
+    "id": "utlmaps:0f5aa0cc-87c6-43ad-bc30-53db75da1dbd",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1899, Sheet 56]",
+    "year": 1899,
+    "issued": "1899",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.79074398252271,
+    "min_y": 32.782853123117384,
+    "max_x": -96.78516760656795,
+    "max_y": 32.787466682693186,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:0f5aa0cc-87c6-43ad-bc30-53db75da1dbd",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-0f5aa0cc-87c6-43ad-bc30-53db75da1dbd-cog.tif"
+  },
+  {
+    "id": "utlmaps:c41f5f86-af7d-4200-81ed-8c5c5931abc6",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 102]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8055568,
+    "min_y": 32.772687,
+    "max_x": -96.8006297,
+    "max_y": 32.7771338,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:c41f5f86-af7d-4200-81ed-8c5c5931abc6",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_c41f5f86-af7d-4200-81ed-8c5c5931abc6.tif"
+  },
+  {
+    "id": "utlmaps:6b8b9165-af79-48c3-8841-81f075cb24fa",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 103]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8101655712136,
+    "min_y": 32.7753656385291,
+    "max_x": -96.8057249023201,
+    "max_y": 32.7794908642883,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:6b8b9165-af79-48c3-8841-81f075cb24fa",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_6b8b9165-af79-48c3-8841-81f075cb24fa.tif"
+  },
+  {
+    "id": "utlmaps:2cd87ceb-0d50-4ab9-ba23-52a7d6ff4df6",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 104]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.80749269893099,
+    "min_y": 32.77559678151467,
+    "max_x": -96.80292475923372,
+    "max_y": 32.779914103815344,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:2cd87ceb-0d50-4ab9-ba23-52a7d6ff4df6",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-2cd87ceb-0d50-4ab9-ba23-52a7d6ff4df6-cog.tif"
+  },
+  {
+    "id": "utlmaps:5cdba35a-4a39-44ee-b40e-5ad883e16333",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 105]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8048432597677,
+    "min_y": 32.776207102497,
+    "max_x": -96.8003463024385,
+    "max_y": 32.7803540256503,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:5cdba35a-4a39-44ee-b40e-5ad883e16333",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_5cdba35a-4a39-44ee-b40e-5ad883e16333.tif"
+  },
+  {
+    "id": "utlmaps:a2f27190-351c-4be6-91e4-0e199e279c8f",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 106]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8027158605287,
+    "min_y": 32.7767543126506,
+    "max_x": -96.7976613099195,
+    "max_y": 32.7809617667066,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:a2f27190-351c-4be6-91e4-0e199e279c8f",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_a2f27190-351c-4be6-91e4-0e199e279c8f.tif"
+  },
+  {
+    "id": "utlmaps:d85c3ee8-e66c-4e00-9f35-e950c2c709cd",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 107]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8003271862893,
+    "min_y": 32.7771510058081,
+    "max_x": -96.7957684158854,
+    "max_y": 32.7813090702617,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:d85c3ee8-e66c-4e00-9f35-e950c2c709cd",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_d85c3ee8-e66c-4e00-9f35-e950c2c709cd.tif"
+  },
+  {
+    "id": "utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 108]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.79746214565601,
+    "min_y": 32.7775906976009,
+    "max_x": -96.79294476468195,
+    "max_y": 32.78199994731877,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-c442318c-0417-44c6-844c-b7c0da5ffac4-cog.tif"
+  },
+  {
+    "id": "utlmaps:80bedfac-b1e7-4319-a5d7-976f3d81a1f9",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 109]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7947880215338,
+    "min_y": 32.7784078034317,
+    "max_x": -96.7894934680302,
+    "max_y": 32.7829095190614,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:80bedfac-b1e7-4319-a5d7-976f3d81a1f9",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_80bedfac-b1e7-4319-a5d7-976f3d81a1f9.tif"
+  },
+  {
+    "id": "utlmaps:5fbfcd93-d907-4408-8949-46b5e273fb0f",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 113]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7991311603369,
+    "min_y": 32.7741361553947,
+    "max_x": -96.7945944256069,
+    "max_y": 32.7782787717881,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:5fbfcd93-d907-4408-8949-46b5e273fb0f",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_5fbfcd93-d907-4408-8949-46b5e273fb0f.tif"
+  },
+  {
+    "id": "utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 114]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.79753044849052,
+    "min_y": 32.7718278582754,
+    "max_x": -96.7919487548969,
+    "max_y": 32.776631199921816,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-ee372732-b5a9-4ad5-896a-227302cfce4d-cog.tif"
+  },
+  {
+    "id": "utlmaps:ed396b65-351b-4da8-aa36-2759193a3c37",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 115]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7966882727701,
+    "min_y": 32.7753281981524,
+    "max_x": -96.7911335491939,
+    "max_y": 32.7799995282575,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:ed396b65-351b-4da8-aa36-2759193a3c37",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_ed396b65-351b-4da8-aa36-2759193a3c37.tif"
+  },
+  {
+    "id": "utlmaps:11c0dbcb-4028-43b0-b9f2-dba133e84fea",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 116]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7945996160302,
+    "min_y": 32.77329412811707,
+    "max_x": -96.78867207402891,
+    "max_y": 32.77799967732529,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:11c0dbcb-4028-43b0-b9f2-dba133e84fea",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-11c0dbcb-4028-43b0-b9f2-dba133e84fea-cog.tif"
+  },
+  {
+    "id": "utlmaps:6a2bc03d-0312-4bdd-bd0e-6266caea8be0",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 12]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8103955309432,
+    "min_y": 32.7836021082414,
+    "max_x": -96.8042699190208,
+    "max_y": 32.7885744917516,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:6a2bc03d-0312-4bdd-bd0e-6266caea8be0",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_6a2bc03d-0312-4bdd-bd0e-6266caea8be0.tif"
+  },
+  {
+    "id": "utlmaps:095fe5e4-3d86-450f-b3e6-885234b3dc1b",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 16]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8054842975544,
+    "min_y": 32.7837955609812,
+    "max_x": -96.799769521144,
+    "max_y": 32.7885716824416,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:095fe5e4-3d86-450f-b3e6-885234b3dc1b",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_095fe5e4-3d86-450f-b3e6-885234b3dc1b.tif"
+  },
+  {
+    "id": "utlmaps:85ed8cf3-cc7a-4736-b8ab-cf034d392be3",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 17]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8048904123369,
+    "min_y": 32.7815015008465,
+    "max_x": -96.7997083548564,
+    "max_y": 32.7856294252333,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:85ed8cf3-cc7a-4736-b8ab-cf034d392be3",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_85ed8cf3-cc7a-4736-b8ab-cf034d392be3.tif"
+  },
+  {
+    "id": "utlmaps:33ded2db-d990-436b-a5ce-0e0359b6218d",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 18]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8026397552578,
+    "min_y": 32.7817491850342,
+    "max_x": -96.7971931079934,
+    "max_y": 32.7864416561779,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:33ded2db-d990-436b-a5ce-0e0359b6218d",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_33ded2db-d990-436b-a5ce-0e0359b6218d.tif"
+  },
+  {
+    "id": "utlmaps:d05f683f-e7af-45fd-88cb-3c943c9ba013",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 1]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8115912424852,
+    "min_y": 32.7809676576992,
+    "max_x": -96.8058993641315,
+    "max_y": 32.7853663529531,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:d05f683f-e7af-45fd-88cb-3c943c9ba013",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_d05f683f-e7af-45fd-88cb-3c943c9ba013.tif"
+  },
+  {
+    "id": "utlmaps:021770b5-b55d-4865-8dc0-22676c4300bc",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 23]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.80070054467308,
+    "min_y": 32.783812770260106,
+    "max_x": -96.7951787287252,
+    "max_y": 32.788544012843815,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:021770b5-b55d-4865-8dc0-22676c4300bc",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-021770b5-b55d-4865-8dc0-22676c4300bc-cog.tif"
+  },
+  {
+    "id": "utlmaps:2f1e2771-f362-4417-9119-c78b4e285a52",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 24]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7987882644098,
+    "min_y": 32.782207204488,
+    "max_x": -96.7931630769827,
+    "max_y": 32.7869835773726,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:2f1e2771-f362-4417-9119-c78b4e285a52",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_2f1e2771-f362-4417-9119-c78b4e285a52.tif"
+  },
+  {
+    "id": "utlmaps:95a06763-498e-4ea2-b15a-4afd8cbab395",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 2]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8077777593569,
+    "min_y": 32.781722283068,
+    "max_x": -96.802256677688,
+    "max_y": 32.7863393630655,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:95a06763-498e-4ea2-b15a-4afd8cbab395",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_95a06763-498e-4ea2-b15a-4afd8cbab395.tif"
+  },
+  {
+    "id": "utlmaps:0bf1526b-2f40-4287-82af-f97f76b72d6e",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 34]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7948145308178,
+    "min_y": 32.7831751739642,
+    "max_x": -96.7894854191252,
+    "max_y": 32.7877706101133,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:0bf1526b-2f40-4287-82af-f97f76b72d6e",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_0bf1526b-2f40-4287-82af-f97f76b72d6e.tif"
+  },
+  {
+    "id": "utlmaps:3b5372ed-5eba-48cc-8b2f-245a82f65cf0",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 3]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8110189078514,
+    "min_y": 32.7781814843427,
+    "max_x": -96.8065708458232,
+    "max_y": 32.7823447948991,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:3b5372ed-5eba-48cc-8b2f-245a82f65cf0",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_3b5372ed-5eba-48cc-8b2f-245a82f65cf0.tif"
+  },
+  {
+    "id": "utlmaps:23ae2e16-8fd0-4d6b-b128-0f226a64721d",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 4]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8083122659341,
+    "min_y": 32.7787676696127,
+    "max_x": -96.8037997677505,
+    "max_y": 32.7829509892223,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:23ae2e16-8fd0-4d6b-b128-0f226a64721d",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_23ae2e16-8fd0-4d6b-b128-0f226a64721d.tif"
+  },
+  {
+    "id": "utlmaps:60735126-067b-4e9d-8dfb-8f3036ff3af1",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 5]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8058705461771,
+    "min_y": 32.7791871025461,
+    "max_x": -96.801234879985,
+    "max_y": 32.7833440371758,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:60735126-067b-4e9d-8dfb-8f3036ff3af1",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_60735126-067b-4e9d-8dfb-8f3036ff3af1.tif"
+  },
+  {
+    "id": "utlmaps:ceb365c1-1233-4ce8-abe1-e6297b7ca3ca",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 6]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8036361575878,
+    "min_y": 32.7797309485458,
+    "max_x": -96.7991162033874,
+    "max_y": 32.7838771410423,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:ceb365c1-1233-4ce8-abe1-e6297b7ca3ca",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_ceb365c1-1233-4ce8-abe1-e6297b7ca3ca.tif"
+  },
+  {
+    "id": "utlmaps:ef4b3dba-4957-4bac-8b75-a6cf504ceebd",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 7]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.800923964082,
+    "min_y": 32.7800758702744,
+    "max_x": -96.7964016203629,
+    "max_y": 32.7842341076839,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:ef4b3dba-4957-4bac-8b75-a6cf504ceebd",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_ef4b3dba-4957-4bac-8b75-a6cf504ceebd.tif"
+  },
+  {
+    "id": "utlmaps:1e21e930-b1f2-43c2-bc30-de2660f2b70f",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 8]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7984426915031,
+    "min_y": 32.7804929632892,
+    "max_x": -96.7939096129164,
+    "max_y": 32.784667562015,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:1e21e930-b1f2-43c2-bc30-de2660f2b70f",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_1e21e930-b1f2-43c2-bc30-de2660f2b70f.tif"
+  },
+  {
+    "id": "utlmaps:5fd92613-1f93-440e-8112-b28ce0768dae",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 9]",
+    "year": 1905,
+    "issued": "1905",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7955573387431,
+    "min_y": 32.7809431949724,
+    "max_x": -96.79038253965,
+    "max_y": 32.7853894626237,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:5fd92613-1f93-440e-8112-b28ce0768dae",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_5fd92613-1f93-440e-8112-b28ce0768dae.tif"
+  },
+  {
+    "id": "utlmaps:5f5c0f09-94e1-4fc2-95d3-224319e34dc6",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 10]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7989426488745,
+    "min_y": 32.7807672882076,
+    "max_x": -96.7937724761051,
+    "max_y": 32.7854290209281,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:5f5c0f09-94e1-4fc2-95d3-224319e34dc6",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_5f5c0f09-94e1-4fc2-95d3-224319e34dc6.tif"
+  },
+  {
+    "id": "utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 11]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.79769961187343,
+    "min_y": 32.77855767674182,
+    "max_x": -96.79325635523456,
+    "max_y": 32.78286629981352,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-d0a4e160-9035-4bf4-ab07-7f6003e20c58-cog.tif"
+  },
+  {
+    "id": "utlmaps:5faf1319-5e86-401b-b619-1dbdeedf954b",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 12]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.79492237099312,
+    "min_y": 32.78052856045459,
+    "max_x": -96.79047483346028,
+    "max_y": 32.784758422928654,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:5faf1319-5e86-401b-b619-1dbdeedf954b",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-5faf1319-5e86-401b-b619-1dbdeedf954b-cog.tif"
+  },
+  {
+    "id": "utlmaps:1128c3c0-35ee-47b5-8a2b-87dce26defd5",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 13]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7970898646178,
+    "min_y": 32.7824975881291,
+    "max_x": -96.7917089830154,
+    "max_y": 32.787292878332,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:1128c3c0-35ee-47b5-8a2b-87dce26defd5",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_1128c3c0-35ee-47b5-8a2b-87dce26defd5.tif"
+  },
+  {
+    "id": "utlmaps:92fa2a75-4280-4ce0-a1e3-4a974beb59b1",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 15]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7947426386456,
+    "min_y": 32.7774437095717,
+    "max_x": -96.7901974417858,
+    "max_y": 32.7816040336495,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:92fa2a75-4280-4ce0-a1e3-4a974beb59b1",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_92fa2a75-4280-4ce0-a1e3-4a974beb59b1.tif"
+  },
+  {
+    "id": "utlmaps:47469cd1-ed11-492c-ac51-bc73c2c98199",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 1c]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8097241660324,
+    "min_y": 32.7706726965193,
+    "max_x": -96.7882379915723,
+    "max_y": 32.7890046021091,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:47469cd1-ed11-492c-ac51-bc73c2c98199",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_47469cd1-ed11-492c-ac51-bc73c2c98199.tif"
+  },
+  {
+    "id": "utlmaps:34f12053-6218-4ec1-8986-91290d94fc8c",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 203]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8090295347558,
+    "min_y": 32.7802852515899,
+    "max_x": -96.8044359276852,
+    "max_y": 32.78451811816,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:34f12053-6218-4ec1-8986-91290d94fc8c",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_34f12053-6218-4ec1-8986-91290d94fc8c.tif"
+  },
+  {
+    "id": "utlmaps:130e4d77-adba-49fb-ba60-367b654b5f60",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 204]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8080336175161,
+    "min_y": 32.7815352378978,
+    "max_x": -96.8024860624958,
+    "max_y": 32.7861140232715,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:130e4d77-adba-49fb-ba60-367b654b5f60",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_130e4d77-adba-49fb-ba60-367b654b5f60.tif"
+  },
+  {
+    "id": "utlmaps:444e9517-bf8c-4afc-857a-2c6975bd012d",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 206]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8105658155884,
+    "min_y": 32.7836076440996,
+    "max_x": -96.8049485153695,
+    "max_y": 32.7881012048339,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:444e9517-bf8c-4afc-857a-2c6975bd012d",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_444e9517-bf8c-4afc-857a-2c6975bd012d.tif"
+  },
+  {
+    "id": "utlmaps:39a0a704-b20a-4b2d-a659-74b51bc7b1cf",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 209]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8060208163579,
+    "min_y": 32.7832920241084,
+    "max_x": -96.8004602177997,
+    "max_y": 32.7879111522899,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:39a0a704-b20a-4b2d-a659-74b51bc7b1cf",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_39a0a704-b20a-4b2d-a659-74b51bc7b1cf.tif"
+  },
+  {
+    "id": "utlmaps:a7af2cbc-695e-4dad-9d44-2287a5cc48ec",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 29]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8013592337697,
+    "min_y": 32.7829480588965,
+    "max_x": -96.7958983482081,
+    "max_y": 32.7875710715593,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:a7af2cbc-695e-4dad-9d44-2287a5cc48ec",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_a7af2cbc-695e-4dad-9d44-2287a5cc48ec.tif"
+  },
+  {
+    "id": "utlmaps:83b7c53d-84df-4f1a-b8f7-e6a498a12a1e",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 2]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8078486723654,
+    "min_y": 32.7772410587303,
+    "max_x": -96.8033562694947,
+    "max_y": 32.7814478100439,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:83b7c53d-84df-4f1a-b8f7-e6a498a12a1e",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_83b7c53d-84df-4f1a-b8f7-e6a498a12a1e.tif"
+  },
+  {
+    "id": "utlmaps:b6d16ba4-6aaa-4368-8780-6b238cbb7918",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 3]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.805305245352,
+    "min_y": 32.7776836029792,
+    "max_x": -96.8008145043646,
+    "max_y": 32.7819129681375,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:b6d16ba4-6aaa-4368-8780-6b238cbb7918",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_b6d16ba4-6aaa-4368-8780-6b238cbb7918.tif"
+  },
+  {
+    "id": "utlmaps:4660bc86-2656-4607-ae89-ac28b8a1ffec",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 48]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8071920308422,
+    "min_y": 32.7749990590247,
+    "max_x": -96.8026843566116,
+    "max_y": 32.7791738022308,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:4660bc86-2656-4607-ae89-ac28b8a1ffec",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_4660bc86-2656-4607-ae89-ac28b8a1ffec.tif"
+  },
+  {
+    "id": "utlmaps:323a7d62-7e79-4897-b1e1-8e447261ac6c",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 4]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8033917080327,
+    "min_y": 32.7796860781856,
+    "max_x": -96.7990677931767,
+    "max_y": 32.7838112244796,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:323a7d62-7e79-4897-b1e1-8e447261ac6c",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_323a7d62-7e79-4897-b1e1-8e447261ac6c.tif"
+  },
+  {
+    "id": "utlmaps:0d375b6e-41bf-429a-88c6-fe34cd6e1db0",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 51]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8020924117552,
+    "min_y": 32.7748047185547,
+    "max_x": -96.7974238402742,
+    "max_y": 32.7790984337398,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:0d375b6e-41bf-429a-88c6-fe34cd6e1db0",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_0d375b6e-41bf-429a-88c6-fe34cd6e1db0.tif"
+  },
+  {
+    "id": "utlmaps:6881d269-832f-4cc6-bfb4-008ee8221d65",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 52]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7997946380394,
+    "min_y": 32.7758595524375,
+    "max_x": -96.7953583708909,
+    "max_y": 32.7801201060174,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:6881d269-832f-4cc6-bfb4-008ee8221d65",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_6881d269-832f-4cc6-bfb4-008ee8221d65.tif"
+  },
+  {
+    "id": "utlmaps:dedc977b-72aa-44cc-8836-11e875103224",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 59]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.79896690512862,
+    "min_y": 32.773183990978644,
+    "max_x": -96.79364008521515,
+    "max_y": 32.77817025523763,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:dedc977b-72aa-44cc-8836-11e875103224",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-dedc977b-72aa-44cc-8836-11e875103224-cog.tif"
+  },
+  {
+    "id": "utlmaps:a2506baf-7d78-48a0-bb65-e22c444debb1",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 5]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8041694604225,
+    "min_y": 32.7816776251819,
+    "max_x": -96.7988198940909,
+    "max_y": 32.7862753665616,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:a2506baf-7d78-48a0-bb65-e22c444debb1",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_a2506baf-7d78-48a0-bb65-e22c444debb1.tif"
+  },
+  {
+    "id": "utlmaps:b22e4c6f-bc8d-45f3-bb83-1ae2361e1169",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 60]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7971168859416,
+    "min_y": 32.7756785977694,
+    "max_x": -96.7921895188103,
+    "max_y": 32.7800850391668,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:b22e4c6f-bc8d-45f3-bb83-1ae2361e1169",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_b22e4c6f-bc8d-45f3-bb83-1ae2361e1169.tif"
+  },
+  {
+    "id": "utlmaps:3238b631-f569-4d60-b2f7-6c09833fe009",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 61]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.79553165539977,
+    "min_y": 32.773798183692556,
+    "max_x": -96.78973702788504,
+    "max_y": 32.778801725084186,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:3238b631-f569-4d60-b2f7-6c09833fe009",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-3238b631-f569-4d60-b2f7-6c09833fe009-cog.tif"
+  },
+  {
+    "id": "utlmaps:70534f53-8859-48de-b364-93c00465668f",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 62]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7929313296057,
+    "min_y": 32.7719645424004,
+    "max_x": -96.7873898382136,
+    "max_y": 32.7768089806106,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:70534f53-8859-48de-b364-93c00465668f",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_70534f53-8859-48de-b364-93c00465668f.tif"
+  },
+  {
+    "id": "utlmaps:8e80d642-94c6-4ec7-8fa7-808579a555db",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 6]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8067929632603,
+    "min_y": 32.7792795022966,
+    "max_x": -96.8013627371994,
+    "max_y": 32.7839835454365,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:8e80d642-94c6-4ec7-8fa7-808579a555db",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_8e80d642-94c6-4ec7-8fa7-808579a555db.tif"
+  },
+  {
+    "id": "utlmaps:b2289cda-f632-4ac9-a987-e8cb2c90f6af",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 72]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.7968295148822,
+    "min_y": 32.7711892966289,
+    "max_x": -96.7913229050726,
+    "max_y": 32.7758602171004,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:b2289cda-f632-4ac9-a987-e8cb2c90f6af",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_b2289cda-f632-4ac9-a987-e8cb2c90f6af.tif"
+  },
+  {
+    "id": "utlmaps:d761a9a2-fca1-4c78-8132-5d15860b77b6",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 7]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8026054306308,
+    "min_y": 32.7778522726876,
+    "max_x": -96.7983510094452,
+    "max_y": 32.7821425177381,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:d761a9a2-fca1-4c78-8132-5d15860b77b6",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_d761a9a2-fca1-4c78-8132-5d15860b77b6.tif"
+  },
+  {
+    "id": "utlmaps:28296760-5b97-4934-bd05-9eb5a191bce4",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 8]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8006046129985,
+    "min_y": 32.778375220769,
+    "max_x": -96.796176107294,
+    "max_y": 32.7825705596241,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:28296760-5b97-4934-bd05-9eb5a191bce4",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_28296760-5b97-4934-bd05-9eb5a191bce4.tif"
+  },
+  {
+    "id": "utlmaps:233312b1-ba71-49b9-82e5-a45d34c81200",
+    "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 9]",
+    "year": 1921,
+    "issued": "1921",
+    "provider": "Texas",
+    "rights": [
+      "public access"
+    ],
+    "access_rights": "Public",
+    "min_x": -96.8012642459116,
+    "min_y": 32.7808420888426,
+    "max_x": -96.7967057000866,
+    "max_y": 32.7850490248504,
+    "catalog_url": "https://collections.lib.utexas.edu/catalog/utlmaps:233312b1-ba71-49b9-82e5-a45d34c81200",
+    "cog_url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_233312b1-ba71-49b9-82e5-a45d34c81200.tif"
+  }
+]

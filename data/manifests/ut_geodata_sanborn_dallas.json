@@ -1,0 +1,1572 @@
+{
+  "links": {
+    "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=30&q=Sanborn+Dallas",
+    "next": "https://geodata.lib.utexas.edu/catalog.json?page=2&per_page=30&q=Sanborn+Dallas",
+    "last": "https://geodata.lib.utexas.edu/catalog.json?page=20&per_page=30&q=Sanborn+Dallas"
+  },
+  "meta": {
+    "pages": {
+      "current_page": 1,
+      "next_page": 2,
+      "prev_page": null,
+      "total_pages": 20,
+      "limit_value": 30,
+      "offset_value": 0,
+      "total_count": 578,
+      "first_page?": true,
+      "last_page?": false
+    }
+  },
+  "data": [
+    {
+      "id": "utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1892, Sheet 7]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1892,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2"
+      }
+    },
+    {
+      "id": "utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 108]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1905,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4"
+      }
+    },
+    {
+      "id": "utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 114]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1905,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:ee372732-b5a9-4ad5-896a-227302cfce4d"
+      }
+    },
+    {
+      "id": "utlmaps:daec607a-9bff-4bfe-9462-bb7bba42721b",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 133]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:daec607a-9bff-4bfe-9462-bb7bba42721b#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1905,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:daec607a-9bff-4bfe-9462-bb7bba42721b#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:daec607a-9bff-4bfe-9462-bb7bba42721b#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:daec607a-9bff-4bfe-9462-bb7bba42721b"
+      }
+    },
+    {
+      "id": "utlmaps:fc0658f3-064d-4726-ad0d-626f76c7973f",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 32]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc0658f3-064d-4726-ad0d-626f76c7973f#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1905,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc0658f3-064d-4726-ad0d-626f76c7973f#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc0658f3-064d-4726-ad0d-626f76c7973f#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc0658f3-064d-4726-ad0d-626f76c7973f"
+      }
+    },
+    {
+      "id": "utlmaps:af25bff4-a53c-4c01-824c-87f4a056b5e1",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 76]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:af25bff4-a53c-4c01-824c-87f4a056b5e1#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1905,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:af25bff4-a53c-4c01-824c-87f4a056b5e1#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:af25bff4-a53c-4c01-824c-87f4a056b5e1#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:af25bff4-a53c-4c01-824c-87f4a056b5e1"
+      }
+    },
+    {
+      "id": "utlmaps:f004def8-9fce-4926-b034-8b14c202c891",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1905, Sheet 80]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f004def8-9fce-4926-b034-8b14c202c891#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1905,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f004def8-9fce-4926-b034-8b14c202c891#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f004def8-9fce-4926-b034-8b14c202c891#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:f004def8-9fce-4926-b034-8b14c202c891"
+      }
+    },
+    {
+      "id": "utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 11]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58"
+      }
+    },
+    {
+      "id": "utlmaps:e3f60241-ad69-4996-87c4-8f5ca833bc1b",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 224]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:e3f60241-ad69-4996-87c4-8f5ca833bc1b#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:e3f60241-ad69-4996-87c4-8f5ca833bc1b#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:e3f60241-ad69-4996-87c4-8f5ca833bc1b#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:e3f60241-ad69-4996-87c4-8f5ca833bc1b"
+      }
+    },
+    {
+      "id": "utlmaps:bff10c8f-455e-4ee3-a21f-ff9829228ce1",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 240]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:bff10c8f-455e-4ee3-a21f-ff9829228ce1#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:bff10c8f-455e-4ee3-a21f-ff9829228ce1#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:bff10c8f-455e-4ee3-a21f-ff9829228ce1#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:bff10c8f-455e-4ee3-a21f-ff9829228ce1"
+      }
+    },
+    {
+      "id": "utlmaps:f848ab32-0f44-4831-acf6-e51185bf1dc8",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 243]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f848ab32-0f44-4831-acf6-e51185bf1dc8#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f848ab32-0f44-4831-acf6-e51185bf1dc8#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f848ab32-0f44-4831-acf6-e51185bf1dc8#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:f848ab32-0f44-4831-acf6-e51185bf1dc8"
+      }
+    },
+    {
+      "id": "utlmaps:b76f0b8c-2283-4ad3-abc1-23442ce0a6b7",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 252]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:b76f0b8c-2283-4ad3-abc1-23442ce0a6b7#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:b76f0b8c-2283-4ad3-abc1-23442ce0a6b7#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:b76f0b8c-2283-4ad3-abc1-23442ce0a6b7#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:b76f0b8c-2283-4ad3-abc1-23442ce0a6b7"
+      }
+    },
+    {
+      "id": "utlmaps:fc3ece25-48ca-466e-9019-f140536aca9a",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 270]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc3ece25-48ca-466e-9019-f140536aca9a#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc3ece25-48ca-466e-9019-f140536aca9a#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc3ece25-48ca-466e-9019-f140536aca9a#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:fc3ece25-48ca-466e-9019-f140536aca9a"
+      }
+    },
+    {
+      "id": "utlmaps:efac3e7e-c37f-48d7-acdd-e4dc2039a83a",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 275]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:efac3e7e-c37f-48d7-acdd-e4dc2039a83a#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:efac3e7e-c37f-48d7-acdd-e4dc2039a83a#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:efac3e7e-c37f-48d7-acdd-e4dc2039a83a#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:efac3e7e-c37f-48d7-acdd-e4dc2039a83a"
+      }
+    },
+    {
+      "id": "utlmaps:b3db8bda-6101-41d3-b9ef-f73be876321f",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 43]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:b3db8bda-6101-41d3-b9ef-f73be876321f#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:b3db8bda-6101-41d3-b9ef-f73be876321f#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:b3db8bda-6101-41d3-b9ef-f73be876321f#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:b3db8bda-6101-41d3-b9ef-f73be876321f"
+      }
+    },
+    {
+      "id": "utlmaps:dedc977b-72aa-44cc-8836-11e875103224",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1921, Sheet 59]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:dedc977b-72aa-44cc-8836-11e875103224#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1921,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:dedc977b-72aa-44cc-8836-11e875103224#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:dedc977b-72aa-44cc-8836-11e875103224#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:dedc977b-72aa-44cc-8836-11e875103224"
+      }
+    },
+    {
+      "id": "utlmaps:fbaca7fc-7825-4d1a-9518-97b35829dafa",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 312]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fbaca7fc-7825-4d1a-9518-97b35829dafa#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fbaca7fc-7825-4d1a-9518-97b35829dafa#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:fbaca7fc-7825-4d1a-9518-97b35829dafa#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:fbaca7fc-7825-4d1a-9518-97b35829dafa"
+      }
+    },
+    {
+      "id": "utlmaps:c09619cb-c1c8-49dd-bc68-12bad96c4557",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 322]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c09619cb-c1c8-49dd-bc68-12bad96c4557#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c09619cb-c1c8-49dd-bc68-12bad96c4557#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c09619cb-c1c8-49dd-bc68-12bad96c4557#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:c09619cb-c1c8-49dd-bc68-12bad96c4557"
+      }
+    },
+    {
+      "id": "utlmaps:f4fba10f-6713-422d-8739-7763852d05bd",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 330]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f4fba10f-6713-422d-8739-7763852d05bd#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f4fba10f-6713-422d-8739-7763852d05bd#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f4fba10f-6713-422d-8739-7763852d05bd#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:f4fba10f-6713-422d-8739-7763852d05bd"
+      }
+    },
+    {
+      "id": "utlmaps:c0e02a4c-4cf9-4803-b569-5dbb0347cac1",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 340]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0e02a4c-4cf9-4803-b569-5dbb0347cac1#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0e02a4c-4cf9-4803-b569-5dbb0347cac1#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0e02a4c-4cf9-4803-b569-5dbb0347cac1#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0e02a4c-4cf9-4803-b569-5dbb0347cac1"
+      }
+    },
+    {
+      "id": "utlmaps:d41d1aa0-bb03-4c19-8eba-3b5d95ef70c6",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 345]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d41d1aa0-bb03-4c19-8eba-3b5d95ef70c6#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d41d1aa0-bb03-4c19-8eba-3b5d95ef70c6#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d41d1aa0-bb03-4c19-8eba-3b5d95ef70c6#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:d41d1aa0-bb03-4c19-8eba-3b5d95ef70c6"
+      }
+    },
+    {
+      "id": "utlmaps:baa60729-0e63-43a5-9cec-232dff04acd6",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 349]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:baa60729-0e63-43a5-9cec-232dff04acd6#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:baa60729-0e63-43a5-9cec-232dff04acd6#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:baa60729-0e63-43a5-9cec-232dff04acd6#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:baa60729-0e63-43a5-9cec-232dff04acd6"
+      }
+    },
+    {
+      "id": "utlmaps:d12a64f4-8ecb-45e2-934b-016bae501ea4",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 449]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d12a64f4-8ecb-45e2-934b-016bae501ea4#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d12a64f4-8ecb-45e2-934b-016bae501ea4#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d12a64f4-8ecb-45e2-934b-016bae501ea4#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:d12a64f4-8ecb-45e2-934b-016bae501ea4"
+      }
+    },
+    {
+      "id": "utlmaps:d9940653-828e-4305-8689-bb2223b2c7ef",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 452]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d9940653-828e-4305-8689-bb2223b2c7ef#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d9940653-828e-4305-8689-bb2223b2c7ef#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:d9940653-828e-4305-8689-bb2223b2c7ef#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:d9940653-828e-4305-8689-bb2223b2c7ef"
+      }
+    },
+    {
+      "id": "utlmaps:ec6d2a4f-845a-4fab-8b06-58f19c4d91ea",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 466]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ec6d2a4f-845a-4fab-8b06-58f19c4d91ea#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ec6d2a4f-845a-4fab-8b06-58f19c4d91ea#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ec6d2a4f-845a-4fab-8b06-58f19c4d91ea#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:ec6d2a4f-845a-4fab-8b06-58f19c4d91ea"
+      }
+    },
+    {
+      "id": "utlmaps:ef8aaf1c-fe6c-4883-aaf3-d4a63d8786ca",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 467]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ef8aaf1c-fe6c-4883-aaf3-d4a63d8786ca#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ef8aaf1c-fe6c-4883-aaf3-d4a63d8786ca#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:ef8aaf1c-fe6c-4883-aaf3-d4a63d8786ca#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:ef8aaf1c-fe6c-4883-aaf3-d4a63d8786ca"
+      }
+    },
+    {
+      "id": "utlmaps:c0c0bb2d-a100-4fb8-a534-485348681084",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 480]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0c0bb2d-a100-4fb8-a534-485348681084#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0c0bb2d-a100-4fb8-a534-485348681084#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0c0bb2d-a100-4fb8-a534-485348681084#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:c0c0bb2d-a100-4fb8-a534-485348681084"
+      }
+    },
+    {
+      "id": "utlmaps:aadce782-cb2c-44da-aa3a-63292a9f1f05",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 506]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:aadce782-cb2c-44da-aa3a-63292a9f1f05#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:aadce782-cb2c-44da-aa3a-63292a9f1f05#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:aadce782-cb2c-44da-aa3a-63292a9f1f05#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:aadce782-cb2c-44da-aa3a-63292a9f1f05"
+      }
+    },
+    {
+      "id": "utlmaps:f8d9b6de-c2ae-4eee-882e-8d514021ec95",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 512]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f8d9b6de-c2ae-4eee-882e-8d514021ec95#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f8d9b6de-c2ae-4eee-882e-8d514021ec95#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:f8d9b6de-c2ae-4eee-882e-8d514021ec95#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:f8d9b6de-c2ae-4eee-882e-8d514021ec95"
+      }
+    },
+    {
+      "id": "utlmaps:a8516d6f-18ed-4a60-8fe4-c6e135d1844d",
+      "type": null,
+      "attributes": {
+        "title": "Sanborn Fire Insurance Maps [Dallas, Texas, 1922, Sheet 528]",
+        "gbl_indexYear_im": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:a8516d6f-18ed-4a60-8fe4-c6e135d1844d#gbl_indexYear_im",
+          "type": "document_value",
+          "attributes": {
+            "value": 1922,
+            "label": "Gbl Index Year Im"
+          }
+        },
+        "dct_creator_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:a8516d6f-18ed-4a60-8fe4-c6e135d1844d#dct_creator_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Sanborn Map Company",
+            "label": "Dct Creator Sm"
+          }
+        },
+        "dct_description_sm": {
+          "id": "https://geodata.lib.utexas.edu/catalog/utlmaps:a8516d6f-18ed-4a60-8fe4-c6e135d1844d#dct_description_sm",
+          "type": "document_value",
+          "attributes": {
+            "value": "Originally published by Sanborn Map Co., New York; name of publisher and place of publication varies. Fire insurance map, hand-colored to show buil...",
+            "label": "Dct Description Sm"
+          }
+        }
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/utlmaps:a8516d6f-18ed-4a60-8fe4-c6e135d1844d"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "facet",
+      "id": "schema_provider_s",
+      "attributes": {
+        "label": "Provider",
+        "items": [
+          {
+            "attributes": {
+              "label": "Texas",
+              "value": "Texas",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bschema_provider_s%5D%5B%5D=Texas&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/schema_provider_s.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "gbl_indexYear_im",
+      "attributes": {
+        "label": "Year",
+        "items": [
+          {
+            "attributes": {
+              "label": "1922",
+              "value": "1922",
+              "hits": 262
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1922&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1921",
+              "value": "1921",
+              "hits": 159
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1921&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1905",
+              "value": "1905",
+              "hits": 138
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1905&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1927",
+              "value": "1927",
+              "hits": 8
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1927&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1892",
+              "value": "1892",
+              "hits": 4
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1892&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1899",
+              "value": "1899",
+              "hits": 4
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1899&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1901",
+              "value": "1901",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1901&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1929",
+              "value": "1929",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1929&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "1942",
+              "value": "1942",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_indexYear_im%5D%5B%5D=1942&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/gbl_indexYear_im.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "dct_spatial_sm",
+      "attributes": {
+        "label": "Place",
+        "items": [
+          {
+            "attributes": {
+              "label": "Dallas",
+              "value": "Dallas",
+              "hits": 575
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=Dallas&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Dallas County",
+              "value": "Dallas County",
+              "hits": 465
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=Dallas+County&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Texas",
+              "value": "Texas",
+              "hits": 465
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=Texas&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "United States",
+              "value": "United States",
+              "hits": 465
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=United+States&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "West (U.S.)",
+              "value": "West (U.S.)",
+              "hits": 465
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=West+%28U.S.%29&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Dallas (Tex.)",
+              "value": "Dallas (Tex.)",
+              "hits": 462
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=Dallas+%28Tex.%29&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Garland",
+              "value": "Garland",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=Garland&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Garland (Tex.)",
+              "value": "Garland (Tex.)",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=Garland+%28Tex.%29&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Grand Prairie",
+              "value": "Grand Prairie",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_spatial_sm%5D%5B%5D=Grand+Prairie&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/dct_spatial_sm.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "gbl_resourceClass_sm",
+      "attributes": {
+        "label": "Resource Class",
+        "items": [
+          {
+            "attributes": {
+              "label": "Maps",
+              "value": "Maps",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_resourceClass_sm%5D%5B%5D=Maps&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/gbl_resourceClass_sm.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "gbl_resourceType_sm",
+      "attributes": {
+        "label": "Resource Type",
+        "items": [
+          {
+            "attributes": {
+              "label": "Raster data",
+              "value": "Raster data",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bgbl_resourceType_sm%5D%5B%5D=Raster+data&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/gbl_resourceType_sm.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "dct_format_s",
+      "attributes": {
+        "label": "Format",
+        "items": [
+          {
+            "attributes": {
+              "label": "GeoTIFF",
+              "value": "GeoTIFF",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_format_s%5D%5B%5D=GeoTIFF&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/dct_format_s.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "dct_subject_sm",
+      "attributes": {
+        "label": "Subject",
+        "items": [
+          {
+            "attributes": {
+              "label": "Fire risk assessment maps",
+              "value": "Fire risk assessment maps",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_subject_sm%5D%5B%5D=Fire+risk+assessment+maps&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Georeferenced maps",
+              "value": "Georeferenced maps",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_subject_sm%5D%5B%5D=Georeferenced+maps&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Scanned maps",
+              "value": "Scanned maps",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_subject_sm%5D%5B%5D=Scanned+maps&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/dct_subject_sm.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "dct_creator_sm",
+      "attributes": {
+        "label": "Creator",
+        "items": [
+          {
+            "attributes": {
+              "label": "Sanborn Map Company",
+              "value": "Sanborn Map Company",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_creator_sm%5D%5B%5D=Sanborn+Map+Company&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/dct_creator_sm.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "facet",
+      "id": "dct_isPartOf_sm",
+      "attributes": {
+        "label": "Is Part Of",
+        "items": [
+          {
+            "attributes": {
+              "label": "Perry-Castaneda Library Map Collection",
+              "value": "Perry-Castaneda Library Map Collection",
+              "hits": 578
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Perry-Castaneda+Library+Map+Collection&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Dallas, Texas, 1922",
+              "value": "Sanborn Fire Insurance Maps: Dallas, Texas, 1922",
+              "hits": 262
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Dallas%2C+Texas%2C+1922&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Dallas, Texas, 1921",
+              "value": "Sanborn Fire Insurance Maps: Dallas, Texas, 1921",
+              "hits": 159
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Dallas%2C+Texas%2C+1921&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Dallas, Texas, 1905",
+              "value": "Sanborn Fire Insurance Maps: Dallas, Texas, 1905",
+              "hits": 138
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Dallas%2C+Texas%2C+1905&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Dallas, Texas, 1927",
+              "value": "Sanborn Fire Insurance Maps: Dallas, Texas, 1927",
+              "hits": 8
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Dallas%2C+Texas%2C+1927&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Dallas, Texas, 1892",
+              "value": "Sanborn Fire Insurance Maps: Dallas, Texas, 1892",
+              "hits": 4
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Dallas%2C+Texas%2C+1892&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Dallas, Texas, 1899",
+              "value": "Sanborn Fire Insurance Maps: Dallas, Texas, 1899",
+              "hits": 4
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Dallas%2C+Texas%2C+1899&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Garland, Texas, 1901",
+              "value": "Sanborn Fire Insurance Maps: Garland, Texas, 1901",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Garland%2C+Texas%2C+1901&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Grand Prairie, Texas, 1929",
+              "value": "Sanborn Fire Insurance Maps: Grand Prairie, Texas, 1929",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Grand+Prairie%2C+Texas%2C+1929&per_page=30&q=Sanborn+Dallas"
+            }
+          },
+          {
+            "attributes": {
+              "label": "Sanborn Fire Insurance Maps: Irving, Texas, 1942",
+              "value": "Sanborn Fire Insurance Maps: Irving, Texas, 1942",
+              "hits": 1
+            },
+            "links": {
+              "self": "https://geodata.lib.utexas.edu/catalog.json?f%5Bdct_isPartOf_sm%5D%5B%5D=Sanborn+Fire+Insurance+Maps%3A+Irving%2C+Texas%2C+1942&per_page=30&q=Sanborn+Dallas"
+            }
+          }
+        ]
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog/facet/dct_isPartOf_sm.json?per_page=30&q=Sanborn+Dallas"
+      }
+    },
+    {
+      "type": "search_field",
+      "id": "all_fields",
+      "attributes": {
+        "label": "All Fields"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=30&q=Sanborn+Dallas&search_field=all_fields"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "score desc, dct_title_sort asc",
+      "attributes": {
+        "label": "Relevance"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=30&q=Sanborn+Dallas&sort=score+desc%2C+dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "gbl_indexYear_im desc, dct_title_sort asc",
+      "attributes": {
+        "label": "Year (Newest first)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=30&q=Sanborn+Dallas&sort=gbl_indexYear_im+desc%2C+dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "gbl_indexYear_im asc, dct_title_sort asc",
+      "attributes": {
+        "label": "Year (Oldest first)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=30&q=Sanborn+Dallas&sort=gbl_indexYear_im+asc%2C+dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "dct_title_sort asc",
+      "attributes": {
+        "label": "Title (A-Z)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=30&q=Sanborn+Dallas&sort=dct_title_sort+asc"
+      }
+    },
+    {
+      "type": "sort",
+      "id": "dct_title_sort desc",
+      "attributes": {
+        "label": "Title (Z-A)"
+      },
+      "links": {
+        "self": "https://geodata.lib.utexas.edu/catalog.json?per_page=30&q=Sanborn+Dallas&sort=dct_title_sort+desc"
+      }
+    }
+  ]
+}

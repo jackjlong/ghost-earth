@@ -1,0 +1,1345 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Feature, FeatureCollection } from "geojson";
+import maplibregl, { type GeoJSONSource, type MapMouseEvent } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import type { BBox, GhostEarthDataset, LonLat } from "@ghost-earth/domain";
+import type { CameraTarget, ExplorerMode } from "../../state/explorerStore";
+import {
+  createGhostEarthBasemapStyle,
+  DALLAS_STREET_CORRIDORS,
+} from "./basemapStyle";
+import { registerArchivalHatchPatterns } from "./hatchPatterns";
+import {
+  buildContemporaryContextGeoJSON,
+  buildCoverageMaskGeoJSON,
+  buildInfrastructureGeoJSON,
+  buildPhotoMarkersAndConesGeoJSON,
+  buildResearchGapMaskGeoJSON,
+  buildSheetBoundariesGeoJSON,
+  buildStructuresGeoJSON,
+  buildUrbanChangeGeoJSON,
+  buildXRayOverlayGeoJSON,
+  getActiveEpochSheets,
+} from "./mapDataBuilders";
+
+export interface HoverTooltipData {
+  x: number;
+  y: number;
+  title: string;
+  kicker: string;
+  detail: string;
+  accentColor: string;
+}
+
+export interface GhostMapPaneProps {
+  paneId: string;
+  dataset: GhostEarthDataset | null;
+  mode: ExplorerMode;
+  year: number;
+  comparisonYear: number;
+  activeSheetIds: readonly string[];
+  sheetsInitialized?: boolean;
+  historicalOpacity: number;
+  showSheetBoundaries: boolean;
+  showCoverageMask: boolean;
+  showGhostFootprints: boolean;
+  showPhotographs: boolean;
+  showInfrastructure: boolean;
+  showResearchGaps: boolean;
+  includeOnlineTiles: boolean;
+  selectedPlaceId: string | null;
+  selectedStructureId: string | null;
+  highlightedEntityIds: readonly string[];
+  xrayModeActive: boolean;
+  xrayPoint: LonLat | null;
+  xrayRadiusMeters: number;
+  cameraTarget: CameraTarget | null;
+  isPrimary?: boolean;
+  showControls?: boolean;
+  initialCenter?: LonLat;
+  initialZoom?: number;
+  initialBearing?: number;
+  initialPitch?: number;
+  onMapReady?: (map: maplibregl.Map) => void;
+  onMapDestroy?: () => void;
+  onViewportChange?: (vp: { center: LonLat; zoom: number; bearing: number; pitch: number }) => void;
+  onSelectStructure?: (structureId: string) => void;
+  onSelectPhoto?: (photoId: string) => void;
+  onTriggerXRay?: (point: LonLat) => void;
+  onBoundsChange?: (bounds: BBox) => void;
+  onCursorMove?: (coords: LonLat | null) => void;
+  onHoverChange?: (tooltip: HoverTooltipData | null) => void;
+}
+
+const DEFAULT_CENTER: LonLat = [-96.7995, 32.7805];
+const DEFAULT_ZOOM = 15.65;
+
+/** Mode IV — schematic 3D Reconstruction camera defaults ( pitched massing, not nadir). */
+export const RECONSTRUCTION_PITCH = 58;
+export const RECONSTRUCTION_BEARING = -24;
+export const RECONSTRUCTION_MIN_ZOOM = 16.2;
+
+const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
+
+const INTERACTIVE_LAYER_IDS = [
+  "ge-photo-points",
+  "ge-landmark-pins",
+  "ge-change-demolished-hatch",
+  "ge-change-unobserved-hatch",
+  "ge-change-fill",
+  "ge-structures-extrusion",
+  "ge-structures-vanished-hatch",
+  "ge-structures-altered-hatch",
+  "ge-structures-fill",
+  "ge-infrastructure-line",
+] as const;
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function effectiveRasterOpacity(mode: ExplorerMode, baseOpacity: number): number {
+  switch (mode) {
+    case "archive":
+    case "split":
+      return baseOpacity;
+    case "ghost":
+      return Math.min(baseOpacity, 0.45);
+    case "reconstruction":
+      // Keep a faint archival wash so context remains, but let extruded massing dominate.
+      return Math.min(baseOpacity, 0.12);
+    case "change":
+      return Math.min(baseOpacity, 0.3);
+  }
+}
+
+function reconstructionCameraNeedsNudge(pitch: number): boolean {
+  return pitch < 40;
+}
+
+function statusAccentColor(status: string): string {
+  switch (status) {
+    case "vanished":
+    case "demolished":
+      return "var(--status-vanished)";
+    case "surviving":
+    case "constructed":
+      return "var(--status-surviving)";
+    case "altered":
+    case "expanded":
+    case "reduced":
+    case "use_changed":
+      return "var(--status-altered)";
+    default:
+      return "var(--accent-spatial)";
+  }
+}
+
+function buildResearchedPinsGeoJSON(
+  dataset: GhostEarthDataset,
+  selectedStructureId: string | null,
+  selectedPlaceId: string | null,
+): FeatureCollection {
+  const features: Feature[] = [];
+  for (const s of dataset.structures) {
+    if (s.reviewStatus === "rejected") continue;
+    if (s.confidence.sourceReliability === "contemporary_survey" && s.status !== "vanished") {
+      continue;
+    }
+    features.push({
+      type: "Feature",
+      properties: {
+        id: s.id,
+        placeId: s.placeId,
+        name: s.name,
+        status: s.status,
+        intervalLabel: s.temporalBounds.displayLabel ?? "",
+        isSelected: s.id === selectedStructureId || s.placeId === selectedPlaceId,
+      },
+      geometry: {
+        type: "Point",
+        coordinates: s.centroid,
+      },
+    });
+  }
+  return { type: "FeatureCollection", features };
+}
+
+function installOverlayLayers(map: maplibregl.Map): void {
+  if (map.getSource("ge-contemporary-src")) return;
+
+  // Contemporary footprint baseline (under historical rasters)
+  map.addSource("ge-contemporary-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-contemporary-fill",
+    type: "fill",
+    source: "ge-contemporary-src",
+    paint: {
+      "fill-color": "#1c241f",
+      "fill-opacity": 0.78,
+    },
+  });
+  map.addLayer({
+    id: "ge-contemporary-line",
+    type: "line",
+    source: "ge-contemporary-src",
+    paint: {
+      "line-color": "rgba(232, 230, 219, 0.14)",
+      "line-width": 0.9,
+    },
+  });
+
+  // Deterministic anchor: all dynamic historical map sheet image layers insert directly BEFORE this layer.
+  map.addSource("ge-vector-anchor-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-vector-anchor",
+    type: "circle",
+    source: "ge-vector-anchor-src",
+    paint: { "circle-radius": 0, "circle-opacity": 0 },
+  });
+
+  // Research gaps (areas outside epoch coverage)
+  map.addSource("ge-research-gaps-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-research-gaps-fill",
+    type: "fill",
+    source: "ge-research-gaps-src",
+    layout: { visibility: "none" },
+    paint: {
+      "fill-pattern": "ge-hatch-gap",
+      "fill-opacity": 0.72,
+    },
+  });
+
+  // Coverage mask polygon
+  map.addSource("ge-coverage-mask-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-coverage-mask-fill",
+    type: "fill",
+    source: "ge-coverage-mask-src",
+    layout: { visibility: "none" },
+    paint: {
+      "fill-color": "rgba(200, 164, 110, 0.08)",
+    },
+  });
+  map.addLayer({
+    id: "ge-coverage-mask-line",
+    type: "line",
+    source: "ge-coverage-mask-src",
+    layout: { visibility: "none" },
+    paint: {
+      "line-color": "rgba(200, 164, 110, 0.65)",
+      "line-width": 1.6,
+      "line-dasharray": [5, 3],
+    },
+  });
+
+  // Historical sheet boundaries
+  map.addSource("ge-sheet-boundaries-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-sheet-boundaries-line",
+    type: "line",
+    source: "ge-sheet-boundaries-src",
+    paint: {
+      "line-color": "rgba(200, 164, 110, 0.72)",
+      "line-width": 1.4,
+      "line-dasharray": [6, 4],
+    },
+  });
+
+  // Historical infrastructure (railways, river channels, viaducts)
+  map.addSource("ge-infrastructure-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-infrastructure-poly",
+    type: "fill",
+    source: "ge-infrastructure-src",
+    filter: ["==", ["geometry-type"], "Polygon"],
+    paint: {
+      "fill-color": [
+        "match",
+        ["get", "infrastructureType"],
+        "river_channel",
+        "rgba(95, 116, 127, 0.34)",
+        "rgba(193, 108, 82, 0.22)",
+      ],
+    },
+  });
+  map.addLayer({
+    id: "ge-infrastructure-line",
+    type: "line",
+    source: "ge-infrastructure-src",
+    paint: {
+      "line-color": [
+        "match",
+        ["get", "infrastructureType"],
+        "river_channel",
+        "#6e8b99",
+        "levee",
+        "#7d9c91",
+        "viaduct",
+        "#e4d9bf",
+        "bridge",
+        "#e4d9bf",
+        "#c16c52",
+      ],
+      "line-width": [
+        "match",
+        ["get", "infrastructureType"],
+        "river_channel",
+        4.5,
+        "viaduct",
+        3,
+        2.2,
+      ],
+      "line-dasharray": [3, 2],
+      "line-opacity": 0.85,
+    },
+  });
+
+  // Structure footprints (Archive, Split, Ghost, Reconstruction)
+  map.addSource("ge-structures-src", { type: "geojson", data: EMPTY_FC });
+
+  map.addLayer({
+    id: "ge-structures-fill",
+    type: "fill",
+    source: "ge-structures-src",
+    filter: ["in", ["get", "status"], ["literal", ["surviving", "unresolved"]]],
+    paint: {
+      "fill-color": [
+        "match",
+        ["get", "status"],
+        "surviving",
+        "#7d9c91",
+        "unresolved",
+        "#5f747f",
+        "#7d9c91",
+      ],
+      "fill-opacity": 0.3,
+    },
+  });
+
+  map.addLayer({
+    id: "ge-structures-vanished-hatch",
+    type: "fill",
+    source: "ge-structures-src",
+    filter: ["==", ["get", "status"], "vanished"],
+    paint: {
+      "fill-pattern": "ge-hatch-vanished",
+      "fill-opacity": 0.78,
+    },
+  });
+
+  map.addLayer({
+    id: "ge-structures-altered-hatch",
+    type: "fill",
+    source: "ge-structures-src",
+    filter: ["==", ["get", "status"], "altered"],
+    paint: {
+      "fill-pattern": "ge-hatch-altered",
+      "fill-opacity": 0.65,
+    },
+  });
+
+  map.addLayer({
+    id: "ge-structures-outline",
+    type: "line",
+    source: "ge-structures-src",
+    filter: ["!=", ["get", "status"], "unresolved"],
+    paint: {
+      "line-color": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        "#e4d9bf",
+        ["boolean", ["get", "isHighlighted"], false],
+        "#f0d59c",
+        [
+          "match",
+          ["get", "status"],
+          "vanished",
+          "#c16c52",
+          "surviving",
+          "#7d9c91",
+          "altered",
+          "#c8a46e",
+          "#9ca49a",
+        ],
+      ],
+      "line-width": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        3.2,
+        ["boolean", ["get", "isHighlighted"], false],
+        2.6,
+        ["boolean", ["get", "isResearched"], false],
+        1.8,
+        0.9,
+      ],
+      "line-opacity": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        1,
+        ["boolean", ["get", "isHighlighted"], false],
+        0.95,
+        ["boolean", ["get", "isResearched"], false],
+        0.9,
+        0.35,
+      ],
+    },
+  });
+
+  map.addLayer({
+    id: "ge-structures-unresolved-dash",
+    type: "line",
+    source: "ge-structures-src",
+    filter: ["==", ["get", "status"], "unresolved"],
+    paint: {
+      "line-color": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        "#e4d9bf",
+        "#5f747f",
+      ],
+      "line-width": 1.8,
+      "line-dasharray": [3, 3],
+    },
+  });
+
+  // Mode IV — 3D Schematic Reconstruction extrusion layer
+  map.addLayer({
+    id: "ge-structures-extrusion",
+    type: "fill-extrusion",
+    source: "ge-structures-src",
+    layout: { visibility: "none" },
+    filter: ["==", ["get", "isActiveInYear"], true],
+    paint: {
+      "fill-extrusion-color": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        "#e4d9bf",
+        ["boolean", ["get", "isHighlighted"], false],
+        "#f0d59c",
+        ["!", ["boolean", ["get", "hasKnownHeight"], false]],
+        "#3c4741",
+        [
+          "match",
+          ["get", "status"],
+          "vanished",
+          "#c16c52",
+          "surviving",
+          "#7d9c91",
+          "altered",
+          "#c8a46e",
+          "#5f747f",
+        ],
+      ],
+      "fill-extrusion-height": ["get", "extrusionHeight"],
+      "fill-extrusion-base": 0,
+      "fill-extrusion-opacity": 0.92,
+      "fill-extrusion-vertical-gradient": true,
+    },
+  });
+
+  // Mode V — Urban Change polygons
+  map.addSource("ge-change-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-change-fill",
+    type: "fill",
+    source: "ge-change-src",
+    layout: { visibility: "none" },
+    filter: [
+      "in",
+      ["get", "classification"],
+      ["literal", ["constructed", "persisting", "expanded", "reduced", "use_changed"]],
+    ],
+    paint: {
+      "fill-color": [
+        "match",
+        ["get", "classification"],
+        "constructed",
+        "#7d9c91",
+        "persisting",
+        "#8c958b",
+        "expanded",
+        "#c8a46e",
+        "reduced",
+        "#c8a46e",
+        "use_changed",
+        "#c8a46e",
+        "#5f747f",
+      ],
+      "fill-opacity": 0.45,
+    },
+  });
+  map.addLayer({
+    id: "ge-change-demolished-hatch",
+    type: "fill",
+    source: "ge-change-src",
+    layout: { visibility: "none" },
+    filter: ["==", ["get", "classification"], "demolished"],
+    paint: {
+      "fill-pattern": "ge-hatch-vanished",
+      "fill-opacity": 0.85,
+    },
+  });
+  map.addLayer({
+    id: "ge-change-unobserved-hatch",
+    type: "fill",
+    source: "ge-change-src",
+    layout: { visibility: "none" },
+    filter: ["==", ["get", "classification"], "unobserved"],
+    paint: {
+      "fill-pattern": "ge-hatch-unobserved",
+      "fill-opacity": 0.78,
+    },
+  });
+  map.addLayer({
+    id: "ge-change-outline",
+    type: "line",
+    source: "ge-change-src",
+    layout: { visibility: "none" },
+    paint: {
+      "line-color": [
+        "match",
+        ["get", "classification"],
+        "constructed",
+        "#7d9c91",
+        "demolished",
+        "#c16c52",
+        "persisting",
+        "#9ca49a",
+        "expanded",
+        "#c8a46e",
+        "reduced",
+        "#c8a46e",
+        "use_changed",
+        "#c8a46e",
+        "#6f7c7e",
+      ],
+      "line-width": 1.8,
+    },
+  });
+
+  // Researched landmark interactive center pins (ensures crisp clickability on archival sheets)
+  map.addSource("ge-landmark-pins-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-landmark-pins",
+    type: "circle",
+    source: "ge-landmark-pins-src",
+    paint: {
+      "circle-radius": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        6.5,
+        4.2,
+      ],
+      "circle-color": [
+        "match",
+        ["get", "status"],
+        "vanished",
+        "#c16c52",
+        "surviving",
+        "#7d9c91",
+        "altered",
+        "#c8a46e",
+        "#5f747f",
+      ],
+      "circle-stroke-color": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        "#e4d9bf",
+        "#111512",
+      ],
+      "circle-stroke-width": [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        2.2,
+        1.3,
+      ],
+      "circle-opacity": 0.92,
+    },
+  });
+
+  // Archival photograph directional cones & camera pins
+  map.addSource("ge-photo-cones-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-photo-cones-fill",
+    type: "fill",
+    source: "ge-photo-cones-src",
+    paint: {
+      "fill-color": "rgba(200, 164, 110, 0.22)",
+    },
+  });
+  map.addLayer({
+    id: "ge-photo-cones-line",
+    type: "line",
+    source: "ge-photo-cones-src",
+    paint: {
+      "line-color": "rgba(200, 164, 110, 0.58)",
+      "line-width": 1,
+    },
+  });
+
+  map.addSource("ge-photo-points-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-photo-points",
+    type: "circle",
+    source: "ge-photo-points-src",
+    paint: {
+      "circle-radius": 5.5,
+      "circle-color": "#111512",
+      "circle-stroke-color": "#c8a46e",
+      "circle-stroke-width": 2,
+    },
+  });
+
+  // Spatial X-Ray crosshair & uncertainty circle
+  map.addSource("ge-xray-circle-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-xray-circle-fill",
+    type: "fill",
+    source: "ge-xray-circle-src",
+    paint: {
+      "fill-color": "rgba(200, 164, 110, 0.14)",
+    },
+  });
+  map.addLayer({
+    id: "ge-xray-circle-line",
+    type: "line",
+    source: "ge-xray-circle-src",
+    paint: {
+      "line-color": "#c8a46e",
+      "line-width": 1.6,
+      "line-dasharray": [4, 3],
+    },
+  });
+
+  map.addSource("ge-xray-crosshair-src", { type: "geojson", data: EMPTY_FC });
+  map.addLayer({
+    id: "ge-xray-crosshair-line",
+    type: "line",
+    source: "ge-xray-crosshair-src",
+    filter: ["==", ["geometry-type"], "LineString"],
+    paint: {
+      "line-color": "#e4d9bf",
+      "line-width": 1.2,
+    },
+  });
+  map.addLayer({
+    id: "ge-xray-center-point",
+    type: "circle",
+    source: "ge-xray-crosshair-src",
+    filter: ["==", ["geometry-type"], "Point"],
+    paint: {
+      "circle-radius": 4,
+      "circle-color": "#c8a46e",
+      "circle-stroke-color": "#111512",
+      "circle-stroke-width": 1.5,
+    },
+  });
+}
+
+function setLayerVisibility(map: maplibregl.Map, layerId: string, visible: boolean): void {
+  if (!map.getLayer(layerId)) return;
+  map.setLayoutProperty(layerId, "visibility", visible ? "visible" : "none");
+}
+
+function setGeoJSONSourceData(
+  map: maplibregl.Map,
+  sourceId: string,
+  data: FeatureCollection,
+): void {
+  const source = map.getSource(sourceId) as GeoJSONSource | undefined;
+  if (source) {
+    source.setData(data);
+  }
+}
+
+export function GhostMapPane({
+  paneId,
+  dataset,
+  mode,
+  year,
+  comparisonYear,
+  activeSheetIds,
+  sheetsInitialized = true,
+  historicalOpacity,
+  showSheetBoundaries,
+  showCoverageMask,
+  showGhostFootprints,
+  showPhotographs,
+  showInfrastructure,
+  showResearchGaps,
+  includeOnlineTiles,
+  selectedPlaceId,
+  selectedStructureId,
+  highlightedEntityIds,
+  xrayModeActive,
+  xrayPoint,
+  xrayRadiusMeters,
+  cameraTarget,
+  isPrimary = true,
+  showControls = true,
+  initialCenter = DEFAULT_CENTER,
+  initialZoom = DEFAULT_ZOOM,
+  initialBearing,
+  initialPitch,
+  onMapReady,
+  onMapDestroy,
+  onViewportChange,
+  onSelectStructure,
+  onSelectPhoto,
+  onTriggerXRay,
+  onBoundsChange,
+  onCursorMove,
+  onHoverChange,
+}: GhostMapPaneProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const [styleReadyVersion, setStyleReadyVersion] = useState(0);
+  const mountedSheetIdsRef = useRef<Set<string>>(new Set());
+  const prevModeRef = useRef<ExplorerMode>(mode);
+  const lastAppliedCameraNonceRef = useRef<number>(0);
+
+  // Refs for fresh callbacks inside MapLibre DOM event handlers
+  const interactionRef = useRef({
+    xrayModeActive,
+    onSelectStructure,
+    onSelectPhoto,
+    onTriggerXRay,
+    onBoundsChange,
+    onCursorMove,
+    onHoverChange,
+    onViewportChange,
+  });
+  interactionRef.current = {
+    xrayModeActive,
+    onSelectStructure,
+    onSelectPhoto,
+    onTriggerXRay,
+    onBoundsChange,
+    onCursorMove,
+    onHoverChange,
+    onViewportChange,
+  };
+
+  // Precompute memoized GeoJSON layers cleanly
+  const epochBundle = useMemo(() => {
+    if (!dataset) return null;
+    return getActiveEpochSheets(dataset, year, activeSheetIds, sheetsInitialized);
+  }, [dataset, year, activeSheetIds, sheetsInitialized]);
+
+  const contemporaryGeoJSON = useMemo(
+    () => (dataset ? buildContemporaryContextGeoJSON(dataset) : EMPTY_FC),
+    [dataset],
+  );
+
+  const structuresGeoJSON = useMemo(
+    () =>
+      dataset
+        ? buildStructuresGeoJSON(
+            dataset,
+            year,
+            selectedStructureId,
+            selectedPlaceId,
+            highlightedEntityIds,
+          )
+        : EMPTY_FC,
+    [dataset, year, selectedStructureId, selectedPlaceId, highlightedEntityIds],
+  );
+
+  const pinsGeoJSON = useMemo(
+    () =>
+      dataset
+        ? buildResearchedPinsGeoJSON(dataset, selectedStructureId, selectedPlaceId)
+        : EMPTY_FC,
+    [dataset, selectedStructureId, selectedPlaceId],
+  );
+
+  const changeBundle = useMemo(() => {
+    if (!dataset || mode !== "change") return null;
+    return buildUrbanChangeGeoJSON(dataset, year, comparisonYear);
+  }, [dataset, mode, year, comparisonYear]);
+
+  const infrastructureGeoJSON = useMemo(
+    () => (dataset ? buildInfrastructureGeoJSON(dataset) : EMPTY_FC),
+    [dataset],
+  );
+
+  const photosBundle = useMemo(
+    () =>
+      dataset
+        ? buildPhotoMarkersAndConesGeoJSON(dataset)
+        : { points: EMPTY_FC, cones: EMPTY_FC, locatedPhotos: [] },
+    [dataset],
+  );
+
+  const sheetBoundariesGeoJSON = useMemo(
+    () => (epochBundle ? buildSheetBoundariesGeoJSON(epochBundle.epochSheets) : EMPTY_FC),
+    [epochBundle],
+  );
+
+  const coverageMaskGeoJSON = useMemo(() => {
+    if (!dataset || !epochBundle) return EMPTY_FC;
+    const epochIds: string[] = [];
+    if (mode === "change" && changeBundle) {
+      if (changeBundle.report.fromEpochId) epochIds.push(changeBundle.report.fromEpochId);
+      if (changeBundle.report.toEpochId) epochIds.push(changeBundle.report.toEpochId);
+    } else if (epochBundle.resolution.matchedEpoch) {
+      epochIds.push(epochBundle.resolution.matchedEpoch.id);
+    }
+    return buildCoverageMaskGeoJSON(dataset, epochIds);
+  }, [dataset, epochBundle, mode, changeBundle]);
+
+  const researchGapGeoJSON = useMemo(() => {
+    if (!dataset || !epochBundle) return EMPTY_FC;
+    return buildResearchGapMaskGeoJSON(dataset, epochBundle.resolution.matchedEpoch?.id ?? null);
+  }, [dataset, epochBundle]);
+
+  const xrayGeoJSON = useMemo(
+    () => buildXRayOverlayGeoJSON(xrayPoint, xrayRadiusMeters),
+    [xrayPoint, xrayRadiusMeters],
+  );
+
+  // Initialize MapLibre GL JS instance
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const mountedSheetIds = mountedSheetIdsRef.current;
+
+    const reconBoot = mode === "reconstruction";
+    const bootPitch =
+      initialPitch ?? (reconBoot ? RECONSTRUCTION_PITCH : 0);
+    const bootBearing =
+      initialBearing ?? (reconBoot ? RECONSTRUCTION_BEARING : 0);
+    const bootZoom = reconBoot
+      ? Math.max(initialZoom, RECONSTRUCTION_MIN_ZOOM)
+      : initialZoom;
+
+    const map = new maplibregl.Map({
+      container,
+      style: createGhostEarthBasemapStyle(includeOnlineTiles),
+      center: initialCenter,
+      zoom: bootZoom,
+      minZoom: 12.2,
+      maxZoom: 19.5,
+      maxPitch: 60,
+      pitch: bootPitch,
+      bearing: bootBearing,
+      attributionControl: false,
+      dragRotate: true,
+      pitchWithRotate: true,
+    });
+
+    mapRef.current = map;
+    const streetMarkers: maplibregl.Marker[] = [];
+
+    if (showControls) {
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+      map.addControl(
+        new maplibregl.AttributionControl({
+          compact: true,
+          customAttribution: "Ghost Earth Dallas · UT GeoData · SMU Libraries · USGS · OSM",
+        }),
+        "bottom-right",
+      );
+    }
+
+    const setupAfterStyleLoad = () => {
+      registerArchivalHatchPatterns(map);
+      installOverlayLayers(map);
+      mountedSheetIds.clear();
+      setStyleReadyVersion((v) => v + 1);
+    };
+
+    map.on("load", () => {
+      setupAfterStyleLoad();
+
+      // Add subtle etched street labels on primary pane (zero external glyph server dependency)
+      if (isPrimary) {
+        for (const corridor of DALLAS_STREET_CORRIDORS) {
+          const wrapper = document.createElement("div");
+          wrapper.style.pointerEvents = "none";
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = corridor.name;
+          labelSpan.style.display = "inline-block";
+          labelSpan.style.fontFamily = "var(--font-mono)";
+          labelSpan.style.fontSize = corridor.tier === "arterial" ? "9px" : "8px";
+          labelSpan.style.letterSpacing = "0.18em";
+          labelSpan.style.color =
+            corridor.tier === "water"
+              ? "rgba(125, 156, 145, 0.56)"
+              : "rgba(228, 217, 191, 0.44)";
+          labelSpan.style.textShadow = "0 1px 3px rgba(11, 14, 12, 0.96)";
+          labelSpan.style.whiteSpace = "nowrap";
+          if (corridor.rotationDeg) {
+            labelSpan.style.transform = `rotate(${corridor.rotationDeg}deg)`;
+          }
+          wrapper.appendChild(labelSpan);
+          const marker = new maplibregl.Marker({ element: wrapper, anchor: "center" })
+            .setLngLat(corridor.labelAt)
+            .addTo(map);
+          streetMarkers.push(marker);
+        }
+      }
+
+      const emitBounds = () => {
+        const b = map.getBounds();
+        interactionRef.current.onBoundsChange?.([
+          b.getWest(),
+          b.getSouth(),
+          b.getEast(),
+          b.getNorth(),
+        ]);
+      };
+      emitBounds();
+      onMapReady?.(map);
+    });
+
+    map.on("error", () => {
+      // Swallow transient tile/image fetch errors gracefully so offline/sandboxed mode never crashes
+    });
+
+    map.on("moveend", () => {
+      const b = map.getBounds();
+      const c = map.getCenter();
+      const zoom = map.getZoom();
+      interactionRef.current.onBoundsChange?.([
+        b.getWest(),
+        b.getSouth(),
+        b.getEast(),
+        b.getNorth(),
+      ]);
+      if (isPrimary) {
+        interactionRef.current.onViewportChange?.({
+          center: [c.lng, c.lat],
+          zoom,
+          bearing: map.getBearing(),
+          pitch: map.getPitch(),
+        });
+      }
+      for (const marker of streetMarkers) {
+        marker.getElement().style.opacity = zoom >= 14.3 ? "1" : "0";
+      }
+    });
+
+    map.on("click", (e: MapMouseEvent) => {
+      const handlers = interactionRef.current;
+      if (handlers.xrayModeActive) {
+        handlers.onTriggerXRay?.([e.lngLat.lng, e.lngLat.lat]);
+        return;
+      }
+
+      const availableLayers = INTERACTIVE_LAYER_IDS.filter(
+        (id) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none",
+      );
+      if (availableLayers.length === 0) return;
+
+      const hits = map.queryRenderedFeatures(e.point, { layers: availableLayers });
+      if (hits.length === 0) return;
+
+      // Priority 1: Archival Photograph pin
+      const photoHit = hits.find((f) => f.layer.id === "ge-photo-points");
+      if (photoHit && typeof photoHit.properties?.id === "string") {
+        handlers.onSelectPhoto?.(photoHit.properties.id);
+        return;
+      }
+
+      // Priority 2: Urban change or structure polygon / pin
+      const structHit = hits.find((f) => f.layer.id !== "ge-infrastructure-line");
+      if (structHit) {
+        const sid =
+          typeof structHit.properties?.structureId === "string"
+            ? structHit.properties.structureId
+            : typeof structHit.properties?.id === "string"
+              ? structHit.properties.id
+              : null;
+        if (sid) {
+          handlers.onSelectStructure?.(sid);
+        }
+      }
+    });
+
+    let rafPending = false;
+    map.on("mousemove", (e: MapMouseEvent) => {
+      const handlers = interactionRef.current;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        handlers.onCursorMove?.([e.lngLat.lng, e.lngLat.lat]);
+
+        if (handlers.xrayModeActive) {
+          handlers.onHoverChange?.(null);
+          return;
+        }
+
+        const availableLayers = INTERACTIVE_LAYER_IDS.filter(
+          (id) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none",
+        );
+        if (availableLayers.length === 0) {
+          handlers.onHoverChange?.(null);
+          return;
+        }
+
+        const hits = map.queryRenderedFeatures(e.point, { layers: availableLayers });
+        const canvas = map.getCanvas();
+        if (hits.length === 0) {
+          canvas.style.cursor = "";
+          handlers.onHoverChange?.(null);
+          return;
+        }
+
+        canvas.style.cursor = "pointer";
+        const top = hits[0]!;
+        const props = top.properties ?? {};
+        const rect = container.getBoundingClientRect();
+        const screenX = rect.left + e.point.x;
+        const screenY = rect.top + e.point.y;
+
+        if (top.layer.id === "ge-photo-points") {
+          handlers.onHoverChange?.({
+            x: screenX,
+            y: screenY,
+            kicker: `ARCHIVAL PHOTO · ${String(props.dateLabel ?? "")}`,
+            title: String(props.title ?? "Archival Photograph"),
+            detail: String(props.institution ?? ""),
+            accentColor: "var(--accent-evidence)",
+          });
+          return;
+        }
+
+        if (top.layer.id === "ge-infrastructure-line") {
+          handlers.onHoverChange?.({
+            x: screenX,
+            y: screenY,
+            kicker: `${String(props.infrastructureType ?? "INFRASTRUCTURE").replace(/_/g, " ").toUpperCase()} · ${String(props.status ?? "")}`,
+            title: String(props.name ?? "Historical Infrastructure"),
+            detail: String(props.dateLabel || props.summary || ""),
+            accentColor: statusAccentColor(String(props.status ?? "")),
+          });
+          return;
+        }
+
+        if (top.layer.id.startsWith("ge-change-")) {
+          const cls = String(props.classification ?? "unobserved");
+          handlers.onHoverChange?.({
+            x: screenX,
+            y: screenY,
+            kicker: `URBAN CHANGE · ${cls.replace(/_/g, " ").toUpperCase()}`,
+            title: String(props.name ?? "Structure"),
+            detail: String(props.explanation ?? ""),
+            accentColor: statusAccentColor(cls),
+          });
+          return;
+        }
+
+        const status = String(props.status ?? "unresolved");
+        const interval = String(props.intervalLabel ?? "");
+        const stories =
+          typeof props.stories === "number" && props.stories > 0 ? `${props.stories} stories` : "";
+        const heightMeters =
+          typeof props.estimatedHeightMeters === "number" && props.estimatedHeightMeters > 0
+            ? `~${props.estimatedHeightMeters}m`
+            : "";
+        const detailParts = [
+          interval,
+          stories,
+          heightMeters,
+          String(props.primaryUseCategory ?? "").replace(/_/g, " "),
+        ].filter(Boolean);
+
+        handlers.onHoverChange?.({
+          x: screenX,
+          y: screenY,
+          kicker:
+            top.layer.id === "ge-structures-extrusion"
+              ? `3D MASSING · ${status.toUpperCase()}`
+              : `STRUCTURE · ${status.toUpperCase()}`,
+          title: String(props.name ?? "Historical Structure"),
+          detail: detailParts.join(" · "),
+          accentColor: statusAccentColor(status),
+        });
+      });
+    });
+
+    map.on("mouseout", () => {
+      interactionRef.current.onCursorMove?.(null);
+      interactionRef.current.onHoverChange?.(null);
+    });
+
+    return () => {
+      for (const m of streetMarkers) m.remove();
+      onMapDestroy?.();
+      map.remove();
+      mapRef.current = null;
+      mountedSheetIds.clear();
+    };
+    // Rebuild map cleanly only if pane identity or online tile mode changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paneId, includeOnlineTiles]);
+
+  // Synchronize dynamic georeferenced historical map sheets
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || styleReadyVersion === 0) return;
+
+    const desiredSheets = epochBundle?.enabledSheets ?? [];
+    const desiredIds = new Set(desiredSheets.map((s) => s.sheet.id));
+    const rasterOpacity = effectiveRasterOpacity(mode, historicalOpacity);
+
+    // Remove obsolete sheets
+    for (const mountedId of Array.from(mountedSheetIdsRef.current)) {
+      if (!desiredIds.has(mountedId)) {
+        const layerId = `ge-sheet-layer-${mountedId}`;
+        const sourceId = `ge-sheet-src-${mountedId}`;
+        if (map.getLayer(layerId)) map.removeLayer(layerId);
+        if (map.getSource(sourceId)) map.removeSource(sourceId);
+        mountedSheetIdsRef.current.delete(mountedId);
+      }
+    }
+
+    // Add or update active sheets right beneath ge-vector-anchor
+    for (const spec of desiredSheets) {
+      const sheetId = spec.sheet.id;
+      const layerId = `ge-sheet-layer-${sheetId}`;
+      const sourceId = `ge-sheet-src-${sheetId}`;
+
+      if (!map.getSource(sourceId)) {
+        map.addSource(sourceId, {
+          type: "image",
+          url: spec.sheet.imageUrl,
+          coordinates: spec.coordinates,
+        });
+      }
+      if (!map.getLayer(layerId)) {
+        const anchorId = map.getLayer("ge-vector-anchor") ? "ge-vector-anchor" : undefined;
+        map.addLayer(
+          {
+            id: layerId,
+            type: "raster",
+            source: sourceId,
+            paint: {
+              "raster-opacity": rasterOpacity,
+              "raster-fade-duration": 180,
+              "raster-resampling": "linear",
+            },
+          },
+          anchorId,
+        );
+      } else {
+        map.setPaintProperty(layerId, "raster-opacity", rasterOpacity);
+      }
+      mountedSheetIdsRef.current.add(sheetId);
+    }
+  }, [epochBundle, mode, historicalOpacity, styleReadyVersion]);
+
+  // Synchronize all GeoJSON sources and layer visibilities
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || styleReadyVersion === 0) return;
+
+    setGeoJSONSourceData(map, "ge-contemporary-src", contemporaryGeoJSON);
+    setGeoJSONSourceData(map, "ge-structures-src", structuresGeoJSON);
+    setGeoJSONSourceData(map, "ge-landmark-pins-src", pinsGeoJSON);
+    setGeoJSONSourceData(map, "ge-change-src", changeBundle?.geojson ?? EMPTY_FC);
+    setGeoJSONSourceData(map, "ge-infrastructure-src", infrastructureGeoJSON);
+    setGeoJSONSourceData(map, "ge-photo-points-src", photosBundle.points);
+    setGeoJSONSourceData(map, "ge-photo-cones-src", photosBundle.cones);
+    setGeoJSONSourceData(map, "ge-sheet-boundaries-src", sheetBoundariesGeoJSON);
+    setGeoJSONSourceData(map, "ge-coverage-mask-src", coverageMaskGeoJSON);
+    setGeoJSONSourceData(map, "ge-research-gaps-src", researchGapGeoJSON);
+    setGeoJSONSourceData(map, "ge-xray-circle-src", xrayGeoJSON.circle);
+    setGeoJSONSourceData(map, "ge-xray-crosshair-src", xrayGeoJSON.crosshair);
+
+    const isChange = mode === "change";
+    const isRecon = mode === "reconstruction";
+    const isGhost = mode === "ghost";
+    const show2DFootprints = !isChange && !isRecon && (isGhost || showGhostFootprints);
+    // In Reconstruction, keep a thin ground outline under active extrusions for status readability.
+    const showReconGroundOutline = isRecon;
+
+    setLayerVisibility(map, "ge-research-gaps-fill", showResearchGaps && !isRecon);
+    setLayerVisibility(map, "ge-coverage-mask-fill", (showCoverageMask || isChange) && !isRecon);
+    setLayerVisibility(map, "ge-coverage-mask-line", (showCoverageMask || isChange) && !isRecon);
+    setLayerVisibility(map, "ge-sheet-boundaries-line", showSheetBoundaries && !isRecon);
+    setLayerVisibility(map, "ge-infrastructure-poly", showInfrastructure);
+    setLayerVisibility(map, "ge-infrastructure-line", showInfrastructure);
+
+    setLayerVisibility(map, "ge-structures-fill", show2DFootprints);
+    setLayerVisibility(map, "ge-structures-vanished-hatch", show2DFootprints);
+    setLayerVisibility(map, "ge-structures-altered-hatch", show2DFootprints);
+    setLayerVisibility(map, "ge-structures-outline", show2DFootprints || showReconGroundOutline);
+    setLayerVisibility(map, "ge-structures-unresolved-dash", show2DFootprints);
+    setLayerVisibility(map, "ge-landmark-pins", show2DFootprints);
+
+    if (show2DFootprints || showReconGroundOutline) {
+      // Always restore the baseline outline filter/paint before mode-specific tweaks,
+      // so leaving Reconstruction does not leave a stale active-only filter behind.
+      map.setFilter("ge-structures-outline", ["!=", ["get", "status"], "unresolved"]);
+      map.setPaintProperty("ge-structures-outline", "line-opacity", [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        1,
+        ["boolean", ["get", "isHighlighted"], false],
+        0.95,
+        ["boolean", ["get", "isResearched"], false],
+        0.9,
+        0.35,
+      ]);
+      map.setPaintProperty("ge-structures-outline", "line-width", [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        3.2,
+        ["boolean", ["get", "isHighlighted"], false],
+        2.6,
+        ["boolean", ["get", "isResearched"], false],
+        1.8,
+        0.9,
+      ]);
+    }
+
+    if (show2DFootprints) {
+      map.setPaintProperty(
+        "ge-structures-vanished-hatch",
+        "fill-opacity",
+        isGhost
+          ? ["case", ["boolean", ["get", "isActiveInYear"], false], 0.88, 0.64]
+          : ["case", ["boolean", ["get", "isActiveInYear"], false], 0.44, 0.2],
+      );
+      map.setPaintProperty(
+        "ge-structures-altered-hatch",
+        "fill-opacity",
+        isGhost ? 0.72 : 0.34,
+      );
+      map.setPaintProperty(
+        "ge-structures-fill",
+        "fill-opacity",
+        isGhost
+          ? ["case", ["boolean", ["get", "isResearched"], false], 0.42, 0.14]
+          : ["case", ["boolean", ["get", "isResearched"], false], 0.24, 0.08],
+      );
+    } else if (showReconGroundOutline) {
+      map.setFilter("ge-structures-outline", [
+        "all",
+        ["==", ["get", "isActiveInYear"], true],
+        ["!=", ["get", "status"], "unresolved"],
+      ]);
+      map.setPaintProperty("ge-structures-outline", "line-opacity", 0.55);
+      map.setPaintProperty("ge-structures-outline", "line-width", [
+        "case",
+        ["boolean", ["get", "isSelected"], false],
+        2.4,
+        ["boolean", ["get", "isHighlighted"], false],
+        2.0,
+        1.1,
+      ]);
+    }
+
+    setLayerVisibility(map, "ge-structures-extrusion", isRecon);
+    if (isRecon && map.getLayer("ge-structures-extrusion")) {
+      map.setPaintProperty("ge-structures-extrusion", "fill-extrusion-opacity", 0.92);
+    }
+
+    setLayerVisibility(map, "ge-change-fill", isChange);
+    setLayerVisibility(map, "ge-change-demolished-hatch", isChange);
+    setLayerVisibility(map, "ge-change-unobserved-hatch", isChange);
+    setLayerVisibility(map, "ge-change-outline", isChange);
+
+    // Photos compete with extruded massing; keep them off in Reconstruction.
+    const showPhotosInMode = showPhotographs && !isRecon;
+    setLayerVisibility(map, "ge-photo-cones-fill", showPhotosInMode);
+    setLayerVisibility(map, "ge-photo-cones-line", showPhotosInMode);
+    setLayerVisibility(map, "ge-photo-points", showPhotosInMode);
+  }, [
+    styleReadyVersion,
+    mode,
+    contemporaryGeoJSON,
+    structuresGeoJSON,
+    pinsGeoJSON,
+    changeBundle,
+    infrastructureGeoJSON,
+    photosBundle,
+    sheetBoundariesGeoJSON,
+    coverageMaskGeoJSON,
+    researchGapGeoJSON,
+    xrayGeoJSON,
+    showSheetBoundaries,
+    showCoverageMask,
+    showGhostFootprints,
+    showPhotographs,
+    showInfrastructure,
+    showResearchGaps,
+  ]);
+
+  // Smoothly tilt camera for Mode IV (3D Reconstruction) and reset to 2D otherwise.
+  // Also enforces pitch when deep-linking into reconstruction (prevMode === mode on first paint).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || styleReadyVersion === 0) return;
+
+    const modeChanged = prevModeRef.current !== mode;
+    const duration = prefersReducedMotion() ? 0 : 700;
+
+    if (mode === "reconstruction") {
+      const needsPitch = reconstructionCameraNeedsNudge(map.getPitch());
+      if (modeChanged || needsPitch) {
+        const nextZoom = Math.max(
+          map.getZoom(),
+          modeChanged ? RECONSTRUCTION_MIN_ZOOM : map.getZoom(),
+        );
+        map.easeTo({
+          pitch: RECONSTRUCTION_PITCH,
+          bearing: modeChanged || Math.abs(map.getBearing()) < 4 ? RECONSTRUCTION_BEARING : map.getBearing(),
+          zoom: nextZoom,
+          duration: needsPitch || modeChanged ? duration : 0,
+          essential: true,
+        });
+      }
+    } else if (modeChanged && prevModeRef.current === "reconstruction") {
+      map.easeTo({ pitch: 0, bearing: 0, duration });
+    }
+
+    prevModeRef.current = mode;
+  }, [mode, styleReadyVersion]);
+
+  // Respond to programmatic flyTo targets from store (search, dossier, intro, deep-link)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !cameraTarget || styleReadyVersion === 0) return;
+    if (cameraTarget.nonce === lastAppliedCameraNonceRef.current) return;
+    lastAppliedCameraNonceRef.current = cameraTarget.nonce;
+
+    const duration = prefersReducedMotion() ? 0 : 850;
+    const isRecon = mode === "reconstruction";
+    const targetPitch =
+      cameraTarget.pitch ??
+      (isRecon ? RECONSTRUCTION_PITCH : map.getPitch());
+    const targetBearing =
+      cameraTarget.bearing ??
+      (isRecon && reconstructionCameraNeedsNudge(map.getPitch())
+        ? RECONSTRUCTION_BEARING
+        : map.getBearing());
+    const targetZoom =
+      cameraTarget.zoom ??
+      Math.max(map.getZoom(), isRecon ? RECONSTRUCTION_MIN_ZOOM : 16.8);
+
+    map.flyTo({
+      center: [cameraTarget.lon, cameraTarget.lat],
+      zoom: targetZoom,
+      pitch: targetPitch,
+      bearing: targetBearing,
+      duration,
+      essential: true,
+    });
+  }, [cameraTarget, mode, styleReadyVersion]);
+
+  return (
+    <div
+      ref={containerRef}
+      data-testid={`map-pane-${paneId}`}
+      className={xrayModeActive ? "ge-map-xray-cursor" : undefined}
+      style={{ width: "100%", height: "100%" }}
+    />
+  );
+}

@@ -1,0 +1,512 @@
+{
+  "retrieved_at": "2026-12-16T10:32:26Z",
+  "assets": {
+    "sanborn:sanborn_1905_s07": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1905_s07.tif",
+      "bytes": 16052220,
+      "sha256": "fefc74c69e422ba9faf7e2b1f9798321d046f6516e3ea886830f05027dc7377a",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_ef4b3dba-4957-4bac-8b75-a6cf504ceebd.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1905,
+        "sheet": "Sheet 7",
+        "ut_id": "utlmaps:ef4b3dba-4957-4bac-8b75-a6cf504ceebd"
+      }
+    },
+    "sanborn:sanborn_1905_s04": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1905_s04.tif",
+      "bytes": 16086454,
+      "sha256": "31ea32b36992c4a0c6105f678129270f5c40d2a398ec0a2b6755e5de0cfb8144",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_23ae2e16-8fd0-4d6b-b128-0f226a64721d.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1905,
+        "sheet": "Sheet 4",
+        "ut_id": "utlmaps:23ae2e16-8fd0-4d6b-b128-0f226a64721d"
+      }
+    },
+    "sanborn:sanborn_1905_s106": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1905_s106.tif",
+      "bytes": 15880224,
+      "sha256": "75d9436c2a7f80478edafe31c299eee976f482aa90427a6d89f43b438f62b93a",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_a2f27190-351c-4be6-91e4-0e199e279c8f.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1905,
+        "sheet": "Sheet 106",
+        "ut_id": "utlmaps:a2f27190-351c-4be6-91e4-0e199e279c8f"
+      }
+    },
+    "sanborn:sanborn_1905_s108": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1905_s108.tif",
+      "bytes": 25990112,
+      "sha256": "381e38d5293dfe36d5cdb14bc75f641adedca6787853ee8263344dd3a56e1beb",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-c442318c-0417-44c6-844c-b7c0da5ffac4-cog.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1905,
+        "sheet": "Sheet 108",
+        "ut_id": "utlmaps:c442318c-0417-44c6-844c-b7c0da5ffac4"
+      }
+    },
+    "sanborn:sanborn_1892_s07": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1892_s07.tif",
+      "bytes": 26081701,
+      "sha256": "32cd385e1a24f132976442f60e20025b9f9c9be5105b6b123ce6f79bfe1ef85b",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2-cog.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1892,
+        "sheet": "Sheet 7",
+        "ut_id": "utlmaps:a4b7af9b-0642-4fa8-a8b6-4b96d2b762d2"
+      }
+    },
+    "sanborn:sanborn_1921_s07": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1921_s07.tif",
+      "bytes": 18837250,
+      "sha256": "4b491559c4a1bf08eda4b3781b836d1448e03e77d275af91d8d7c545a933b1d9",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_d761a9a2-fca1-4c78-8132-5d15860b77b6.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1921,
+        "sheet": "Sheet 7",
+        "ut_id": "utlmaps:d761a9a2-fca1-4c78-8132-5d15860b77b6"
+      }
+    },
+    "sanborn:sanborn_1905_s107": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1905_s107.tif",
+      "bytes": 16805597,
+      "sha256": "eba0cd245db72c5b698888f03e09f3533122ee206f3f1c431f9de6e5aa074132",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_d85c3ee8-e66c-4e00-9f35-e950c2c709cd.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1905,
+        "sheet": "Sheet 107",
+        "ut_id": "utlmaps:d85c3ee8-e66c-4e00-9f35-e950c2c709cd"
+      }
+    },
+    "sanborn:sanborn_1921_s08": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1921_s08.tif",
+      "bytes": 21893196,
+      "sha256": "f01885cfe9c93dadf034132dea875665d173f1ebd50931c373e8d53368b188da",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_28296760-5b97-4934-bd05-9eb5a191bce4.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1921,
+        "sheet": "Sheet 8",
+        "ut_id": "utlmaps:28296760-5b97-4934-bd05-9eb5a191bce4"
+      }
+    },
+    "sanborn:sanborn_1921_s11": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1921_s11.tif",
+      "bytes": 30754646,
+      "sha256": "bb04bf1c9b5c5b0bebb1f408fe362de9d7cdd82875e7c62c1e49b024804be292",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps-d0a4e160-9035-4bf4-ab07-7f6003e20c58-cog.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1921,
+        "sheet": "Sheet 11",
+        "ut_id": "utlmaps:d0a4e160-9035-4bf4-ab07-7f6003e20c58"
+      }
+    },
+    "sanborn:sanborn_1921_s1c": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1921_s1c.tif",
+      "bytes": 25019085,
+      "sha256": "4e444bfb6c7694c0ab5363e0e30ecff46714d298b292daa9b2f43ea211462ad6",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_47469cd1-ed11-492c-ac51-bc73c2c98199.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1921,
+        "sheet": "Sheet 1c",
+        "ut_id": "utlmaps:47469cd1-ed11-492c-ac51-bc73c2c98199"
+      }
+    },
+    "smu_1945:agr_021_labeled": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/smu_1945/agr_021_downtown_1945_labeled.jpg",
+      "bytes": 1025926,
+      "sha256": "12e92c64b73b1b788fff0d114174840f6019686f626428b7d260e29baf1b8554",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/agr/21/full/2200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "smu_1945_aerial_ref",
+        "item_id": "21",
+        "source_url": "https://digitalcollections.smu.edu/digital/collection/agr/id/21"
+      }
+    },
+    "usgs_1958:dallas_24k": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/usgs_topo/TX_Dallas_122222_1958_24000_geo.tif",
+      "bytes": 15799729,
+      "sha256": "64b5875fcf63d49703931552ff0f0cd3dc078b174e68cdaa72b48d73fd9f14d1",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Dallas_122222_1958_24000_geo.tif",
+      "meta_summary": {
+        "kind": "usgs_topo_1958",
+        "year": 1958,
+        "scale": "1:24000"
+      }
+    },
+    "smu_1945:agr_002_unlabeled": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/smu_1945/agr_002_downtown_1945_unlabeled.jpg",
+      "bytes": 1507727,
+      "sha256": "86fc648f78c79cbb9a9f1eb4ddc484a20bae1c1835b1ac1af63cb92b02d48367",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/agr/2/full/2800,/0/default.jpg",
+      "meta_summary": {
+        "kind": "smu_1945_aerial",
+        "item_id": "2",
+        "source_url": "https://digitalcollections.smu.edu/digital/collection/agr/id/2"
+      }
+    },
+    "photo_smu:smu_gcd_010_main_st_george_1900": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_010_main_st_george_1900.jpg",
+      "bytes": 91376,
+      "sha256": "4a553402ccac9c9d641f8f44dc9449ad884b84bc4ead523448fdc52718699dc1",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/10/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_001_courthouse_1872": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_001_courthouse_1872.jpg",
+      "bytes": 84728,
+      "sha256": "c5d0c36e788c8fcc50ce962afb7504a9f716f83adb205bc42368658851b424c4",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/1/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_012_elm_st_1900": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_012_elm_st_1900.jpg",
+      "bytes": 87394,
+      "sha256": "800dfb26c10e7d63f29c02af94430f27c5ce54db9434221d2677e5d9cbeb2215",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/12/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "sanborn:sanborn_1921_s02": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1921_s02.tif",
+      "bytes": 22707189,
+      "sha256": "50f39d69e21d24a6b955c6ed33c63f83df398bb35bcaf3b8979ab9e2deff8bf8",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_83b7c53d-84df-4f1a-b8f7-e6a498a12a1e.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1921,
+        "sheet": "Sheet 2",
+        "ut_id": "utlmaps:83b7c53d-84df-4f1a-b8f7-e6a498a12a1e"
+      }
+    },
+    "photo_smu:smu_gcd_014_main_st_1900": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_014_main_st_1900.jpg",
+      "bytes": 84129,
+      "sha256": "0f4860234467873606826408b1109954ebd947c724eb0a7d26805f209a324ece",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/14/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_059_elm_stone_ervay_1900": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_059_elm_stone_ervay_1900.jpg",
+      "bytes": 140652,
+      "sha256": "91307f1f32bf950520264a1c2181a26cf377a0d5efa377aa762653a0dd45511a",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/59/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_045_magnolia_pegasus_1938": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_045_magnolia_pegasus_1938.jpg",
+      "bytes": 185725,
+      "sha256": "2b51a01fec0f0bc15476757aacb046068e66a4eaa7504833fa9ac77bf3bf3369",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/45/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_043_opera_house_block_1910": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_043_opera_house_block_1910.jpg",
+      "bytes": 243827,
+      "sha256": "4fba6eb1b59401e2b164e613317c287e2f23a461c2db9dce110b89591ea4964f",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/43/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_044_oriental_hotel_1908": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_044_oriental_hotel_1908.jpg",
+      "bytes": 348773,
+      "sha256": "5a412a35d013decc5e227b34f771eb62201ad968c19c46ae413989a6ee72cef7",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/44/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_060_main_austin_market_1900": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_060_main_austin_market_1900.jpg",
+      "bytes": 119693,
+      "sha256": "a68e06c19780ebbe3bd28574ad5f404e7a8d7161f171319db6f6c63f8d7e71da",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/60/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_063_federal_post_office_1906": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_063_federal_post_office_1906.jpg",
+      "bytes": 172646,
+      "sha256": "41079a14793e232c3a0e600ba69ac09970dd4772af2ec980b396231154feb618",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/63/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_062_akard_pacific_1898": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_062_akard_pacific_1898.jpg",
+      "bytes": 165316,
+      "sha256": "10ac0f95e5197b2e6675668eeaa7c59e85e099a70f389bccfb7a429d47408e3c",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/62/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_smu:smu_gcd_064_gaston_commerce_1910": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_064_gaston_commerce_1910.jpg",
+      "bytes": 161783,
+      "sha256": "2be58172f39db1856cf212cbbc3e4a5783c34862746f58d81c5d67aedb29a1df",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/64/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_wiki:wiki_adolphus_baker_1970s": {
+      "ok": false,
+      "status": 429,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Adolphus_and_Baker_Hotel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Adolphus and Baker Hotel.png"
+      }
+    },
+    "photo_wiki:wiki_adolphus01": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/wiki_adolphus01.jpg",
+      "bytes": 151872,
+      "sha256": "5fe66ff7b650267c26878eb1e5dadc0a24f6b3ed105eac8d023981860797e836",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Adolphus01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Adolphus01.jpg"
+      }
+    },
+    "photo_wiki:wiki_adolphus02": {
+      "ok": false,
+      "status": 429,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Adolphus02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Adolphus02.jpg"
+      }
+    },
+    "photo_smu:smu_gcd_072_houston_viaduct_1911": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_072_houston_viaduct_1911.jpg",
+      "bytes": 71338,
+      "sha256": "39eb035bd6465518e40f44429c8a1eafe066b71e9f65cf648969b7de6a6953f7",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/72/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_wiki:wiki_adolphus03": {
+      "ok": false,
+      "status": 429,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Adolphus03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Adolphus03.jpg"
+      }
+    },
+    "photo_smu:smu_gcd_084_dallas_skyline_1914": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_084_dallas_skyline_1914.jpg",
+      "bytes": 85801,
+      "sha256": "23aa424ea8a1aeca87d613a2723ae1116e41dc29f1c6cfe315307f1e2d505966",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/84/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_wiki:wiki_adolphus_hotel_entrance__dallas__tx": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/wiki_adolphus_hotel_entrance__dallas__tx.jpg",
+      "bytes": 746908,
+      "sha256": "797de4d09b4f53dd864f859b1154aaa8a6c7cae61936ce225b6ea647bbecc4c4",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Adolphus_Hotel_Entrance._Dallas%2C_TX.jpg/1280px-Adolphus_Hotel_Entrance._Dallas%2C_TX.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Adolphus Hotel Entrance. Dallas, TX.jpg"
+      }
+    },
+    "photo_wiki:wiki_adolphus_hotel__dallas__texas": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/wiki_adolphus_hotel__dallas__texas.jpg",
+      "bytes": 473294,
+      "sha256": "437f201fea5c20638a246ba130ec7a26d90cefb25031c38a3c0fe8730085c426",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Adolphus_Hotel%2C_Dallas%2C_Texas.jpg/1280px-Adolphus_Hotel%2C_Dallas%2C_Texas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Adolphus Hotel, Dallas, Texas.jpg"
+      }
+    },
+    "photo_wiki:wiki_baker_hotel_demolition": {
+      "ok": false,
+      "status": 429,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Baker_Hotel_Demolition.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Baker Hotel Demolition.png"
+      }
+    },
+    "photo_wiki:wiki_dallas___majestic_theatre_lobby_01": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/wiki_dallas___majestic_theatre_lobby_01.jpg",
+      "bytes": 408182,
+      "sha256": "08d010b9dbf17b251afff669d81f180d58b66ffd5fd0451ebdb7eedbb5d31ef8",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Dallas_-_Majestic_Theatre_lobby_01.jpg/1280px-Dallas_-_Majestic_Theatre_lobby_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Dallas - Majestic Theatre lobby 01.jpg"
+      }
+    },
+    "photo_wiki:wiki_dallas___wilson_building_01": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/wiki_dallas___wilson_building_01.jpg",
+      "bytes": 357937,
+      "sha256": "02e4abf31524697c5cd11a8e904659514b297a40601e8e2859a0cfad30181737",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Dallas_-_Wilson_Building_01.jpg/1280px-Dallas_-_Wilson_Building_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Dallas - Wilson Building 01.jpg"
+      }
+    },
+    "photo_wiki:wiki_dallas___municipal_building_01a": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/wiki_dallas___municipal_building_01a.jpg",
+      "bytes": 290548,
+      "sha256": "a15e9dc888e91df4bbcd55e2de0c5ce86bd6185d5f4a2206b15863c307a2d103",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Dallas_-_Municipal_Building_01A.jpg/1280px-Dallas_-_Municipal_Building_01A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Dallas - Municipal Building 01A.jpg"
+      }
+    },
+    "photo_smu:smu_gcd_066_wilson_bldg_construction_1902": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/smu_gcd_066_wilson_bldg_construction_1902.jpg",
+      "bytes": 193788,
+      "sha256": "2c9f4467c093a5f70f45b8cee379cce09412d4e3f96fa78e346f22b5d933766a",
+      "url": "https://digitalcollections.smu.edu/digital/iiif/gcd/66/full/1200,/0/default.jpg",
+      "meta_summary": {
+        "kind": "archival_photo",
+        "institution": "SMU DeGolyer Library \u2014 George W. Cook Dallas/Texas Image Collection"
+      }
+    },
+    "photo_wiki:wiki_dallas___wilson_building_detail_01": {
+      "ok": true,
+      "cached": false,
+      "path": "public/imagery/photos/wiki_dallas___wilson_building_detail_01.jpg",
+      "bytes": 306012,
+      "sha256": "e4b9eaf32f6f94f340cc000f45a10f2387ada5b20d2646d115f184e7bab983d5",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Dallas_-_Wilson_Building_detail_01.jpg/1280px-Dallas_-_Wilson_Building_detail_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "meta_summary": {
+        "kind": "wikimedia_photo",
+        "title": "File:Dallas - Wilson Building detail 01.jpg"
+      }
+    },
+    "sanborn:sanborn_1892_s16": {
+      "ok": true,
+      "cached": false,
+      "path": "data/raw/sanborn_geotiffs/sanborn_1892_s16.tif",
+      "bytes": 271453976,
+      "sha256": "151cf071d47a9b56d921fe8968b639201891540714f6514433788f47fe93e29f",
+      "url": "https://curio.lib.utexas.edu/geodata/raster/utlmaps_13bfc976-db7f-4116-9d63-d0d4947163b4.tif",
+      "meta_summary": {
+        "kind": "sanborn_geotiff",
+        "year": 1892,
+        "sheet": "Sheet 16",
+        "ut_id": "utlmaps:13bfc976-db7f-4116-9d63-d0d4947163b4"
+      }
+    }
+  }
+}

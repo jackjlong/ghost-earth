@@ -1,0 +1,18 @@
+[project]
+name = "ghost-earth-pipelines"
+version = "0.1.0"
+description = "Archival ingestion, georeferencing, extraction, and validation pipelines for Ghost Earth"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28.1",
+    "numpy>=2.2.0",
+    "pillow>=11.1.0",
+    "pydantic>=2.10.6",
+    "pyproj>=3.7.1",
+    "rasterio>=1.4.4",
+    "scipy>=1.15.2",
+    "shapely>=2.0.7",
+]
+
+[tool.uv]
+package = false
