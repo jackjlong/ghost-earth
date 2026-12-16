@@ -23,6 +23,7 @@ import {
   buildXRayOverlayGeoJSON,
   getActiveEpochSheets,
 } from "./mapDataBuilders";
+import { resolveReconstructionVisibility } from "./reconstructionVisibility";
 
 export interface HoverTooltipData {
   x: number;
@@ -1406,7 +1407,18 @@ export function GhostMapPane({
     const isChange = mode === "change";
     const isRecon = mode === "reconstruction";
     const isGhost = mode === "ghost";
-    const show2DFootprints = !isChange && !isRecon && (isGhost || showGhostFootprints);
+    const epochs = dataset?.epochs ?? [];
+    const baselineYear =
+      epochs.find((e) => e.isBaseline)?.year ??
+      [...epochs].sort((a, b) => b.year - a.year)[0]?.year ??
+      2026;
+    const visibility = resolveReconstructionVisibility({
+      mode,
+      year,
+      baselineYear,
+      showGhostFootprints,
+    });
+    const show2DFootprints = visibility.showStructureOutlines;
     // Reconstruction is massing, not a footprint diagram — hide 2D outlines / status strokes.
     setLayerVisibility(map, "ge-research-gaps-fill", showResearchGaps && !isRecon);
     setLayerVisibility(map, "ge-coverage-mask-fill", (showCoverageMask || isChange) && !isRecon);
@@ -1416,8 +1428,8 @@ export function GhostMapPane({
     setLayerVisibility(map, "ge-infrastructure-line", showInfrastructure && !isRecon);
 
     // Flat contemporary context competes with pitched massing — keep it off in 3D.
-    setLayerVisibility(map, "ge-contemporary-fill", !isRecon);
-    setLayerVisibility(map, "ge-contemporary-line", !isRecon);
+    setLayerVisibility(map, "ge-contemporary-fill", visibility.showContemporaryContext);
+    setLayerVisibility(map, "ge-contemporary-line", visibility.showContemporaryContext);
 
     setLayerVisibility(map, "ge-structures-fill", show2DFootprints);
     setLayerVisibility(map, "ge-structures-vanished-hatch", show2DFootprints);
@@ -1471,11 +1483,11 @@ export function GhostMapPane({
     }
 
     for (const layer of STRUCTURE_EXTRUSION_LAYERS) {
-      setLayerVisibility(map, layer.id, isRecon);
+      setLayerVisibility(map, layer.id, visibility.showExtrusions);
     }
     if (map.getLayer("ge-structures-3d-labels")) {
-      setLayerVisibility(map, "ge-structures-3d-labels", isRecon);
-      if (isRecon) {
+      setLayerVisibility(map, "ge-structures-3d-labels", visibility.showExtrusions);
+      if (visibility.showExtrusions) {
         map.setFilter("ge-structures-3d-labels", [
           "all",
           ["==", ["get", "isActiveInYear"], true],
@@ -1486,12 +1498,7 @@ export function GhostMapPane({
 
     // Citywide OSM fabric (illustrative) only for the contemporary baseline year —
     // never under a historical aerial, where modern massing would be a lie.
-    const epochs = dataset?.epochs ?? [];
-    const baselineYear =
-      epochs.find((e) => e.isBaseline)?.year ??
-      [...epochs].sort((a, b) => b.year - a.year)[0]?.year ??
-      2026;
-    const showCityFabric = isRecon && year >= baselineYear - 1;
+    const showCityFabric = visibility.showCityFabric;
     // Late-attach if style load raced before openmaptiles was ready.
     if (
       showCityFabric &&
@@ -1529,7 +1536,7 @@ export function GhostMapPane({
     }
     // Never fall back to OFM's flat building fill in reconstruction (historical or present).
     if (map.getLayer("building")) {
-      setLayerVisibility(map, "building", !isRecon);
+      setLayerVisibility(map, "building", visibility.showOfmBuildingFill);
     }
     if (isRecon) {
       applyReconstructionCameraLimits(map);
