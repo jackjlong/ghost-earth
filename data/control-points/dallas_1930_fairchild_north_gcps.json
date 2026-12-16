@@ -1,0 +1,604 @@
+{
+  "sheet_id": "dallas_1930_fairchild_north",
+  "generated_at": "2026-12-16T12:03:55Z",
+  "source_image": "data/raw/smu_1930/dmp051b_north_downtown_unlabeled.jpg",
+  "output_webp": "/imagery/maps/dallas_1930_fairchild_north.webp",
+  "local_file": "public/imagery/maps/dallas_1930_fairchild_north.webp",
+  "bytes": 1096190,
+  "raw_width_px": 2800,
+  "raw_height_px": 2189,
+  "width_px": 1895,
+  "height_px": 1725,
+  "crs": "EPSG:3857",
+  "audit_crs": "EPSG:32614",
+  "method": "affine",
+  "is_orthorectified": false,
+  "bounds_3857": [
+    -10777412.807716817,
+    3866662.153203867,
+    -10774013.704026993,
+    3869756.95422161
+  ],
+  "transform_3857": [
+    1.7937222637589971,
+    0.0,
+    -10777412.807716817,
+    0.0,
+    -1.7940875465177215,
+    3869756.95422161
+  ],
+  "bounds": [
+    -96.8151465,
+    32.7839517,
+    -96.7846118,
+    32.8073215
+  ],
+  "cornerCoordinates": [
+    [
+      -96.8151465,
+      32.8073215
+    ],
+    [
+      -96.7846118,
+      32.8073215
+    ],
+    [
+      -96.7846118,
+      32.7839517
+    ],
+    [
+      -96.8151465,
+      32.7839517
+    ]
+  ],
+  "coveragePolygon": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -96.7876814,
+          32.7839856
+        ],
+        [
+          -96.8137849,
+          32.7843108
+        ],
+        [
+          -96.8151384,
+          32.8073147
+        ],
+        [
+          -96.7870046,
+          32.8069896
+        ],
+        [
+          -96.7860378,
+          32.8069084
+        ],
+        [
+          -96.7859412,
+          32.8067458
+        ],
+        [
+          -96.7846843,
+          32.7850424
+        ],
+        [
+          -96.7846843,
+          32.7839856
+        ],
+        [
+          -96.7876814,
+          32.7839856
+        ]
+      ]
+    ]
+  },
+  "coverageAreaM2": 6970844.3,
+  "metrics_utm14_meters": {
+    "controlPointCount": 18,
+    "independentCheckpointCount": 4,
+    "combinedRmsMeters": 2.45,
+    "trainRmsMeters": 2.16,
+    "independentCheckpointRmsMeters": 4.69,
+    "leaveOneOutRmsMeters": 2.94,
+    "maxResidualMeters": 6.84
+  },
+  "georef_audit": {
+    "method": "affine",
+    "version": "ghost-earth-aerial-affine-v1-2026",
+    "auditCrs": "EPSG:32614",
+    "controlPoints": [
+      {
+        "id": "gcp-dallas_1930_fairchild_north-01",
+        "pixelX": 384.01,
+        "pixelY": 1692.06,
+        "lon": -96.8089588,
+        "lat": 32.7843981,
+        "label": "Continental Avenue & North Houston Street (control)",
+        "residualMeters": 0.28
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-02",
+        "pixelX": 386.82,
+        "pixelY": 1626.13,
+        "lon": -96.8089136,
+        "lat": 32.7852913,
+        "label": "North Houston Street & North Lamar Street (control)",
+        "residualMeters": 1.09
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-03",
+        "pixelX": 436.14,
+        "pixelY": 1674.61,
+        "lon": -96.8081188,
+        "lat": 32.7846345,
+        "label": "Broom Street & North Lamar Street (control)",
+        "residualMeters": 0.8
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-04",
+        "pixelX": 541.74,
+        "pixelY": 1656.27,
+        "lon": -96.8064173,
+        "lat": 32.7848829,
+        "label": "McKinney Avenue & North Griffin Street (checkpoint)",
+        "residualMeters": 0.11
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-05",
+        "pixelX": 629.93,
+        "pixelY": 1541.97,
+        "lon": -96.8049963,
+        "lat": 32.7864316,
+        "label": "McKinney Avenue & North Field Street (control)",
+        "residualMeters": 0.4
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-06",
+        "pixelX": 628.0,
+        "pixelY": 1324.6,
+        "lon": -96.8050274,
+        "lat": 32.7893767,
+        "label": "Cedar Springs Road & North Akard Street (control)",
+        "residualMeters": 0.61
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-07",
+        "pixelX": 607.84,
+        "pixelY": 579.18,
+        "lon": -96.8053522,
+        "lat": 32.7994757,
+        "label": "Cedar Springs Road & Routh Street (checkpoint)",
+        "residualMeters": 3.03
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-08",
+        "pixelX": 677.27,
+        "pixelY": 1375.31,
+        "lon": -96.8042335,
+        "lat": 32.7886897,
+        "label": "McKinney Avenue & North Akard Street (control)",
+        "residualMeters": 0.33
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-09",
+        "pixelX": 847.56,
+        "pixelY": 1644.06,
+        "lon": -96.8014895,
+        "lat": 32.7850484,
+        "label": "Freeman Street & Ross Avenue (control)",
+        "residualMeters": 0.9
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-10",
+        "pixelX": 879.3,
+        "pixelY": 1612.5,
+        "lon": -96.800978,
+        "lat": 32.785476,
+        "label": "North Akard Street & Ross Avenue (control)",
+        "residualMeters": 6.84
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-11",
+        "pixelX": 894.02,
+        "pixelY": 1669.71,
+        "lon": -96.8007409,
+        "lat": 32.7847009,
+        "label": "North Akard Street & San Jacinto Street (control)",
+        "residualMeters": 1.55
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-12",
+        "pixelX": 915.27,
+        "pixelY": 1646.47,
+        "lon": -96.8003985,
+        "lat": 32.7850158,
+        "label": "North Ervay Street & San Jacinto Street (checkpoint)",
+        "residualMeters": 1.07
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-13",
+        "pixelX": 912.75,
+        "pixelY": 994.62,
+        "lon": -96.8004391,
+        "lat": 32.7938475,
+        "label": "Fairmount Street & Thomas Avenue (control)",
+        "residualMeters": 1.07
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-14",
+        "pixelX": 1015.42,
+        "pixelY": 1356.47,
+        "lon": -96.7987848,
+        "lat": 32.788945,
+        "label": "Flora Street & North Pearl Street (control)",
+        "residualMeters": 5.59
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-15",
+        "pixelX": 976.8,
+        "pixelY": 225.58,
+        "lon": -96.7994071,
+        "lat": 32.8042658,
+        "label": "McKinney Avenue & North Hall Street (control)",
+        "residualMeters": 3.31
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-16",
+        "pixelX": 1052.81,
+        "pixelY": 1694.93,
+        "lon": -96.7981822,
+        "lat": 32.7843592,
+        "label": "Federal Street & North Saint Paul Street (control)",
+        "residualMeters": 1.49
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-17",
+        "pixelX": 1120.89,
+        "pixelY": 1641.01,
+        "lon": -96.7970852,
+        "lat": 32.7850897,
+        "label": "Federal Street & North Harwood Street (control)",
+        "residualMeters": 0.67
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-18",
+        "pixelX": 1151.46,
+        "pixelY": 1669.8,
+        "lon": -96.7965927,
+        "lat": 32.7846996,
+        "label": "Bryan Street & North Harwood Street (control)",
+        "residualMeters": 0.27
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-19",
+        "pixelX": 1244.98,
+        "pixelY": 1577.69,
+        "lon": -96.7950858,
+        "lat": 32.7859476,
+        "label": "Bryan Street & North Pearl Street (control)",
+        "residualMeters": 1.5
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-20",
+        "pixelX": 1280.65,
+        "pixelY": 1699.81,
+        "lon": -96.794511,
+        "lat": 32.784293,
+        "label": "Live Oak Street & North Olive Street (control)",
+        "residualMeters": 0.64
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-21",
+        "pixelX": 1258.92,
+        "pixelY": 1234.31,
+        "lon": -96.7948612,
+        "lat": 32.7906001,
+        "label": "Ross Avenue & Routh Street (control)",
+        "residualMeters": 1.98
+      },
+      {
+        "id": "gcp-dallas_1930_fairchild_north-22",
+        "pixelX": 1274.15,
+        "pixelY": 530.76,
+        "lon": -96.7946157,
+        "lat": 32.8001316,
+        "label": "North Hall Street & State Street (checkpoint)",
+        "residualMeters": 4.05
+      }
+    ],
+    "rmsErrorMeters": 2.45,
+    "maxResidualMeters": 6.84,
+    "estimatedUncertaintyMeters": 4.69,
+    "notes": "October 1930 Fairchild Aerial Surveys photograph of north downtown Dallas (SMU Central University Libraries dmp051b). Along the overlap with dmp052b, pixels were measured by normalized cross-correlation of the south-frame patch (NCC 0.80\u20130.98; those reads agree with a 65-inlier SIFT affine of the overlap to \u22642.2 px). North of the overlap, pixels were read at the visible street crossing on the unlabeled frame. Five crossings north of the downtown OSM extract (Cedar Springs & Routh, Fairmount & Thomas, McKinney & Hall, Hall & State, Ross & Routh) use OSM API 0.6 node coordinates retrieved 2026-12-16 for bbox -96.815,32.788,-96.785,32.804. The northern edge of the frame, past McKinney & Hall, is that same affine extended a short distance beyond the last control point. Affine warp of unrectified historical aerial photograph (NOT DEM-orthorectified; skyscraper rooflines exhibit ~5\u201315 m radial perspective displacement). Audited in EPSG:32614 (UTM 14N): 18 control points (RMS 2.16 m), 4 independent checkpoints (RMS 4.69 m), LOO CV RMS 2.94 m, combined RMS 2.45 m."
+  },
+  "gcp_audit_detail": [
+    {
+      "id": "gcp-dallas_1930_fairchild_north-01",
+      "intersection": "Continental Avenue & North Houston Street",
+      "role": "control_point",
+      "rawPixelX": 474.5,
+      "rawPixelY": 2161.4,
+      "warpedPixelX": 384.01,
+      "warpedPixelY": 1692.06,
+      "lon": -96.8089588,
+      "lat": 32.7843981,
+      "fitResidualMeters": 0.28,
+      "looResidualMeters": 0.34
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-02",
+      "intersection": "North Houston Street & North Lamar Street",
+      "role": "control_point",
+      "rawPixelX": 484.3,
+      "rawPixelY": 2078.0,
+      "warpedPixelX": 386.82,
+      "warpedPixelY": 1626.13,
+      "lon": -96.8089136,
+      "lat": 32.7852913,
+      "fitResidualMeters": 1.09,
+      "looResidualMeters": 1.32
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-03",
+      "intersection": "Broom Street & North Lamar Street",
+      "role": "control_point",
+      "rawPixelX": 554.9,
+      "rawPixelY": 2137.9,
+      "warpedPixelX": 436.14,
+      "warpedPixelY": 1674.61,
+      "lon": -96.8081188,
+      "lat": 32.7846345,
+      "fitResidualMeters": 0.8,
+      "looResidualMeters": 0.95
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-04",
+      "intersection": "McKinney Avenue & North Griffin Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 718.8,
+      "rawPixelY": 2113.2,
+      "warpedPixelX": 541.74,
+      "warpedPixelY": 1656.27,
+      "lon": -96.8064173,
+      "lat": 32.7848829,
+      "fitResidualMeters": 0.11,
+      "looResidualMeters": 0.13
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-05",
+      "intersection": "McKinney Avenue & North Field Street",
+      "role": "control_point",
+      "rawPixelX": 862.9,
+      "rawPixelY": 1965.7,
+      "warpedPixelX": 629.93,
+      "warpedPixelY": 1541.97,
+      "lon": -96.8049963,
+      "lat": 32.7864316,
+      "fitResidualMeters": 0.4,
+      "looResidualMeters": 0.44
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-06",
+      "intersection": "Cedar Springs Road & North Akard Street",
+      "role": "control_point",
+      "rawPixelX": 876.1,
+      "rawPixelY": 1689.3,
+      "warpedPixelX": 628.0,
+      "warpedPixelY": 1324.6,
+      "lon": -96.8050274,
+      "lat": 32.7893767,
+      "fitResidualMeters": 0.61,
+      "looResidualMeters": 0.67
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-07",
+      "intersection": "Cedar Springs Road & Routh Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 900.5,
+      "rawPixelY": 736.6,
+      "warpedPixelX": 607.84,
+      "warpedPixelY": 579.18,
+      "lon": -96.8053522,
+      "lat": 32.7994757,
+      "fitResidualMeters": 3.03,
+      "looResidualMeters": 4.24
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-08",
+      "intersection": "McKinney Avenue & North Akard Street",
+      "role": "control_point",
+      "rawPixelX": 947.8,
+      "rawPixelY": 1752.8,
+      "warpedPixelX": 677.27,
+      "warpedPixelY": 1375.31,
+      "lon": -96.8042335,
+      "lat": 32.7886897,
+      "fitResidualMeters": 0.33,
+      "looResidualMeters": 0.35
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-09",
+      "intersection": "Freeman Street & Ross Avenue",
+      "role": "control_point",
+      "rawPixelX": 1188.6,
+      "rawPixelY": 2092.9,
+      "warpedPixelX": 847.56,
+      "warpedPixelY": 1644.06,
+      "lon": -96.8014895,
+      "lat": 32.7850484,
+      "fitResidualMeters": 0.9,
+      "looResidualMeters": 0.96
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-10",
+      "intersection": "North Akard Street & Ross Avenue",
+      "role": "control_point",
+      "rawPixelX": 1236.0,
+      "rawPixelY": 2046.6,
+      "warpedPixelX": 879.3,
+      "warpedPixelY": 1612.5,
+      "lon": -96.800978,
+      "lat": 32.785476,
+      "fitResidualMeters": 6.84,
+      "looResidualMeters": 7.26
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-11",
+      "intersection": "North Akard Street & San Jacinto Street",
+      "role": "control_point",
+      "rawPixelX": 1258.1,
+      "rawPixelY": 2125.3,
+      "warpedPixelX": 894.02,
+      "warpedPixelY": 1669.71,
+      "lon": -96.8007409,
+      "lat": 32.7847009,
+      "fitResidualMeters": 1.55,
+      "looResidualMeters": 1.66
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-12",
+      "intersection": "North Ervay Street & San Jacinto Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 1292.7,
+      "rawPixelY": 2094.8,
+      "warpedPixelX": 915.27,
+      "warpedPixelY": 1646.47,
+      "lon": -96.8003985,
+      "lat": 32.7850158,
+      "fitResidualMeters": 1.07,
+      "looResidualMeters": 1.15
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-13",
+      "intersection": "Fairmount Street & Thomas Avenue",
+      "role": "control_point",
+      "rawPixelX": 1337.3,
+      "rawPixelY": 1264.1,
+      "warpedPixelX": 912.75,
+      "warpedPixelY": 994.62,
+      "lon": -96.8004391,
+      "lat": 32.7938475,
+      "fitResidualMeters": 1.07,
+      "looResidualMeters": 1.17
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-14",
+      "intersection": "Flora Street & North Pearl Street",
+      "role": "control_point",
+      "rawPixelX": 1467.8,
+      "rawPixelY": 1727.3,
+      "warpedPixelX": 1015.42,
+      "warpedPixelY": 1356.47,
+      "lon": -96.7987848,
+      "lat": 32.788945,
+      "fitResidualMeters": 5.59,
+      "looResidualMeters": 5.92
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-15",
+      "intersection": "McKinney Avenue & North Hall Street",
+      "role": "control_point",
+      "rawPixelX": 1492.5,
+      "rawPixelY": 284.8,
+      "warpedPixelX": 976.8,
+      "warpedPixelY": 225.58,
+      "lon": -96.7994071,
+      "lat": 32.8042658,
+      "fitResidualMeters": 3.31,
+      "looResidualMeters": 5.49
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-16",
+      "intersection": "Federal Street & North Saint Paul Street",
+      "role": "control_point",
+      "rawPixelX": 1499.9,
+      "rawPixelY": 2152.1,
+      "warpedPixelX": 1052.81,
+      "warpedPixelY": 1694.93,
+      "lon": -96.7981822,
+      "lat": 32.7843592,
+      "fitResidualMeters": 1.49,
+      "looResidualMeters": 1.65
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-17",
+      "intersection": "Federal Street & North Harwood Street",
+      "role": "control_point",
+      "rawPixelX": 1608.5,
+      "rawPixelY": 2083.1,
+      "warpedPixelX": 1120.89,
+      "warpedPixelY": 1641.01,
+      "lon": -96.7970852,
+      "lat": 32.7850897,
+      "fitResidualMeters": 0.67,
+      "looResidualMeters": 0.74
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-18",
+      "intersection": "Bryan Street & North Harwood Street",
+      "role": "control_point",
+      "rawPixelX": 1652.6,
+      "rawPixelY": 2119.8,
+      "warpedPixelX": 1151.46,
+      "warpedPixelY": 1669.8,
+      "lon": -96.7965927,
+      "lat": 32.7846996,
+      "fitResidualMeters": 0.27,
+      "looResidualMeters": 0.31
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-19",
+      "intersection": "Bryan Street & North Pearl Street",
+      "role": "control_point",
+      "rawPixelX": 1803.5,
+      "rawPixelY": 1999.3,
+      "warpedPixelX": 1244.98,
+      "warpedPixelY": 1577.69,
+      "lon": -96.7950858,
+      "lat": 32.7859476,
+      "fitResidualMeters": 1.5,
+      "looResidualMeters": 1.75
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-20",
+      "intersection": "Live Oak Street & North Olive Street",
+      "role": "control_point",
+      "rawPixelX": 1847.9,
+      "rawPixelY": 2155.3,
+      "warpedPixelX": 1280.65,
+      "warpedPixelY": 1699.81,
+      "lon": -96.794511,
+      "lat": 32.784293,
+      "fitResidualMeters": 0.64,
+      "looResidualMeters": 0.78
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-21",
+      "intersection": "Ross Avenue & Routh Street",
+      "role": "control_point",
+      "rawPixelX": 1850.3,
+      "rawPixelY": 1564.2,
+      "warpedPixelX": 1258.92,
+      "warpedPixelY": 1234.31,
+      "lon": -96.7948612,
+      "lat": 32.7906001,
+      "fitResidualMeters": 1.98,
+      "looResidualMeters": 2.28
+    },
+    {
+      "id": "gcp-dallas_1930_fairchild_north-22",
+      "intersection": "North Hall Street & State Street",
+      "role": "independent_checkpoint",
+      "rawPixelX": 1925.9,
+      "rawPixelY": 662.2,
+      "warpedPixelX": 1274.15,
+      "warpedPixelY": 530.76,
+      "lon": -96.7946157,
+      "lat": 32.8001316,
+      "fitResidualMeters": 4.05,
+      "looResidualMeters": 5.73
+    }
+  ]
+}
