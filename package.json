@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=apps/explorer",
-    "build": "npm run build --workspace=apps/explorer",
+    "build": "tsc -b packages/domain packages/data-schema packages/spatial-engine packages/temporal-engine packages/evidence-engine && npm run build --workspace=apps/explorer",
     "preview": "npm run preview --workspace=apps/explorer",
     "typecheck": "tsc -b packages/domain packages/data-schema packages/spatial-engine packages/temporal-engine packages/evidence-engine && npm run typecheck --workspace=apps/explorer",
     "lint": "eslint packages apps/explorer/src tests",
