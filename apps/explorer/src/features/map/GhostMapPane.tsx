@@ -138,14 +138,31 @@ export function buildStructureExtrusionOpacity(
   ];
 }
 
+/** True if any nested expression uses data-driven `match` or `get`. */
+function containsDataDrivenLookup(value: unknown): boolean {
+  if (!Array.isArray(value)) return false;
+  const op = value[0];
+  if (op === "match" || op === "get") return true;
+  return value.some((child) => containsDataDrivenLookup(child));
+}
+
+/**
+ * True only for zoom interpolations whose opacity outputs are finite numbers.
+ * Rejects data-driven `match`/`get` in any opacity stop, including nested forms.
+ */
 export function isZoomOnlyOpacityExpression(expr: unknown): boolean {
   if (!Array.isArray(expr) || expr[0] !== "interpolate") return false;
+  if (!Array.isArray(expr[2]) || expr[2][0] !== "zoom") return false;
   // stops: ["interpolate", ["linear"], ["zoom"], z0, o0, z1, o1, ...]
+  if (expr.length < 5 || (expr.length - 3) % 2 !== 0) return false;
   for (let i = 3; i < expr.length; i += 2) {
-    const stopValue = expr[i + 1];
-    if (typeof stopValue !== "number" || !Number.isFinite(stopValue)) return false;
+    const zoomInput = expr[i];
+    const opacityOutput = expr[i + 1];
+    if (typeof zoomInput !== "number" || !Number.isFinite(zoomInput)) return false;
+    if (typeof opacityOutput !== "number" || !Number.isFinite(opacityOutput)) return false;
+    if (containsDataDrivenLookup(opacityOutput)) return false;
   }
-  return expr.length >= 5;
+  return true;
 }
 
 /** First researched extrusion id — used as the beforeId anchor for city fabric. */
