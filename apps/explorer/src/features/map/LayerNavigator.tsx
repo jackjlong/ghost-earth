@@ -264,7 +264,7 @@ export function LayerNavigator() {
             <ToggleRow
               id="toggle-online-tiles"
               label="Modern Earth Basemap"
-              description="Esri World Imagery + street reference (no API key). Turn off for the offline drafting canvas."
+              description="USGS National Map orthoimagery (no API key). Softer past zoom 16. Turn off for the offline drafting canvas."
               checked={includeOnlineTiles}
               onChange={setIncludeOnlineTiles}
             />

@@ -264,7 +264,11 @@ function buildStudyExtentGeoJSON(): FeatureCollection {
   };
 }
 
-/** Online basemap is the default — Esri imagery needs no key and never watermarks. */
+/**
+ * Online basemap is the default. Esri World Imagery without an ArcGIS subscription is a
+ * STOP for production (see research/licensing/v2-basemap-licensing.md). USGS Imagery Only
+ * + local corridors (or OpenFreeMap when loaded as a style URL) are the no-key path.
+ */
 export function shouldEnableOnlineTilesByDefault(): boolean {
   return true;
 }
@@ -350,35 +354,28 @@ export function createOfflineDraftingBasemapStyle(): StyleSpecification {
 }
 
 /**
- * Online Earth canvas: Esri World Imagery (recognizable modern Dallas) with a dark wash
- * and transportation reference for street names. Attribution is required and rendered
- * by MapLibre AttributionControl.
+ * Online Earth canvas (no-key, production-safe):
+ * USGS The National Map Imagery Only + local downtown street corridors for orientation.
+ * Native ortho detail is published through ~zoom 16; deeper zooms are overzoom.
+ * Attribution must stay visible via MapLibre AttributionControl (non-compact on desktop).
  */
 export function createOnlineEarthBasemapStyle(): StyleSpecification {
   return {
     version: 8,
-    name: "Ghost Earth Online",
+    name: "Ghost Earth Online USGS",
     sources: {
-      "ge-esri-imagery": {
+      "ge-usgs-imagery": {
         type: "raster",
         tiles: [
-          "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
         ],
         tileSize: 256,
         attribution:
-          "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community",
-        maxzoom: 19,
-      },
-      "ge-esri-transport": {
-        type: "raster",
-        tiles: [
-          "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
-        ],
-        tileSize: 256,
-        attribution: "Esri World Transportation",
-        maxzoom: 19,
+          'USDA, USGS The National Map: Orthoimagery. Data refreshed June, 2024.v1.2',
+        maxzoom: 16,
       },
       "ge-graticule": { type: "geojson", data: buildGraticuleGeoJSON() },
+      "ge-dallas-streets": { type: "geojson", data: buildStreetCorridorsGeoJSON() },
       "ge-wash": {
         type: "geojson",
         data: {
@@ -411,15 +408,15 @@ export function createOnlineEarthBasemapStyle(): StyleSpecification {
         paint: { "background-color": "#0c1010" },
       },
       {
-        id: "ge-esri-imagery-layer",
+        id: "ge-usgs-imagery-layer",
         type: "raster",
-        source: "ge-esri-imagery",
+        source: "ge-usgs-imagery",
         paint: {
           "raster-opacity": 1,
-          "raster-saturation": -0.18,
-          "raster-contrast": 0.06,
+          "raster-saturation": -0.12,
+          "raster-contrast": 0.04,
           "raster-brightness-min": 0.02,
-          "raster-brightness-max": 0.9,
+          "raster-brightness-max": 0.92,
         },
       },
       {
@@ -428,15 +425,7 @@ export function createOnlineEarthBasemapStyle(): StyleSpecification {
         source: "ge-wash",
         paint: {
           "fill-color": "#0c100e",
-          "fill-opacity": 0.32,
-        },
-      },
-      {
-        id: "ge-esri-transport-layer",
-        type: "raster",
-        source: "ge-esri-transport",
-        paint: {
-          "raster-opacity": 0.78,
+          "fill-opacity": 0.28,
         },
       },
       {
@@ -446,6 +435,36 @@ export function createOnlineEarthBasemapStyle(): StyleSpecification {
         paint: {
           "line-color": "rgba(232, 230, 219, 0.04)",
           "line-width": 1,
+        },
+      },
+      {
+        id: "ge-dallas-water-corridor",
+        type: "line",
+        source: "ge-dallas-streets",
+        filter: ["==", ["get", "tier"], "water"],
+        paint: {
+          "line-color": "rgba(125, 156, 145, 0.45)",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 12, 4, 16, 14],
+        },
+      },
+      {
+        id: "ge-dallas-streets-minor",
+        type: "line",
+        source: "ge-dallas-streets",
+        filter: ["==", ["get", "tier"], "corridor"],
+        paint: {
+          "line-color": "rgba(232, 230, 219, 0.22)",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1, 16, 2.4, 18, 4],
+        },
+      },
+      {
+        id: "ge-dallas-streets-arterial",
+        type: "line",
+        source: "ge-dallas-streets",
+        filter: ["==", ["get", "tier"], "arterial"],
+        paint: {
+          "line-color": "rgba(228, 217, 191, 0.36)",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.4, 16, 3.2, 18, 6],
         },
       },
     ],

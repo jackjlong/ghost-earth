@@ -836,15 +836,17 @@ export function GhostMapPane({
     mapRef.current = map;
     const streetMarkers: maplibregl.Marker[] = [];
 
+    // Attribution must remain visible on every pane that draws online tiles (licensing).
+    map.addControl(
+      new maplibregl.AttributionControl({
+        compact: false,
+        customAttribution:
+          'Ghost Earth Dallas · UT GeoData · SMU Libraries · <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener noreferrer">USGS</a> · local street corridors',
+      }),
+      "bottom-right",
+    );
     if (showControls) {
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
-      map.addControl(
-        new maplibregl.AttributionControl({
-          compact: true,
-          customAttribution: "Ghost Earth Dallas · UT GeoData · SMU Libraries · USGS · OSM",
-        }),
-        "bottom-right",
-      );
     }
 
     const setupAfterStyleLoad = () => {
