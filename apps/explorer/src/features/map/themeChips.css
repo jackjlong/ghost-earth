@@ -1,0 +1,65 @@
+/* Console theme chips — filters for urban-change types present in the current year pair. */
+.ge-theme-chips {
+  position: fixed;
+  top: calc(var(--top-bar-height) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-map-overlay);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: min(720px, calc(100vw - 2rem));
+  padding: 0 8px;
+  pointer-events: none;
+}
+
+.ge-theme-chip {
+  pointer-events: auto;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgba(232, 220, 196, 0.28);
+  border-radius: 2px;
+  background: rgba(14, 16, 20, 0.88);
+  color: var(--text-secondary, #c4bbaa);
+  font-family: "IBM Plex Sans", "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.ge-theme-chip:hover {
+  border-color: rgba(232, 220, 196, 0.5);
+  color: var(--parchment, #f2ebe0);
+}
+
+.ge-theme-chip.is-active {
+  border-color: var(--accent-evidence, #c8a46e);
+  background: rgba(200, 164, 110, 0.16);
+  color: var(--parchment, #f2ebe0);
+}
+
+.ge-theme-chip__count {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.ge-shell.has-place-inspector .ge-theme-chips {
+  /* Keep clear of the right inspector on wide screens */
+  max-width: min(640px, calc(100vw - 22rem));
+}
+
+@media (max-width: 720px) {
+  .ge-theme-chips {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    max-width: none;
+    justify-content: flex-start;
+  }
+}

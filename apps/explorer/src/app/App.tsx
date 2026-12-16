@@ -6,6 +6,7 @@ import { RightPanelHost } from "../features/investigation/RightPanelHost";
 import { GhostMapCanvas } from "../features/map/GhostMapCanvas";
 import { LayerNavigator } from "../features/map/LayerNavigator";
 import { OpeningSequence } from "../features/map/OpeningSequence";
+import { ThemeChipsBar } from "../features/map/ThemeChipsBar";
 import { TopCommandBar } from "../features/map/TopCommandBar";
 import { TimelineDock } from "../features/timeline/TimelineDock";
 import { useExplorerStore } from "../state/explorerStore";
@@ -39,6 +40,9 @@ export function App() {
 
       {/* Top Museum Cartographic Command Bar */}
       <TopCommandBar />
+
+      {/* Area 4 — theme chips for change types present in the current year pair */}
+      <ThemeChipsBar />
 
       {/* Collapsible Left Historical Layer Navigator */}
       <LayerNavigator />

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { BBox, GhostEarthDataset, LonLat } from "@ghost-earth/domain";
+import type { UrbanChangeClassification } from "@ghost-earth/spatial-engine";
 import { shouldEnableOnlineTilesByDefault } from "../features/map/basemapStyle";
 
 export type ExplorerMode = "archive" | "split" | "ghost" | "reconstruction" | "change";
@@ -51,6 +52,12 @@ export interface ExplorerState {
   showResearchGaps: boolean;
   includeOnlineTiles: boolean;
   layerNavOpen: boolean;
+
+  /** Empty = show all change types. Non-empty = keep only these classifications on the map. */
+  changeThemeFilters: UrbanChangeClassification[];
+  toggleChangeThemeFilter: (type: UrbanChangeClassification) => void;
+  clearChangeThemeFilters: () => void;
+  setChangeThemeFilters: (types: UrbanChangeClassification[]) => void;
 
   // Entity selection & investigative drawers
   selectedPlaceId: string | null;
@@ -252,6 +259,26 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
   showResearchGaps: false,
   includeOnlineTiles: shouldEnableOnlineTilesByDefault(),
   layerNavOpen: !isNarrowViewport(),
+
+  changeThemeFilters: [],
+  toggleChangeThemeFilter: (type) => {
+    set((state) => {
+      const current = state.changeThemeFilters;
+      if (current.length === 0) {
+        return { changeThemeFilters: [type] };
+      }
+      if (current.includes(type)) {
+        return { changeThemeFilters: current.filter((t) => t !== type) };
+      }
+      return { changeThemeFilters: [...current, type] };
+    });
+  },
+  clearChangeThemeFilters: () => {
+    set({ changeThemeFilters: [] });
+  },
+  setChangeThemeFilters: (types) => {
+    set({ changeThemeFilters: types });
+  },
 
   selectedPlaceId: initialUrl.placeId ?? null,
   selectedStructureId: initialUrl.structureId ?? null,
@@ -495,6 +522,8 @@ export const useExplorerStore = create<ExplorerState>((set, get) => ({
       showGhostFootprints: mode === "ghost" ? true : state.showGhostFootprints,
       showPhotographs: mode === "ghost" ? true : state.showPhotographs,
       showInfrastructure: mode === "ghost" ? true : state.showInfrastructure,
+      // Theme chips only apply in Change mode.
+      changeThemeFilters: mode === "change" ? state.changeThemeFilters : [],
     }));
     get().syncToUrl();
   },

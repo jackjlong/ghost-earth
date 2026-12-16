@@ -34,6 +34,7 @@ export function GhostMapCanvas() {
   const showInfrastructure = useExplorerStore((s) => s.showInfrastructure);
   const showResearchGaps = useExplorerStore((s) => s.showResearchGaps);
   const includeOnlineTiles = useExplorerStore((s) => s.includeOnlineTiles);
+  const changeThemeFilters = useExplorerStore((s) => s.changeThemeFilters);
   const layerNavOpen = useExplorerStore((s) => s.layerNavOpen);
   const selectedPlaceId = useExplorerStore((s) => s.selectedPlaceId);
   const selectedStructureId = useExplorerStore((s) => s.selectedStructureId);
@@ -161,6 +162,7 @@ export function GhostMapCanvas() {
           showInfrastructure={showInfrastructure}
           showResearchGaps={showResearchGaps}
           includeOnlineTiles={includeOnlineTiles}
+          changeThemeFilters={changeThemeFilters}
           selectedPlaceId={selectedPlaceId}
           selectedStructureId={selectedStructureId}
           highlightedEntityIds={highlightedEntityIds}

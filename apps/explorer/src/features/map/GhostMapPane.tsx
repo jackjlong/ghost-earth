@@ -29,6 +29,8 @@ import {
 } from "./reconstructionVisibility";
 import { buildMapCalloutModel } from "./mapCallout";
 import "./mapCallout.css";
+import { featureMatchesThemeFilters } from "./themeChips";
+import type { UrbanChangeClassification } from "@ghost-earth/spatial-engine";
 
 export interface HoverTooltipData {
   x: number;
@@ -55,6 +57,8 @@ export interface GhostMapPaneProps {
   showInfrastructure: boolean;
   showResearchGaps: boolean;
   includeOnlineTiles: boolean;
+  /** Empty = all change types. Non-empty = filter change layer to these classifications. */
+  changeThemeFilters?: readonly UrbanChangeClassification[];
   selectedPlaceId: string | null;
   selectedStructureId: string | null;
   highlightedEntityIds: readonly string[];
@@ -873,6 +877,7 @@ export function GhostMapPane({
   showInfrastructure,
   showResearchGaps,
   includeOnlineTiles,
+  changeThemeFilters = [],
   selectedPlaceId,
   selectedStructureId,
   highlightedEntityIds,
@@ -962,8 +967,21 @@ export function GhostMapPane({
 
   const changeBundle = useMemo(() => {
     if (!dataset || mode !== "change") return null;
-    return buildUrbanChangeGeoJSON(dataset, year, comparisonYear);
-  }, [dataset, mode, year, comparisonYear]);
+    const bundle = buildUrbanChangeGeoJSON(dataset, year, comparisonYear);
+    if (changeThemeFilters.length === 0) return bundle;
+    return {
+      ...bundle,
+      geojson: {
+        type: "FeatureCollection" as const,
+        features: bundle.geojson.features.filter((feature) =>
+          featureMatchesThemeFilters(
+            String(feature.properties?.classification ?? ""),
+            changeThemeFilters,
+          ),
+        ),
+      },
+    };
+  }, [dataset, mode, year, comparisonYear, changeThemeFilters]);
 
   const infrastructureGeoJSON = useMemo(
     () => (dataset ? buildInfrastructureGeoJSON(dataset) : EMPTY_FC),
