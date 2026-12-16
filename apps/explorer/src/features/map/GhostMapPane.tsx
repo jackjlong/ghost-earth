@@ -79,7 +79,9 @@ const DEFAULT_ZOOM = 12.4;
 /** Mode IV — city-scale pitched reconstruction (massing on archival / modern ground). */
 export const RECONSTRUCTION_PITCH = 52;
 export const RECONSTRUCTION_BEARING = -28;
-export const RECONSTRUCTION_MIN_ZOOM = 14.1;
+/** Floor zoom so massing reads as buildings, not sparse dots on a dark basemap. */
+export const RECONSTRUCTION_MIN_ZOOM = 15.2;
+export const RECONSTRUCTION_FRAME_CENTER: LonLat = [-96.8005, 32.7808];
 
 const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
 
@@ -835,7 +837,8 @@ export function GhostMapPane({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [styleReadyVersion, setStyleReadyVersion] = useState(0);
   const mountedSheetIdsRef = useRef<Set<string>>(new Set());
-  const prevModeRef = useRef<ExplorerMode>(mode);
+  // null until first mode effect runs — deep-link into reconstruction must still frame downtown.
+  const prevModeRef = useRef<ExplorerMode | null>(null);
   const lastAppliedCameraNonceRef = useRef<number>(0);
 
   // Refs for fresh callbacks inside MapLibre DOM event handlers
@@ -949,6 +952,7 @@ export function GhostMapPane({
       initialPitch ?? (reconBoot ? RECONSTRUCTION_PITCH : 0);
     const bootBearing =
       initialBearing ?? (reconBoot ? RECONSTRUCTION_BEARING : 0);
+    const bootCenter = reconBoot ? RECONSTRUCTION_FRAME_CENTER : initialCenter;
     const bootZoom = reconBoot
       ? Math.max(initialZoom, RECONSTRUCTION_MIN_ZOOM)
       : initialZoom;
@@ -960,7 +964,7 @@ export function GhostMapPane({
     const map = new maplibregl.Map({
       container,
       style: bootStyle,
-      center: initialCenter,
+      center: bootCenter,
       zoom: bootZoom,
       minZoom: 10.2,
       maxZoom: 19.5,
@@ -1447,12 +1451,54 @@ export function GhostMapPane({
       [...epochs].sort((a, b) => b.year - a.year)[0]?.year ??
       2026;
     const showCityFabric = isRecon && year >= baselineYear - 1;
+    // Late-attach if style load raced before openmaptiles was ready.
+    if (
+      showCityFabric &&
+      map.getSource("openmaptiles") &&
+      !map.getLayer("ge-city-buildings-extrusion")
+    ) {
+      map.addLayer(
+        {
+          id: "ge-city-buildings-extrusion",
+          type: "fill-extrusion",
+          source: "openmaptiles",
+          "source-layer": "building",
+          minzoom: 12.5,
+          layout: { visibility: "visible" },
+          paint: {
+            "fill-extrusion-color": "#c4bfb4",
+            "fill-extrusion-height": [
+              "max",
+              ["coalesce", ["get", "render_height"], 0],
+              8,
+            ],
+            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+            "fill-extrusion-opacity": 0.7,
+            "fill-extrusion-vertical-gradient": true,
+          },
+        },
+        "ge-structures-extrusion",
+      );
+    }
     if (map.getLayer("ge-city-buildings-extrusion")) {
       setLayerVisibility(map, "ge-city-buildings-extrusion", showCityFabric);
     }
     // Avoid stacking OFM's flat building fill under our city extrusions.
     if (map.getLayer("building")) {
       setLayerVisibility(map, "building", !(isRecon && showCityFabric));
+    }
+    // Quiet OFM place/road labels in 3D so massing and ground stay readable.
+    for (const layer of map.getStyle()?.layers ?? []) {
+      if (!layer.id || layer.id.startsWith("ge-") || layer.type !== "symbol") continue;
+      try {
+        map.setLayoutProperty(
+          layer.id,
+          "visibility",
+          isRecon ? "none" : "visible",
+        );
+      } catch {
+        // ignore non-toggleable label layers
+      }
     }
 
     // Dim modern ortho under archival ground so highways do not dominate the 3D place.
@@ -1535,26 +1581,24 @@ export function GhostMapPane({
     const map = mapRef.current;
     if (!map || styleReadyVersion === 0) return;
 
-    const modeChanged = prevModeRef.current !== mode;
+    const firstPaint = prevModeRef.current === null;
+    const modeChanged = firstPaint || prevModeRef.current !== mode;
     const duration = prefersReducedMotion() ? 0 : 700;
 
     if (mode === "reconstruction") {
       const needsPitch = reconstructionCameraNeedsNudge(map.getPitch());
-      if (modeChanged || needsPitch) {
+      const needsFrame =
+        modeChanged ||
+        needsPitch ||
+        map.getZoom() < RECONSTRUCTION_MIN_ZOOM - 0.05;
+      if (needsFrame) {
         // Frame downtown massing so the place reads continuous, not a high sparse overview.
-        const nextZoom = Math.max(
-          map.getZoom(),
-          modeChanged ? Math.max(RECONSTRUCTION_MIN_ZOOM, 15.05) : map.getZoom(),
-        );
         map.easeTo({
-          center: modeChanged ? [-96.8005, 32.7808] : map.getCenter(),
+          center: RECONSTRUCTION_FRAME_CENTER,
           pitch: RECONSTRUCTION_PITCH,
-          bearing:
-            modeChanged || Math.abs(map.getBearing()) < 4
-              ? RECONSTRUCTION_BEARING
-              : map.getBearing(),
-          zoom: nextZoom,
-          duration: needsPitch || modeChanged ? duration : 0,
+          bearing: RECONSTRUCTION_BEARING,
+          zoom: Math.max(map.getZoom(), RECONSTRUCTION_MIN_ZOOM),
+          duration: firstPaint ? 0 : duration,
           essential: true,
         });
       }
