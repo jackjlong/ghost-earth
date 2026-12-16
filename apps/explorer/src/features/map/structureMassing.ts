@@ -21,8 +21,11 @@ export interface StructureMassingClassification {
   geometryClass: GeometryClass;
 }
 
-/** Low pad so footprints without heights still read as built mass at city scale. */
-export const UNKNOWN_HEIGHT_PAD_METERS = 1.2;
+/**
+ * Schematic one-story pad for footprints without a recorded height.
+ * Tall enough to read as volume when pitched; not a fabricated multi-story claim.
+ */
+export const UNKNOWN_HEIGHT_PAD_METERS = 5.5;
 
 export function classifyStructureMassing(
   input: StructureMassingInput,

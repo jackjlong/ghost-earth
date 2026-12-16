@@ -37,7 +37,7 @@ describe("classifyStructureMassing", () => {
     expect(result.geometryClass).toBe("illustrative");
   });
 
-  it("uses a low pad height when no height is known", () => {
+  it("uses a one-story schematic pad when no height is known", () => {
     const result = classifyStructureMassing({
       estimatedHeightMeters: null,
       heightDerivationNote: "Footprint traced from 1921 Sanborn Sheet 8; height not recorded.",
@@ -46,7 +46,7 @@ describe("classifyStructureMassing", () => {
     expect(result.heightClass).toBe("unknown");
     expect(result.geometryClass).toBe("documented");
     expect(result.hasKnownHeight).toBe(false);
-    expect(result.extrusionHeight).toBe(1.2);
+    expect(result.extrusionHeight).toBe(5.5);
   });
 
   it("treats contemporary survey fabric without a documented height note as illustrative", () => {

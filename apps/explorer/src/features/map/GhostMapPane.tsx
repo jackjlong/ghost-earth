@@ -77,11 +77,16 @@ const DEFAULT_CENTER: LonLat = [-96.805, 32.8];
 const DEFAULT_ZOOM = 12.4;
 
 /** Mode IV — city-scale pitched reconstruction (massing on archival / modern ground). */
-export const RECONSTRUCTION_PITCH = 60;
+export const RECONSTRUCTION_PITCH = 62;
 export const RECONSTRUCTION_BEARING = -32;
+/** Keep the camera pitched enough that extrusions read as volumes, not flat footprints. */
+export const RECONSTRUCTION_MIN_PITCH = 54;
 /** Floor zoom so massing reads as buildings, not sparse dots on a dark basemap. */
-export const RECONSTRUCTION_MIN_ZOOM = 15.4;
+export const RECONSTRUCTION_MIN_ZOOM = 14.8;
+/** Opening frame: downtown city scale with readable limestone volumes. */
+export const RECONSTRUCTION_FRAME_ZOOM = 15.2;
 export const RECONSTRUCTION_FRAME_CENTER: LonLat = [-96.8005, 32.7808];
+export const RECONSTRUCTION_MAX_PITCH = 72;
 
 const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
 
@@ -154,7 +159,17 @@ function effectiveRasterOpacity(mode: ExplorerMode, baseOpacity: number): number
 }
 
 function reconstructionCameraNeedsNudge(pitch: number): boolean {
-  return pitch < 52;
+  return pitch < RECONSTRUCTION_MIN_PITCH;
+}
+
+function applyReconstructionCameraLimits(map: maplibregl.Map): void {
+  map.setMinPitch(RECONSTRUCTION_MIN_PITCH);
+  map.setMaxPitch(RECONSTRUCTION_MAX_PITCH);
+}
+
+function clearReconstructionCameraLimits(map: maplibregl.Map): void {
+  map.setMinPitch(0);
+  map.setMaxPitch(65);
 }
 
 function statusAccentColor(status: string): string {
@@ -491,7 +506,7 @@ function installOverlayLayers(map: maplibregl.Map): void {
     id: "ge-structures-3d-labels",
     type: "symbol",
     source: "ge-structures-src",
-    minzoom: 15.4,
+    minzoom: 15.0,
     layout: {
       visibility: "none",
       "text-field": ["get", "name"],
@@ -500,12 +515,12 @@ function installOverlayLayers(map: maplibregl.Map): void {
         "interpolate",
         ["linear"],
         ["zoom"],
-        15.4,
-        10,
-        17,
-        12,
+        15.0,
+        11,
+        16.5,
+        13,
         18.5,
-        14,
+        15,
       ],
       "text-anchor": "center",
       "text-allow-overlap": false,
@@ -514,19 +529,19 @@ function installOverlayLayers(map: maplibregl.Map): void {
       "symbol-sort-key": ["-", ["to-number", ["get", "extrusionHeight"], 0]],
     },
     paint: {
-      "text-color": "#f4efe6",
-      "text-halo-color": "rgba(18, 20, 18, 0.88)",
-      "text-halo-width": 1.4,
+      "text-color": "#f7f2e8",
+      "text-halo-color": "rgba(14, 16, 14, 0.92)",
+      "text-halo-width": 1.6,
       "text-opacity": [
         "interpolate",
         ["linear"],
         ["zoom"],
-        15.4,
+        15.0,
         0,
-        15.9,
-        0.85,
+        15.5,
+        0.88,
         17,
-        0.95,
+        0.98,
       ],
     },
     filter: [
@@ -960,7 +975,7 @@ export function GhostMapPane({
       initialBearing ?? (reconBoot ? RECONSTRUCTION_BEARING : 0);
     const bootCenter = reconBoot ? RECONSTRUCTION_FRAME_CENTER : initialCenter;
     const bootZoom = reconBoot
-      ? Math.max(initialZoom, RECONSTRUCTION_MIN_ZOOM)
+      ? Math.max(initialZoom, RECONSTRUCTION_FRAME_ZOOM)
       : initialZoom;
 
     const bootStyle: string | StyleSpecification = includeOnlineTiles
@@ -974,7 +989,8 @@ export function GhostMapPane({
       zoom: bootZoom,
       minZoom: 10.2,
       maxZoom: 19.5,
-      maxPitch: 65,
+      maxPitch: reconBoot ? RECONSTRUCTION_MAX_PITCH : 65,
+      minPitch: reconBoot ? RECONSTRUCTION_MIN_PITCH : 0,
       pitch: bootPitch,
       bearing: bootBearing,
       attributionControl: false,
@@ -1365,6 +1381,10 @@ export function GhostMapPane({
     setLayerVisibility(map, "ge-infrastructure-poly", showInfrastructure && !isRecon);
     setLayerVisibility(map, "ge-infrastructure-line", showInfrastructure && !isRecon);
 
+    // Flat contemporary context competes with pitched massing — keep it off in 3D.
+    setLayerVisibility(map, "ge-contemporary-fill", !isRecon);
+    setLayerVisibility(map, "ge-contemporary-line", !isRecon);
+
     setLayerVisibility(map, "ge-structures-fill", show2DFootprints);
     setLayerVisibility(map, "ge-structures-vanished-hatch", show2DFootprints);
     setLayerVisibility(map, "ge-structures-altered-hatch", show2DFootprints);
@@ -1473,9 +1493,14 @@ export function GhostMapPane({
     if (map.getLayer("ge-city-buildings-extrusion")) {
       setLayerVisibility(map, "ge-city-buildings-extrusion", showCityFabric);
     }
-    // Avoid stacking OFM's flat building fill under our city extrusions.
+    // Never fall back to OFM's flat building fill in reconstruction (historical or present).
     if (map.getLayer("building")) {
-      setLayerVisibility(map, "building", !(isRecon && showCityFabric));
+      setLayerVisibility(map, "building", !isRecon);
+    }
+    if (isRecon) {
+      applyReconstructionCameraLimits(map);
+    } else {
+      clearReconstructionCameraLimits(map);
     }
     // Quiet OFM place/road labels in 3D so massing and ground stay readable.
     for (const layer of map.getStyle()?.layers ?? []) {
@@ -1576,6 +1601,7 @@ export function GhostMapPane({
     const duration = prefersReducedMotion() ? 0 : 700;
 
     if (mode === "reconstruction") {
+      applyReconstructionCameraLimits(map);
       const needsPitch = reconstructionCameraNeedsNudge(map.getPitch());
       const needsFrame =
         modeChanged ||
@@ -1584,15 +1610,22 @@ export function GhostMapPane({
       if (needsFrame) {
         // Frame downtown massing so the place reads continuous, not a high sparse overview.
         map.easeTo({
-          center: RECONSTRUCTION_FRAME_CENTER,
+          center: modeChanged || firstPaint ? RECONSTRUCTION_FRAME_CENTER : map.getCenter(),
           pitch: RECONSTRUCTION_PITCH,
-          bearing: RECONSTRUCTION_BEARING,
-          zoom: Math.max(map.getZoom(), RECONSTRUCTION_MIN_ZOOM),
+          bearing:
+            modeChanged || firstPaint || Math.abs(map.getBearing()) < 4
+              ? RECONSTRUCTION_BEARING
+              : map.getBearing(),
+          zoom: Math.max(
+            map.getZoom(),
+            modeChanged || firstPaint ? RECONSTRUCTION_FRAME_ZOOM : RECONSTRUCTION_MIN_ZOOM,
+          ),
           duration: firstPaint ? 0 : duration,
           essential: true,
         });
       }
     } else if (modeChanged && prevModeRef.current === "reconstruction") {
+      clearReconstructionCameraLimits(map);
       map.easeTo({ pitch: 0, bearing: 0, duration });
     }
 
@@ -1620,10 +1653,14 @@ export function GhostMapPane({
       cameraTarget.zoom ??
       Math.max(map.getZoom(), isRecon ? RECONSTRUCTION_MIN_ZOOM : 16.8);
 
+    if (isRecon) {
+      applyReconstructionCameraLimits(map);
+    }
+
     map.flyTo({
       center: [cameraTarget.lon, cameraTarget.lat],
       zoom: targetZoom,
-      pitch: targetPitch,
+      pitch: Math.max(targetPitch, isRecon ? RECONSTRUCTION_MIN_PITCH : 0),
       bearing: targetBearing,
       duration,
       essential: true,

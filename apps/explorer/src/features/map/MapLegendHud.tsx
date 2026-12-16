@@ -134,7 +134,7 @@ export function MapLegendHud({
                   style={{ fontSize: "0.66rem", color: "var(--accent-evidence)" }}
                   data-testid="reconstruction-legend-badge"
                 >
-                  City pitch · clearer on zoom
+                  Pitched volumes · clearer on zoom
                 </span>
               ) : null}
             </div>

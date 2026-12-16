@@ -31,10 +31,10 @@ export function ReconstructionBanner({
           </span>
         </div>
         <p className="ge-reconstruction-banner__copy">
-          Reconstructed massing on real ground — not colored legend blocks. One limestone material;
-          <strong> documented</strong> reads solid, <strong>estimated</strong> softer,{" "}
-          <strong>illustrative</strong> airier (OSM city fabric in present-day years only). Names
-          resolve as you zoom in. Historical years keep the archival map as the streetscape.
+          Pitched limestone massing on real ground. <strong>Documented</strong> solid,{" "}
+          <strong>estimated</strong> softer, <strong>illustrative</strong> airier. Present-day years
+          add OSM city fabric (illustrative only). Historical years extrude researched structures on
+          the archival streetscape — no invented buildings. Names resolve as you zoom in.
         </p>
       </div>
     </div>
