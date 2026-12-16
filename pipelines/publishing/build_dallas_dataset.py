@@ -267,7 +267,8 @@ def main() -> None:
                 f"{aerials['aerials']['dallas_1930_fairchild_north']['metrics_utm14_meters']['controlPointCount']} "
                 "OSM control points and "
                 f"{aerials['aerials']['dallas_1930_fairchild_north']['metrics_utm14_meters']['independentCheckpointCount']} "
-                "held-out checkpoints on Ross, San Jacinto, Flora, Bryan, Live Oak, McKinney, and Cedar Springs."
+                "held-out checkpoints. Four of the control crossings north of the downtown extract "
+                "(Fairmount & Thomas, McKinney & Hall, Hall & State, Ross & Routh) are OSM API 0.6 nodes."
             ),
             "retrievedAt": RECORD_TIME,
         },
@@ -733,9 +734,8 @@ def main() -> None:
         "geometry": e30n["coveragePolygon"],
         "areaM2": float(e30n["coverageAreaM2"]),
         "notes": (
-            "Affine-warped unrectified October 1930 Fairchild frame dmp051b covering the north-downtown "
-            "and Uptown fringe (Ross, McKinney, Cedar Springs, and the streets between Field and Live Oak). "
-            "Not a DEM orthophoto. Oak Lawn at the north edge of the frame is the same affine extended beyond the control cluster."
+            "Affine-warped unrectified October 1930 Fairchild frame dmp051b. Not a DEM orthophoto. "
+            "Control reaches McKinney & Hall; the frame edge north of that crossing is the same affine extended a short distance."
         ),
     })
 

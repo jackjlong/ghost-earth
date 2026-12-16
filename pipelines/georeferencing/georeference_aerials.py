@@ -17,7 +17,8 @@ Scientific integrity note:
   (NOT DEM-orthorectified orthophotos). Street-level ground control is audited
   per sheet in EPSG:32614. Elevated skyscraper rooftops exhibit radial
   perspective relief displacement (~5–15 m). The north 1930 frame is controlled
-  on the Ross–Cedar Springs band; north of that band the same affine is extended.
+  from the downtown overlap north to McKinney & Hall; past that the same affine
+  is extended a short distance to the frame edge.
 """
 
 from __future__ import annotations
@@ -74,21 +75,20 @@ GCPS_1930_FAIRCHILD: list[tuple[str, float, float, bool]] = [
     ("Commerce Street & South Pearl Expressway", 2050.0, 388.0, False),
 ]
 
-# Intersections north of data/raw/osm/dallas_intersections.json, read from the OSM API 0.6
-# map for bbox -96.815,32.788,-96.785,32.804 on 2026-12-16. Existing catalog keys win
-# when both files name the same crossing.
+# Intersections north of data/raw/osm/dallas_intersections.json. These four are
+# shared OSM API 0.6 way nodes, confirmed against the map on 2026-12-16.
+# Catalog keys win when both files name the same crossing.
+# Cedar Springs & Routh is omitted: the ways meet as a short jog at two nodes
+# about 9 m apart, not at one node.
 OSM_NORTH_SUPPLEMENT: dict[str, dict[str, float]] = {
-    "Cedar Springs Road & Routh Street": {"lon": -96.8053522, "lat": 32.7994757},
     "Fairmount Street & Thomas Avenue": {"lon": -96.8004391, "lat": 32.7938475},
     "McKinney Avenue & North Hall Street": {"lon": -96.7994071, "lat": 32.8042658},
     "North Hall Street & State Street": {"lon": -96.7946157, "lat": 32.8001316},
     "Ross Avenue & Routh Street": {"lon": -96.7948612, "lat": 32.7906001},
 }
 
-# Pixel reads on dmp051b_north_downtown_unlabeled.jpg (2800x2189).
-# Overlap with dmp052b: normalized cross-correlation of the south-frame patch
-# (NCC 0.80–0.98). North of that overlap: visual street-crossing centers.
-# Tuple: (OSM intersection key, pixel_x, pixel_y, is_independent_checkpoint)
+# Pavement-centerline reads on dmp051b_north_downtown_unlabeled.jpg (2800x2189).
+# Tuple: (intersection key, pixel_x, pixel_y, is_independent_checkpoint)
 GCPS_1930_FAIRCHILD_NORTH: list[tuple[str, float, float, bool]] = [
     ("Continental Avenue & North Houston Street", 474.5, 2161.4, False),
     ("North Houston Street & North Lamar Street", 484.3, 2078.0, False),
@@ -96,7 +96,6 @@ GCPS_1930_FAIRCHILD_NORTH: list[tuple[str, float, float, bool]] = [
     ("McKinney Avenue & North Griffin Street", 718.8, 2113.2, True),
     ("McKinney Avenue & North Field Street", 862.9, 1965.7, False),
     ("Cedar Springs Road & North Akard Street", 876.1, 1689.3, False),
-    ("Cedar Springs Road & Routh Street", 900.5, 736.6, True),
     ("McKinney Avenue & North Akard Street", 947.8, 1752.8, False),
     ("Freeman Street & Ross Avenue", 1188.6, 2092.9, False),
     ("North Akard Street & Ross Avenue", 1236.0, 2046.6, False),
@@ -398,7 +397,35 @@ def georeference_aerial(
 
 
 def load_intersections() -> dict[str, Any]:
-    return json.loads(OSM_INTERSECTIONS_PATH.read_text())
+    intersections = json.loads(OSM_INTERSECTIONS_PATH.read_text())
+    for key, value in OSM_NORTH_SUPPLEMENT.items():
+        intersections.setdefault(key, value)
+    return intersections
+
+
+NORTH_1930_NOTES = (
+    "October 1930 Fairchild Aerial Surveys photograph of north downtown Dallas "
+    "(SMU Central University Libraries dmp051b). Pavement centerlines were read on the unlabeled frame. "
+    "Ground coordinates are data/raw/osm/dallas_intersections.json, plus four OSM API 0.6 nodes "
+    "north of that extract (Fairmount & Thomas, McKinney & Hall, Hall & State, Ross & Routh), "
+    "confirmed against the OSM map on 2026-12-16. Cedar Springs & Routh was not used: those ways "
+    "meet as a short jog at two nodes about 9 m apart. "
+    "The frame edge north of McKinney & Hall is this same affine extended a short distance."
+)
+
+
+def georeference_fairchild_north(intersections: dict[str, Any]) -> dict[str, Any]:
+    return georeference_aerial(
+        sheet_id="dallas_1930_fairchild_north",
+        src_path=ROOT / "data" / "raw" / "smu_1930" / "dmp051b_north_downtown_unlabeled.jpg",
+        gcps=GCPS_1930_FAIRCHILD_NORTH,
+        crop_bbox_4326=(-96.8165, 32.7828, -96.7835, 32.8085),
+        intersections=intersections,
+        mask_top_px=0,
+        mask_border_px=12,
+        max_width=2048,
+        notes=NORTH_1930_NOTES,
+    )
 
 
 def main() -> None:
