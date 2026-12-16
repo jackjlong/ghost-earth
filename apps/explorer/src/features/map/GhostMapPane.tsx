@@ -9,7 +9,7 @@ import {
   DALLAS_STREET_CORRIDORS,
   OPENFREEMAP_DARK_STYLE_URL,
 } from "./basemapStyle";
-import type { StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 import { registerArchivalHatchPatterns } from "./hatchPatterns";
 import {
   buildContemporaryContextGeoJSON,
@@ -94,7 +94,7 @@ const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
  * MapLibre rejects data-driven stops on fill-extrusion-opacity (layer is dropped).
  * Honesty levels therefore use separate layers with zoom-only constant opacities.
  */
-const STRUCTURE_EXTRUSION_LAYERS = [
+export const STRUCTURE_EXTRUSION_LAYERS = [
   {
     id: "ge-structures-extrusion-documented",
     heightClass: "documented",
@@ -120,6 +120,33 @@ const STRUCTURE_EXTRUSION_LAYERS = [
     opacity: [0.38, 0.52, 0.66] as const,
   },
 ] as const;
+
+/** Zoom-only opacity stops — never nest data-driven `match`/`get` (MapLibre drops the layer). */
+export function buildStructureExtrusionOpacity(
+  opacity: readonly [number, number, number],
+): ExpressionSpecification {
+  return [
+    "interpolate",
+    ["linear"],
+    ["zoom"],
+    13.2,
+    opacity[0],
+    15.2,
+    opacity[1],
+    17.5,
+    opacity[2],
+  ];
+}
+
+export function isZoomOnlyOpacityExpression(expr: unknown): boolean {
+  if (!Array.isArray(expr) || expr[0] !== "interpolate") return false;
+  // stops: ["interpolate", ["linear"], ["zoom"], z0, o0, z1, o1, ...]
+  for (let i = 3; i < expr.length; i += 2) {
+    const stopValue = expr[i + 1];
+    if (typeof stopValue !== "number" || !Number.isFinite(stopValue)) return false;
+  }
+  return expr.length >= 5;
+}
 
 /** First researched extrusion id — used as the beforeId anchor for city fabric. */
 const STRUCTURE_EXTRUSION_ANCHOR_ID = STRUCTURE_EXTRUSION_LAYERS[0].id;
@@ -485,17 +512,7 @@ function installOverlayLayers(map: maplibregl.Map): void {
         ],
         "fill-extrusion-height": ["get", "extrusionHeight"],
         "fill-extrusion-base": 0,
-        "fill-extrusion-opacity": [
-          "interpolate",
-          ["linear"],
-          ["zoom"],
-          13.2,
-          layer.opacity[0],
-          15.2,
-          layer.opacity[1],
-          17.5,
-          layer.opacity[2],
-        ],
+        "fill-extrusion-opacity": buildStructureExtrusionOpacity(layer.opacity),
         "fill-extrusion-vertical-gradient": true,
       },
     });
