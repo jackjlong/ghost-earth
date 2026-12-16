@@ -27,6 +27,8 @@ import {
   resolveBaselineYear,
   resolveReconstructionVisibility,
 } from "./reconstructionVisibility";
+import { buildMapCalloutModel } from "./mapCallout";
+import "./mapCallout.css";
 
 export interface HoverTooltipData {
   x: number;
@@ -901,6 +903,7 @@ export function GhostMapPane({
   // null until first mode effect runs — deep-link into reconstruction must still frame downtown.
   const prevModeRef = useRef<ExplorerMode | null>(null);
   const lastAppliedCameraNonceRef = useRef<number>(0);
+  const calloutMarkerRef = useRef<maplibregl.Marker | null>(null);
 
   // Refs for fresh callbacks inside MapLibre DOM event handlers
   const interactionRef = useRef({
@@ -1327,6 +1330,8 @@ export function GhostMapPane({
 
     return () => {
       for (const m of streetMarkers) m.remove();
+      calloutMarkerRef.current?.remove();
+      calloutMarkerRef.current = null;
       onMapDestroy?.();
       map.remove();
       mapRef.current = null;
@@ -1709,6 +1714,54 @@ export function GhostMapPane({
       essential: true,
     });
   }, [cameraTarget, mode, styleReadyVersion]);
+
+  // Area 2 — selected-structure callout (name · year). No distance figure.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (calloutMarkerRef.current) {
+      calloutMarkerRef.current.remove();
+      calloutMarkerRef.current = null;
+    }
+    if (!map || styleReadyVersion === 0 || !dataset) return;
+
+    const structure =
+      dataset.structures.find((s) => s.id === selectedStructureId) ?? null;
+    const model = buildMapCalloutModel(structure, year);
+    if (!model) return;
+
+    const el = document.createElement("div");
+    el.className = "ge-map-callout";
+    el.setAttribute("data-testid", "map-structure-callout");
+    el.setAttribute("role", "status");
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "ge-map-callout__name";
+    nameEl.textContent = model.name;
+
+    const sepEl = document.createElement("span");
+    sepEl.className = "ge-map-callout__sep";
+    sepEl.setAttribute("aria-hidden", "true");
+    sepEl.textContent = "·";
+
+    const yearEl = document.createElement("span");
+    yearEl.className = "ge-map-callout__year";
+    yearEl.textContent = String(model.year);
+
+    el.append(nameEl, sepEl, yearEl);
+
+    calloutMarkerRef.current = new maplibregl.Marker({
+      element: el,
+      anchor: "bottom",
+      offset: [0, -8],
+    })
+      .setLngLat([model.lon, model.lat])
+      .addTo(map);
+
+    return () => {
+      calloutMarkerRef.current?.remove();
+      calloutMarkerRef.current = null;
+    };
+  }, [dataset, selectedStructureId, year, styleReadyVersion]);
 
   return (
     <div

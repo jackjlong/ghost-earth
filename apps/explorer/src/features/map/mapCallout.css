@@ -1,0 +1,36 @@
+/* Selected-structure map callout — name · year, no distance. */
+.ge-map-callout {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  max-width: min(14rem, 42vw);
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(232, 220, 196, 0.35);
+  border-radius: 2px;
+  background: rgba(14, 16, 20, 0.92);
+  color: #f2ebe0;
+  font-family: "IBM Plex Sans", "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.ge-map-callout__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.ge-map-callout__sep {
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.ge-map-callout__year {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
