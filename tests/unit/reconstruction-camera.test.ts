@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   RECONSTRUCTION_FRAME_ZOOM,
+  RECONSTRUCTION_LABEL_MIN_ZOOM,
   RECONSTRUCTION_MAX_PITCH,
   RECONSTRUCTION_MIN_PITCH,
   RECONSTRUCTION_MIN_ZOOM,
@@ -23,5 +24,10 @@ describe("reconstruction camera constants", () => {
   it("exports a single pitch floor used by both canvas boot and pane limits", () => {
     expect(RECONSTRUCTION_MIN_PITCH).toBeGreaterThanOrEqual(50);
     expect(RECONSTRUCTION_PITCH).toBeGreaterThanOrEqual(RECONSTRUCTION_MIN_PITCH);
+  });
+
+  it("fades researched name labels in at zoom near the reconstruction frame", () => {
+    expect(RECONSTRUCTION_LABEL_MIN_ZOOM).toBeGreaterThanOrEqual(15);
+    expect(RECONSTRUCTION_LABEL_MIN_ZOOM).toBeLessThan(RECONSTRUCTION_FRAME_ZOOM + 1);
   });
 });

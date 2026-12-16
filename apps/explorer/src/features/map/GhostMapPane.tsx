@@ -88,6 +88,8 @@ export const RECONSTRUCTION_MIN_ZOOM = 14.8;
 export const RECONSTRUCTION_FRAME_ZOOM = 15.2;
 export const RECONSTRUCTION_FRAME_CENTER: LonLat = [-96.8005, 32.7808];
 export const RECONSTRUCTION_MAX_PITCH = 72;
+/** Researched structure names fade in on zoom — not labels alone without extrusions. */
+export const RECONSTRUCTION_LABEL_MIN_ZOOM = 15.0;
 
 const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
 
@@ -541,7 +543,7 @@ function installOverlayLayers(map: maplibregl.Map): void {
     id: "ge-structures-3d-labels",
     type: "symbol",
     source: "ge-structures-src",
-    minzoom: 15.0,
+    minzoom: RECONSTRUCTION_LABEL_MIN_ZOOM,
     layout: {
       visibility: "none",
       "text-field": ["get", "name"],
@@ -550,7 +552,7 @@ function installOverlayLayers(map: maplibregl.Map): void {
         "interpolate",
         ["linear"],
         ["zoom"],
-        15.0,
+        RECONSTRUCTION_LABEL_MIN_ZOOM,
         11,
         16.5,
         13,
@@ -571,7 +573,7 @@ function installOverlayLayers(map: maplibregl.Map): void {
         "interpolate",
         ["linear"],
         ["zoom"],
-        15.0,
+        RECONSTRUCTION_LABEL_MIN_ZOOM,
         0,
         15.5,
         0.88,
