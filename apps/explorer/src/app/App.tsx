@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import { InstrumentButton } from "../design-system/primitives";
+import { PlaceInspector } from "../features/investigation/PlaceInspector";
 import { RightPanelHost } from "../features/investigation/RightPanelHost";
 import { GhostMapCanvas } from "../features/map/GhostMapCanvas";
 import { LayerNavigator } from "../features/map/LayerNavigator";
@@ -30,7 +31,7 @@ export function App() {
 
   return (
     <div
-      className={`ge-shell ${activeRightPanel !== null ? "has-right-drawer" : ""}`.trim()}
+      className={`ge-shell has-place-inspector ${activeRightPanel !== null ? "has-right-drawer" : ""}`.trim()}
       data-testid="ghost-earth-app"
     >
       {/* Full-Bleed MapLibre GL JS Spatial Canvas (Single or Time Split) */}
@@ -44,6 +45,9 @@ export function App() {
 
       {/* Bottom Temporal Navigation Engine */}
       <TimelineDock />
+
+      {/* Always-on console place inspector (area 1) */}
+      <PlaceInspector />
 
       {/* Right-Side Investigative Drawer, Evidence Lens Modal & Photo Lightbox */}
       <RightPanelHost />

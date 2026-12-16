@@ -924,9 +924,19 @@ a:hover {
   transition: right 180ms ease;
 }
 
+.ge-shell.has-place-inspector .maplibregl-ctrl-top-right,
+.ge-shell.has-place-inspector .maplibregl-ctrl-bottom-right {
+  right: calc(340px + 28px) !important;
+}
+
 .ge-shell.has-right-drawer .maplibregl-ctrl-top-right,
 .ge-shell.has-right-drawer .maplibregl-ctrl-bottom-right {
   right: calc(var(--right-drawer-width) + 24px) !important;
+}
+
+.ge-shell.has-place-inspector.has-right-drawer .maplibregl-ctrl-top-right,
+.ge-shell.has-place-inspector.has-right-drawer .maplibregl-ctrl-bottom-right {
+  right: calc(var(--right-drawer-width) + 340px + 36px) !important;
 }
 
 .maplibregl-ctrl-attrib {
