@@ -10,11 +10,9 @@ import {
   Layers,
   Map as MapIcon,
   MessageSquareQuote,
-  MoreHorizontal,
   Search,
   Sparkles,
 } from "lucide-react";
-import { useState } from "react";
 import { InstrumentButton } from "../../design-system/primitives";
 import { useExplorerStore, type ExplorerMode, type RightPanelTab } from "../../state/explorerStore";
 
@@ -75,10 +73,8 @@ export function TopCommandBar() {
   const toggleXRayMode = useExplorerStore((s) => s.toggleXRayMode);
   const layerNavOpen = useExplorerStore((s) => s.layerNavOpen);
   const toggleLayerNav = useExplorerStore((s) => s.toggleLayerNav);
-  const [researchOpen, setResearchOpen] = useState(false);
 
   const togglePanel = (panel: RightPanelTab) => {
-    setResearchOpen(false);
     if (activeRightPanel === panel) {
       closeRightPanel();
     } else {
@@ -161,35 +157,46 @@ export function TopCommandBar() {
           <span className="ge-btn-label-hide-sm">Story</span>
         </InstrumentButton>
 
-        <div className="ge-research-menu">
-          <InstrumentButton
-            variant="icon"
-            active={researchOpen || ["ask", "xray", "morphology", "lineage"].includes(activeRightPanel ?? "")}
-            onClick={() => setResearchOpen((o) => !o)}
-            aria-expanded={researchOpen}
-            aria-haspopup="menu"
-            data-testid="action-research-menu"
-            title="Research tools"
-          >
-            <MoreHorizontal size={14} />
-          </InstrumentButton>
-          {researchOpen ? (
-            <div className="ge-research-popover" role="menu">
-              <button type="button" role="menuitem" data-testid="action-xray" onClick={() => { toggleXRayMode(); setResearchOpen(false); }}>
-                <Crosshair size={13} /> Spatial X-Ray
-              </button>
-              <button type="button" role="menuitem" data-testid="action-ask" onClick={() => togglePanel("ask")}>
-                <MessageSquareQuote size={13} /> Ask the Past
-              </button>
-              <button type="button" role="menuitem" data-testid="action-morphology" onClick={() => togglePanel("morphology")}>
-                <BarChart3 size={13} /> Morphology
-              </button>
-              <button type="button" role="menuitem" data-testid="action-lineage" onClick={() => togglePanel("lineage")}>
-                <GitBranch size={13} /> Lineage
-              </button>
-            </div>
-          ) : null}
-        </div>
+        <InstrumentButton
+          active={xrayModeActive}
+          onClick={toggleXRayMode}
+          aria-pressed={xrayModeActive}
+          data-testid="action-xray"
+          title="Spatial X-Ray — excavate chronological layers at a coordinate"
+        >
+          <Crosshair size={14} aria-hidden="true" />
+          <span className="ge-btn-label-hide-sm">X-Ray</span>
+        </InstrumentButton>
+
+        <InstrumentButton
+          active={activeRightPanel === "ask"}
+          onClick={() => togglePanel("ask")}
+          data-testid="action-ask"
+          title="Ask the Past — source-grounded archival questions"
+        >
+          <MessageSquareQuote size={14} aria-hidden="true" />
+          <span className="ge-btn-label-hide-sm">Ask</span>
+        </InstrumentButton>
+
+        <InstrumentButton
+          variant="icon"
+          active={activeRightPanel === "morphology"}
+          onClick={() => togglePanel("morphology")}
+          data-testid="action-morphology"
+          title="Urban morphology metrics"
+        >
+          <BarChart3 size={14} />
+        </InstrumentButton>
+
+        <InstrumentButton
+          variant="icon"
+          active={activeRightPanel === "lineage"}
+          onClick={() => togglePanel("lineage")}
+          data-testid="action-lineage"
+          title="Spatial lineage graph"
+        >
+          <GitBranch size={14} />
+        </InstrumentButton>
       </div>
     </header>
   );
