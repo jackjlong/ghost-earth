@@ -5,13 +5,13 @@ import {
   Columns2,
   Compass,
   Crosshair,
-  Ghost,
   GitBranch,
   GitCompareArrows,
   Layers,
   Map as MapIcon,
   MessageSquareQuote,
   Search,
+  Sparkles,
 } from "lucide-react";
 import { InstrumentButton } from "../../design-system/primitives";
 import { useExplorerStore, type ExplorerMode, type RightPanelTab } from "../../state/explorerStore";
@@ -21,14 +21,46 @@ interface ModeSpec {
   label: string;
   shortLabel: string;
   icon: typeof MapIcon;
+  title: string;
 }
 
+/** Primary experience verbs — Explore / Compare / Discover / 3D / Change. */
 const MODES: ModeSpec[] = [
-  { id: "archive", label: "Archive", shortLabel: "Archive", icon: MapIcon },
-  { id: "split", label: "Time Split", shortLabel: "Split", icon: Columns2 },
-  { id: "ghost", label: "Ghost Structures", shortLabel: "Ghosts", icon: Ghost },
-  { id: "reconstruction", label: "Reconstruction", shortLabel: "3D", icon: Box },
-  { id: "change", label: "Urban Change", shortLabel: "Change", icon: GitCompareArrows },
+  {
+    id: "archive",
+    label: "Explore",
+    shortLabel: "Explore",
+    icon: MapIcon,
+    title: "Explore — travel the historical landscape for the selected year",
+  },
+  {
+    id: "split",
+    label: "Compare",
+    shortLabel: "Compare",
+    icon: Columns2,
+    title: "Compare — swipe two periods at the same place",
+  },
+  {
+    id: "ghost",
+    label: "Discover",
+    shortLabel: "Discover",
+    icon: Sparkles,
+    title: "Discover — vanished footprints, photographs, and stories",
+  },
+  {
+    id: "reconstruction",
+    label: "3D",
+    shortLabel: "3D",
+    icon: Box,
+    title: "3D — pitched massing with documented vs estimated geometry labeled",
+  },
+  {
+    id: "change",
+    label: "Change",
+    shortLabel: "Change",
+    icon: GitCompareArrows,
+    title: "Change — coverage-aware urban transformation between periods",
+  },
 ];
 
 export function TopCommandBar() {
@@ -52,7 +84,6 @@ export function TopCommandBar() {
 
   return (
     <header className="ge-topbar" role="banner">
-      {/* Left: Brand mark + Layer drawer button */}
       <div className="ge-brand">
         <InstrumentButton
           variant="icon"
@@ -76,11 +107,10 @@ export function TopCommandBar() {
         </div>
       </div>
 
-      {/* Center: 5 Spatial Viewing Mode Tabs */}
       <nav
         className="ge-mode-tabs"
         role="tablist"
-        aria-label="Spatial viewing modes"
+        aria-label="Exploration modes"
         data-testid="mode-switcher"
       >
         {MODES.map((m) => {
@@ -94,11 +124,7 @@ export function TopCommandBar() {
               aria-selected={isSelected}
               data-testid={`mode-tab-${m.id}`}
               className={`ge-mode-tab ${isSelected ? "is-active" : ""} ${m.id === "reconstruction" ? "ge-mode-tab--recon" : ""}`.trim()}
-              title={
-                m.id === "reconstruction"
-                  ? "Reconstruction — pitched schematic 3D massing from documented footprints and story counts"
-                  : m.label
-              }
+              title={m.title}
               onClick={() => setMode(m.id)}
             >
               <Icon size={13} aria-hidden="true" />
@@ -109,14 +135,34 @@ export function TopCommandBar() {
         })}
       </nav>
 
-      {/* Right: Investigative Instrument Triggers */}
-      <div className="ge-topbar-actions" role="toolbar" aria-label="Investigation instruments">
+      <div className="ge-topbar-actions" role="toolbar" aria-label="Discovery and research">
+        <InstrumentButton
+          active={activeRightPanel === "browse"}
+          onClick={() => togglePanel("browse")}
+          data-testid="action-browse"
+          title="Find a place or historical address"
+        >
+          <Search size={14} aria-hidden="true" />
+          <span className="ge-btn-label-hide-sm">Find</span>
+        </InstrumentButton>
+
+        <InstrumentButton
+          active={activeRightPanel === "dossier"}
+          onClick={() => togglePanel("dossier")}
+          data-testid="action-dossier"
+          aria-label="Open place story"
+          title="Place story and evidence"
+        >
+          <BookOpen size={14} aria-hidden="true" />
+          <span className="ge-btn-label-hide-sm">Story</span>
+        </InstrumentButton>
+
         <InstrumentButton
           active={xrayModeActive}
           onClick={toggleXRayMode}
           aria-pressed={xrayModeActive}
           data-testid="action-xray"
-          title="Spatial X-Ray — excavate chronological layers at any coordinate"
+          title="Spatial X-Ray — excavate chronological layers at a coordinate"
         >
           <Crosshair size={14} aria-hidden="true" />
           <span className="ge-btn-label-hide-sm">X-Ray</span>
@@ -126,51 +172,30 @@ export function TopCommandBar() {
           active={activeRightPanel === "ask"}
           onClick={() => togglePanel("ask")}
           data-testid="action-ask"
-          title="Ask the Past — source-grounded archival research assistant"
+          title="Ask the Past — source-grounded archival questions"
         >
           <MessageSquareQuote size={14} aria-hidden="true" />
-          <span className="ge-btn-label-hide-sm">Ask the Past</span>
-        </InstrumentButton>
-
-        <InstrumentButton
-          active={activeRightPanel === "browse"}
-          onClick={() => togglePanel("browse")}
-          data-testid="action-browse"
-          title="Browse Places & Historical Address Resolver"
-        >
-          <Search size={14} aria-hidden="true" />
-          <span className="ge-btn-label-hide-sm">Browse Places</span>
-        </InstrumentButton>
-
-        <InstrumentButton
-          active={activeRightPanel === "morphology"}
-          onClick={() => togglePanel("morphology")}
-          data-testid="action-morphology"
-          title="Temporal Urban Morphology metrics & disclosures"
-        >
-          <BarChart3 size={14} aria-hidden="true" />
-          <span className="ge-btn-label-hide-sm">Morphology</span>
-        </InstrumentButton>
-
-        <InstrumentButton
-          active={activeRightPanel === "lineage"}
-          onClick={() => togglePanel("lineage")}
-          data-testid="action-lineage"
-          title="Spatial Lineage Graph — replacement and occupancy relations"
-        >
-          <GitBranch size={14} aria-hidden="true" />
-          <span className="ge-btn-label-hide-sm">Lineage</span>
+          <span className="ge-btn-label-hide-sm">Ask</span>
         </InstrumentButton>
 
         <InstrumentButton
           variant="icon"
-          active={activeRightPanel === "dossier"}
-          onClick={() => togglePanel("dossier")}
-          data-testid="action-dossier"
-          aria-label="Open Place Dossier"
-          title="Place Investigation Dossier"
+          active={activeRightPanel === "morphology"}
+          onClick={() => togglePanel("morphology")}
+          data-testid="action-morphology"
+          title="Urban morphology metrics"
         >
-          <BookOpen size={14} aria-hidden="true" />
+          <BarChart3 size={14} />
+        </InstrumentButton>
+
+        <InstrumentButton
+          variant="icon"
+          active={activeRightPanel === "lineage"}
+          onClick={() => togglePanel("lineage")}
+          data-testid="action-lineage"
+          title="Spatial lineage graph"
+        >
+          <GitBranch size={14} />
         </InstrumentButton>
       </div>
     </header>

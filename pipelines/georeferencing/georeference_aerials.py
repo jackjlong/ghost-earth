@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Georeference unrectified historical SMU aerial photographs of Downtown Dallas:
 1. October 1930 Fairchild Aerial Survey (`data/raw/smu_1930/dmp052b_downtown_unlabeled.jpg`)
-2. 1945 USAAF / USDA Aerial Survey (`data/raw/smu_1945/agr_002_downtown_1945_unlabeled.jpg`)
+2. October 1930 Fairchild north-downtown frame (`data/raw/smu_1930/dmp051b_north_downtown_unlabeled.jpg`)
+3. 1945 USAAF / USDA Aerial Survey (`data/raw/smu_1945/agr_002_downtown_1945_unlabeled.jpg`)
 
 Fits an affine transformation in EPSG:3857 (audited in EPSG:32614 UTM Zone 14N
 meters!) against verified OpenStreetMap downtown street intersections, computes
@@ -12,10 +13,12 @@ Dallas study area, and writes full GCP + residual audit records to
 `data/control-points/`.
 
 Scientific integrity note:
-- Both historical photographs are unrectified single-frame aerial photographs
-  (NOT DEM-orthorectified orthophotos). While street-level ground control
-  points align within ~5–8 m RMS across the downtown core, elevated skyscraper
-  rooftops exhibit radial perspective relief displacement (~5–15 m).
+- These historical photographs are unrectified single-frame aerial photographs
+  (NOT DEM-orthorectified orthophotos). Street-level ground control is audited
+  per sheet in EPSG:32614. Elevated skyscraper rooftops exhibit radial
+  perspective relief displacement (~5–15 m). The north 1930 frame is controlled
+  from the downtown overlap north to McKinney & Hall; past that the same affine
+  is extended a short distance to the frame edge.
 """
 
 from __future__ import annotations
@@ -71,6 +74,45 @@ GCPS_1930_FAIRCHILD: list[tuple[str, float, float, bool]] = [
     ("Elm Street & North Pearl Expressway", 2032.0, 236.0, False),
     ("Commerce Street & South Pearl Expressway", 2050.0, 388.0, False),
 ]
+
+# Intersections north of data/raw/osm/dallas_intersections.json. These four are
+# shared OSM API 0.6 way nodes, confirmed against the map on 2026-12-16.
+# Catalog keys win when both files name the same crossing.
+# Cedar Springs & Routh is omitted: the ways meet as a short jog at two nodes
+# about 9 m apart, not at one node.
+OSM_NORTH_SUPPLEMENT: dict[str, dict[str, float]] = {
+    "Fairmount Street & Thomas Avenue": {"lon": -96.8004391, "lat": 32.7938475},
+    "McKinney Avenue & North Hall Street": {"lon": -96.7994071, "lat": 32.8042658},
+    "North Hall Street & State Street": {"lon": -96.7946157, "lat": 32.8001316},
+    "Ross Avenue & Routh Street": {"lon": -96.7948612, "lat": 32.7906001},
+}
+
+# Pavement-centerline reads on dmp051b_north_downtown_unlabeled.jpg (2800x2189).
+# Tuple: (intersection key, pixel_x, pixel_y, is_independent_checkpoint)
+GCPS_1930_FAIRCHILD_NORTH: list[tuple[str, float, float, bool]] = [
+    ("Continental Avenue & North Houston Street", 474.5, 2161.4, False),
+    ("North Houston Street & North Lamar Street", 484.3, 2078.0, False),
+    ("Broom Street & North Lamar Street", 554.9, 2137.9, False),
+    ("McKinney Avenue & North Griffin Street", 718.8, 2113.2, True),
+    ("McKinney Avenue & North Field Street", 862.9, 1965.7, False),
+    ("Cedar Springs Road & North Akard Street", 876.1, 1689.3, False),
+    ("McKinney Avenue & North Akard Street", 947.8, 1752.8, False),
+    ("Freeman Street & Ross Avenue", 1188.6, 2092.9, False),
+    ("North Akard Street & Ross Avenue", 1236.0, 2046.6, False),
+    ("North Akard Street & San Jacinto Street", 1258.1, 2125.3, False),
+    ("North Ervay Street & San Jacinto Street", 1292.7, 2094.8, True),
+    ("Fairmount Street & Thomas Avenue", 1337.3, 1264.1, False),
+    ("Flora Street & North Pearl Street", 1467.8, 1727.3, False),
+    ("McKinney Avenue & North Hall Street", 1492.5, 284.8, False),
+    ("Federal Street & North Saint Paul Street", 1499.9, 2152.1, False),
+    ("Federal Street & North Harwood Street", 1608.5, 2083.1, False),
+    ("Bryan Street & North Harwood Street", 1652.6, 2119.8, False),
+    ("Bryan Street & North Pearl Street", 1803.5, 1999.3, False),
+    ("Live Oak Street & North Olive Street", 1847.9, 2155.3, False),
+    ("Ross Avenue & Routh Street", 1850.3, 1564.2, False),
+    ("North Hall Street & State Street", 1925.9, 662.2, True),
+]
+
 
 # Verified pixel coordinates on agr_002_downtown_1945_unlabeled.jpg (2799x2660)
 # Excludes Young & Akard (which shifted ~14m during 1970s City Hall Plaza reconstruction).
@@ -354,8 +396,40 @@ def georeference_aerial(
     return audit_payload
 
 
-def main() -> None:
+def load_intersections() -> dict[str, Any]:
     intersections = json.loads(OSM_INTERSECTIONS_PATH.read_text())
+    for key, value in OSM_NORTH_SUPPLEMENT.items():
+        intersections.setdefault(key, value)
+    return intersections
+
+
+NORTH_1930_NOTES = (
+    "October 1930 Fairchild Aerial Surveys photograph of north downtown Dallas "
+    "(SMU Central University Libraries dmp051b). Pavement centerlines were read on the unlabeled frame. "
+    "Ground coordinates are data/raw/osm/dallas_intersections.json, plus four OSM API 0.6 nodes "
+    "north of that extract (Fairmount & Thomas, McKinney & Hall, Hall & State, Ross & Routh), "
+    "confirmed against the OSM map on 2026-12-16. Cedar Springs & Routh was not used: those ways "
+    "meet as a short jog at two nodes about 9 m apart. "
+    "The frame edge north of McKinney & Hall is this same affine extended a short distance."
+)
+
+
+def georeference_fairchild_north(intersections: dict[str, Any]) -> dict[str, Any]:
+    return georeference_aerial(
+        sheet_id="dallas_1930_fairchild_north",
+        src_path=ROOT / "data" / "raw" / "smu_1930" / "dmp051b_north_downtown_unlabeled.jpg",
+        gcps=GCPS_1930_FAIRCHILD_NORTH,
+        crop_bbox_4326=(-96.8165, 32.7828, -96.7835, 32.8085),
+        intersections=intersections,
+        mask_top_px=0,
+        mask_border_px=12,
+        max_width=2048,
+        notes=NORTH_1930_NOTES,
+    )
+
+
+def main() -> None:
+    intersections = load_intersections()
 
     print("Georeferencing SMU 1930 Fairchild Aerial -> dallas_1930_fairchild.webp...", flush=True)
     res_1930 = georeference_aerial(
@@ -374,6 +448,17 @@ def main() -> None:
         f"  [OK] dallas_1930_fairchild {res_1930['width_px']}x{res_1930['height_px']} "
         f"({res_1930['bytes']/1024:.1f} KB) RMS={m30['combinedRmsMeters']}m "
         f"(chk={m30['independentCheckpointRmsMeters']}m, LOO={m30['leaveOneOutRmsMeters']}m)",
+        flush=True,
+    )
+
+    print("Georeferencing SMU 1930 Fairchild north frame -> dallas_1930_fairchild_north.webp...", flush=True)
+    res_1930n = georeference_fairchild_north(intersections)
+    m30n = res_1930n["metrics_utm14_meters"]
+    print(
+        f"  [OK] dallas_1930_fairchild_north {res_1930n['width_px']}x{res_1930n['height_px']} "
+        f"({res_1930n['bytes']/1024:.1f} KB) RMS={m30n['combinedRmsMeters']}m "
+        f"(chk={m30n['independentCheckpointRmsMeters']}m, LOO={m30n['leaveOneOutRmsMeters']}m) "
+        f"bounds={res_1930n['bounds']}",
         flush=True,
     )
 
@@ -404,6 +489,7 @@ def main() -> None:
                 "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "aerials": {
                     "dallas_1930_fairchild": res_1930,
+                    "dallas_1930_fairchild_north": res_1930n,
                     "dallas_1945_usda": res_1945,
                 },
             },
@@ -413,5 +499,32 @@ def main() -> None:
     print(f"\nAerials manifest saved -> {out_manifest}")
 
 
+def run_north_only() -> None:
+    """Georeference the north frame and add its manifest key without rewriting the other aerials."""
+    intersections = load_intersections()
+    print("Georeferencing SMU 1930 Fairchild north frame -> dallas_1930_fairchild_north.webp...", flush=True)
+    res = georeference_fairchild_north(intersections)
+    metrics = res["metrics_utm14_meters"]
+    print(
+        f"  [OK] dallas_1930_fairchild_north {res['width_px']}x{res['height_px']} "
+        f"({res['bytes']/1024:.1f} KB) RMS={metrics['combinedRmsMeters']}m "
+        f"(chk={metrics['independentCheckpointRmsMeters']}m, LOO={metrics['leaveOneOutRmsMeters']}m) "
+        f"bounds={res['bounds']}",
+        flush=True,
+    )
+    manifest_path = OUT_GCP / "processed_aerials_manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest.setdefault("aerials", {})
+    manifest["aerials"]["dallas_1930_fairchild_north"] = res
+    manifest["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"Added dallas_1930_fairchild_north to {manifest_path}")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if len(sys.argv) > 1 and sys.argv[1] == "north":
+        run_north_only()
+    else:
+        main()

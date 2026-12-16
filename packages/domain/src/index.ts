@@ -341,6 +341,8 @@ export interface CityModule {
   crs: string;
   centroid: LonLat;
   bbox: BBox;
+  /** Tighter downtown research core when city.bbox is a wider exploration extent. */
+  downtownStudyBbox?: BBox;
   studyAreaDescription: string;
   defaultYear: number;
   historicalCorridors?: string[];

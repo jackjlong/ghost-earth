@@ -50,7 +50,11 @@ T_4326_TO_UTM14 = Transformer.from_crs("EPSG:4326", "EPSG:32614", always_xy=True
 T_3857_TO_UTM14 = Transformer.from_crs("EPSG:3857", "EPSG:32614", always_xy=True)
 
 MAX_DIM = 2048
-USGS_STUDY_BBOX_4326 = (-96.814, 32.773, -96.788, 32.789)
+# V2: publish a city-scale crop of the 1958 Dallas 7.5' quad (within native geotiff
+# WGS84 ~-96.883..-96.733, 32.735..32.882). Downtown-only crop was insufficient for
+# regional exploration; this extent covers central Dallas and adjacent neighborhoods.
+USGS_STUDY_BBOX_4326 = (-96.86, 32.745, -96.75, 32.855)
+USGS_MAX_WIDTH = 3600
 
 # Verified pixel GCPs on the trimmed 1707x2048 preview of sanborn_1921_s07
 # (converted dynamically to native GeoTIFF pixel coordinates inside regeoref_1921_s07).
@@ -632,8 +636,11 @@ def process_usgs_1958(intersections: dict[str, dict[str, Any]]) -> dict[str, Any
 
     span_x = right - left
     span_y = top - bottom
-    out_w = 1800
+    out_w = USGS_MAX_WIDTH
     out_h = max(1, int(round(out_w * span_y / span_x)))
+    if out_h > USGS_MAX_WIDTH:
+        out_h = USGS_MAX_WIDTH
+        out_w = max(1, int(round(out_h * span_x / span_y)))
     dst_transform = from_bounds(left, bottom, right, top, out_w, out_h)
 
     with rasterio.open(tif_path) as src:
@@ -655,7 +662,7 @@ def process_usgs_1958(intersections: dict[str, dict[str, Any]]) -> dict[str, Any
 
     sheet_id = "dallas_1958_usgs_24k"
     out_path = OUT_MAPS / f"{sheet_id}.webp"
-    Image.fromarray(rgba, mode="RGBA").save(out_path, format="WEBP", quality=88, method=4)
+    Image.fromarray(rgba, mode="RGBA").save(out_path, format="WEBP", quality=75, method=4)
 
     bbox, corners = bounds_3857_to_corners_and_bbox(left, bottom, right, top)
     cov_poly = {
@@ -693,11 +700,13 @@ def process_usgs_1958(intersections: dict[str, dict[str, Any]]) -> dict[str, Any
             "maxResidualMeters": None,
             "estimatedUncertaintyMeters": 12.2,
             "notes": (
-                "Reprojected from native USGS NAD27 Polyconic GeoTIFF to EPSG:3857 and cropped to the "
-                "Downtown Dallas study area. Collar states '1958, Photorevised 1981' (1952–1958 topographic base "
+                "Reprojected from native USGS NAD27 Polyconic GeoTIFF to EPSG:3857 and cropped to a "
+                "city-scale central Dallas extent (WGS84 approx. −96.86..−96.75, 32.745..32.855) inside the "
+                "full Dallas 7.5′ quadrangle. Collar states '1958, Photorevised 1981' (1952–1958 topographic base "
                 "with purple photorevision overprint compiled from 1978 aerial imagery, edited 1981). "
                 "1:24,000 U.S. National Map Accuracy Standard (<= 12.2 m at 90% confidence). "
-                "Used strictly for arterial, railway, and Trinity Floodway infrastructure reference — NOT building footprints."
+                "Used strictly for arterial, railway, neighborhood street pattern, and Trinity Floodway "
+                "infrastructure reference — NOT building footprints."
             ),
         },
     }
