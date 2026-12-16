@@ -168,6 +168,7 @@ def main() -> None:
     for sid, entry in rasters["sanborn_sheets"].items():
         sheet_lookup[sid] = entry
     sheet_lookup["dallas_1930_fairchild"] = aerials["aerials"]["dallas_1930_fairchild"]
+    sheet_lookup["dallas_1930_fairchild_north"] = aerials["aerials"]["dallas_1930_fairchild_north"]
     sheet_lookup["dallas_1945_usda"] = aerials["aerials"]["dallas_1945_usda"]
     sheet_lookup["dallas_1958_usgs_24k"] = rasters["usgs"]["dallas_1958_usgs_24k"]
 
@@ -242,6 +243,32 @@ def main() -> None:
             "citation": "Fairchild Aerial Surveys, Inc., 'Deep Elm / Downtown Dallas (Unlabeled)', October 1930. SMU Digital Collections, dmp/168.",
             "reliability": "primary_institutional",
             "notes": "Unrectified vertical aerial survey photograph georeferenced in EPSG:3857/32614 using 21 OSM street intersections (5.39 m combined RMS; 3.86 m independent checkpoint RMS).",
+            "retrievedAt": RECORD_TIME,
+        },
+        {
+            "id": "src-smu-1930-fairchild-north",
+            "title": "Fairchild Aerial Surveys — North Downtown Dallas, October 1930 (dmp051b)",
+            "shortTitle": "1930 SMU Fairchild Aerial (North)",
+            "institution": "Southern Methodist University Libraries — Central University Libraries",
+            "sourceType": "aerial_photograph",
+            "dateLabel": "October 1930",
+            "year": 1930,
+            "url": smu_1930_cat["dmp051b_north_downtown_unlabeled"]["source_url"],
+            "manifestUrl": smu_1930_cat["dmp051b_north_downtown_unlabeled"]["iiif_url"],
+            "callNumber": "dmp/167 (paired with labeled key dmp/154)",
+            "collection": "Fairchild Aerial Surveys — 1930 Aerial Map of Dallas, Texas",
+            "rights": "Please cite Central University Libraries, Southern Methodist University as source; non-commercial research use.",
+            "citation": "Fairchild Aerial Surveys, Inc., 'Downtown Dallas (Unlabeled)', October 1930. SMU Digital Collections, dmp/167. Labeled key with George W. Cearley annotations, dmp/154.",
+            "reliability": "primary_institutional",
+            "notes": (
+                "Second October 1930 Fairchild frame (dmp051b), north of the Deep Ellum downtown frame dmp052b. "
+                "Unrectified vertical aerial georeferenced in EPSG:3857 and audited in EPSG:32614. "
+                f"SMU catalog scale for the print is 1 inch = 400 feet. "
+                f"{aerials['aerials']['dallas_1930_fairchild_north']['metrics_utm14_meters']['controlPointCount']} "
+                "OSM control points and "
+                f"{aerials['aerials']['dallas_1930_fairchild_north']['metrics_utm14_meters']['independentCheckpointCount']} "
+                "held-out checkpoints on Ross, San Jacinto, Flora, Bryan, Live Oak, McKinney, and Cedar Springs."
+            ),
             "retrievedAt": RECORD_TIME,
         },
         {
@@ -659,6 +686,59 @@ def main() -> None:
         "notes": "Affine-warped unrectified October 1930 Fairchild aerial coverage across Downtown Dallas, Union Station, and pre-diversion Old Trinity meander.",
     })
 
+    # 1930 Fairchild north-downtown / Uptown fringe (dmp051b)
+    e30n = sheet_lookup["dallas_1930_fairchild_north"]
+    ga30n = e30n["georef_audit"]
+    m30n = e30n["metrics_utm14_meters"]
+    map_sheets.append({
+        "id": "dallas_1930_fairchild_north",
+        "sourceId": "src-smu-1930-fairchild-north",
+        "epochId": "epoch-1930",
+        "year": 1930,
+        "title": "October 1930 Fairchild Aerial Survey — North Downtown Dallas",
+        "sheetNumber": "Plate 51B",
+        "imageUrl": e30n["output_webp"],
+        "thumbnailUrl": e30n["output_webp"],
+        "imageWidthPx": int(e30n["width_px"]),
+        "imageHeightPx": int(e30n["height_px"]),
+        "bounds": e30n["bounds"],
+        "cornerCoordinates": e30n["cornerCoordinates"],
+        "coveragePolygon": e30n["coveragePolygon"],
+        "georef": {
+            "version": ga30n["version"],
+            "method": ga30n["method"],
+            "crs": "EPSG:3857",
+            "controlPoints": ga30n["controlPoints"],
+            "rmsErrorMeters": ga30n["rmsErrorMeters"],
+            "maxResidualMeters": ga30n["maxResidualMeters"],
+            "estimatedUncertaintyMeters": ga30n["estimatedUncertaintyMeters"],
+            "georeferencedBy": (
+                f"Ghost Earth Georeferencing Pipeline ({m30n['controlPointCount']} OSM control points, "
+                f"{m30n['independentCheckpointCount']} independent checkpoints, EPSG:32614 audit)"
+            ),
+            "georeferencedAt": RECORD_TIME,
+            "notes": ga30n["notes"],
+        },
+        "scaleLabel": "Unrectified single-frame aerial photograph warp, NOT an orthophoto (SMU catalog: 1 inch = 400 feet on the print)",
+        "reviewStatus": "corroborated",
+    })
+    coverage_polygons.append({
+        "id": "cov-dallas-1930-fairchild-north",
+        "epochId": "epoch-1930",
+        "year": 1930,
+        "mapSheetId": "dallas_1930_fairchild_north",
+        "sourceId": "src-smu-1930-fairchild-north",
+        "label": "1930 Fairchild Aerial North Downtown Coverage",
+        "coverageKind": "aerial_orthophoto",
+        "geometry": e30n["coveragePolygon"],
+        "areaM2": float(e30n["coverageAreaM2"]),
+        "notes": (
+            "Affine-warped unrectified October 1930 Fairchild frame dmp051b covering the north-downtown "
+            "and Uptown fringe (Ross, McKinney, Cedar Springs, and the streets between Field and Live Oak). "
+            "Not a DEM orthophoto. Oak Lawn at the north edge of the frame is the same affine extended beyond the control cluster."
+        ),
+    })
+
     # 1945 USDA Aerial
     e45 = sheet_lookup["dallas_1945_usda"]
     ga45 = e45["georef_audit"]
@@ -850,10 +930,10 @@ def main() -> None:
             "label": "1930 Fairchild Aerial",
             "dateLabel": "October 1930",
             "epochType": "aerial_imagery",
-            "primarySourceIds": ["src-smu-1930-fairchild", "src-worley-dir-1930"],
-            "mapSheetIds": ["dallas_1930_fairchild"],
-            "coveragePolygonIds": ["cov-dallas-1930-fairchild"],
-            "summary": "Peak pre-Depression vertical aerial view showing the Baker Hotel, Magnolia Building, Medical Arts Building, Elm Street Theater Row, Union Station's 10 tracks, H&TC Railroad corridor, and the Old Trinity River meander right before floodway diversion.",
+            "primarySourceIds": ["src-smu-1930-fairchild", "src-smu-1930-fairchild-north", "src-worley-dir-1930"],
+            "mapSheetIds": ["dallas_1930_fairchild", "dallas_1930_fairchild_north"],
+            "coveragePolygonIds": ["cov-dallas-1930-fairchild", "cov-dallas-1930-fairchild-north"],
+            "summary": "Peak pre-Depression vertical aerial view showing the Baker Hotel, Magnolia Building, Medical Arts Building, Elm Street Theater Row, Union Station's 10 tracks, H&TC Railroad corridor, and the Old Trinity River meander right before floodway diversion. A second Fairchild frame (dmp051b) continues the same flight north across Ross, McKinney, and Cedar Springs.",
         },
         {
             "id": "epoch-1945",
@@ -1033,7 +1113,7 @@ def main() -> None:
         1892: ["sanborn_1892_s07", "sanborn_1892_s16"],
         1905: ["sanborn_1905_s04", "sanborn_1905_s07", "sanborn_1905_s106", "sanborn_1905_s107", "sanborn_1905_s108"],
         1921: ["sanborn_1921_s02", "sanborn_1921_s07", "sanborn_1921_s08", "sanborn_1921_s11", "sanborn_1921_s1c"],
-        1930: ["dallas_1930_fairchild"],
+        1930: ["dallas_1930_fairchild", "dallas_1930_fairchild_north"],
         1945: ["dallas_1945_usda"],
         1958: ["dallas_1958_usgs_24k"],
     }
@@ -1049,6 +1129,8 @@ def main() -> None:
     def source_for_sheet(sheet_id: str | None, year: int) -> str:
         if sheet_id == "dallas_1930_fairchild":
             return "src-smu-1930-fairchild"
+        if sheet_id == "dallas_1930_fairchild_north":
+            return "src-smu-1930-fairchild-north"
         if sheet_id == "dallas_1945_usda":
             return "src-smu-1945-usda"
         if sheet_id == "dallas_1958_usgs_24k":
@@ -3582,6 +3664,13 @@ def main() -> None:
         extracted.get("city_exploration_bbox")
         or extracted["study_bbox"]
     )
+    # Grow the city window if a published sheet, including the north 1930 frame, extends past it.
+    for sid in ("dallas_1930_fairchild_north", "dallas_1958_usgs_24k", "dallas_1930_fairchild"):
+        b = sheet_lookup[sid]["bounds"]
+        city_bbox[0] = min(city_bbox[0], b[0])
+        city_bbox[1] = min(city_bbox[1], b[1])
+        city_bbox[2] = max(city_bbox[2], b[2])
+        city_bbox[3] = max(city_bbox[3], b[3])
     city_module = {
         "id": "dallas-tx",
         "name": "Dallas",
@@ -3595,9 +3684,11 @@ def main() -> None:
         "studyAreaDescription": (
             "City-scale exploration uses the 1958 USGS Dallas 7.5′ quadrangle crop "
             "(approx. −96.86..−96.75, 32.745..32.855) for mid-century streets and infrastructure. "
-            "Sanborn plates and Fairchild/USDA aerials remain denser over the downtown research core "
-            "(Trinity Floodway / Houston Street west, Ross Avenue north, former H&TC / Central Expressway "
-            "east, Young Street / Union Station south). Outside a coverage polygon the map is unobserved, not demolished."
+            "Sanborn plates and the downtown Fairchild/USDA frames are densest over the research core "
+            "(Trinity Floodway / Houston Street west, the Deep Ellum frame up to about Ross Avenue, "
+            "former H&TC / Central Expressway east, Young Street / Union Station south). "
+            "A second October 1930 Fairchild frame continues north from that edge across McKinney and Cedar Springs. "
+            "Outside a coverage polygon the map is unobserved, not demolished."
         ),
         "defaultYear": 1958,
         "historicalCorridors": [

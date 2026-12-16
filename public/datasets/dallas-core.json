@@ -24,7 +24,7 @@
       -96.782,
       32.793
     ],
-    "studyAreaDescription": "City-scale exploration uses the 1958 USGS Dallas 7.5\u2032 quadrangle crop (approx. \u221296.86..\u221296.75, 32.745..32.855) for mid-century streets and infrastructure. Sanborn plates and Fairchild/USDA aerials remain denser over the downtown research core (Trinity Floodway / Houston Street west, Ross Avenue north, former H&TC / Central Expressway east, Young Street / Union Station south). Outside a coverage polygon the map is unobserved, not demolished.",
+    "studyAreaDescription": "City-scale exploration uses the 1958 USGS Dallas 7.5\u2032 quadrangle crop (approx. \u221296.86..\u221296.75, 32.745..32.855) for mid-century streets and infrastructure. Sanborn plates and the downtown Fairchild/USDA frames are densest over the research core (Trinity Floodway / Houston Street west, the Deep Ellum frame up to about Ross Avenue, former H&TC / Central Expressway east, Young Street / Union Station south). A second October 1930 Fairchild frame continues north from that edge across McKinney and Cedar Springs. Outside a coverage polygon the map is unobserved, not demolished.",
     "defaultYear": 1958,
     "historicalCorridors": [
       "Elm Street / Theater Row",
@@ -295,6 +295,24 @@
       "citation": "Fairchild Aerial Surveys, Inc., 'Deep Elm / Downtown Dallas (Unlabeled)', October 1930. SMU Digital Collections, dmp/168.",
       "reliability": "primary_institutional",
       "notes": "Unrectified vertical aerial survey photograph georeferenced in EPSG:3857/32614 using 21 OSM street intersections (5.39 m combined RMS; 3.86 m independent checkpoint RMS).",
+      "retrievedAt": "2026-12-16T10:40:00Z"
+    },
+    {
+      "id": "src-smu-1930-fairchild-north",
+      "title": "Fairchild Aerial Surveys \u2014 North Downtown Dallas, October 1930 (dmp051b)",
+      "shortTitle": "1930 SMU Fairchild Aerial (North)",
+      "institution": "Southern Methodist University Libraries \u2014 Central University Libraries",
+      "sourceType": "aerial_photograph",
+      "dateLabel": "October 1930",
+      "year": 1930,
+      "url": "https://digitalcollections.smu.edu/digital/collection/dmp/id/167",
+      "manifestUrl": "https://digitalcollections.smu.edu/digital/iiif/dmp/167/full/2800,/0/default.jpg",
+      "callNumber": "dmp/167 (paired with labeled key dmp/154)",
+      "collection": "Fairchild Aerial Surveys \u2014 1930 Aerial Map of Dallas, Texas",
+      "rights": "Please cite Central University Libraries, Southern Methodist University as source; non-commercial research use.",
+      "citation": "Fairchild Aerial Surveys, Inc., 'Downtown Dallas (Unlabeled)', October 1930. SMU Digital Collections, dmp/167. Labeled key with George W. Cearley annotations, dmp/154.",
+      "reliability": "primary_institutional",
+      "notes": "Second October 1930 Fairchild frame (dmp051b), north of the Deep Ellum downtown frame dmp052b. Unrectified vertical aerial georeferenced in EPSG:3857 and audited in EPSG:32614. SMU catalog scale for the print is 1 inch = 400 feet. 18 OSM control points and 4 held-out checkpoints on Ross, San Jacinto, Flora, Bryan, Live Oak, McKinney, and Cedar Springs.",
       "retrievedAt": "2026-12-16T10:40:00Z"
     },
     {
@@ -933,15 +951,18 @@
       "epochType": "aerial_imagery",
       "primarySourceIds": [
         "src-smu-1930-fairchild",
+        "src-smu-1930-fairchild-north",
         "src-worley-dir-1930"
       ],
       "mapSheetIds": [
-        "dallas_1930_fairchild"
+        "dallas_1930_fairchild",
+        "dallas_1930_fairchild_north"
       ],
       "coveragePolygonIds": [
-        "cov-dallas-1930-fairchild"
+        "cov-dallas-1930-fairchild",
+        "cov-dallas-1930-fairchild-north"
       ],
-      "summary": "Peak pre-Depression vertical aerial view showing the Baker Hotel, Magnolia Building, Medical Arts Building, Elm Street Theater Row, Union Station's 10 tracks, H&TC Railroad corridor, and the Old Trinity River meander right before floodway diversion."
+      "summary": "Peak pre-Depression vertical aerial view showing the Baker Hotel, Magnolia Building, Medical Arts Building, Elm Street Theater Row, Union Station's 10 tracks, H&TC Railroad corridor, and the Old Trinity River meander right before floodway diversion. A second Fairchild frame (dmp051b) continues the same flight north across Ross, McKinney, and Cedar Springs."
     },
     {
       "id": "epoch-1945",
@@ -3022,6 +3043,298 @@
         "notes": "October 1930 Fairchild Aerial Surveys photograph of Downtown Dallas (SMU Central University Libraries dmp052b). Affine warp of unrectified historical aerial photograph (NOT DEM-orthorectified; skyscraper rooflines exhibit ~5\u201315 m radial perspective displacement). Audited in EPSG:32614 (UTM 14N): 15 control points (RMS 5.94 m), 6 independent checkpoints (RMS 3.86 m), LOO CV RMS 6.76 m, combined RMS 5.39 m."
       },
       "scaleLabel": "Approx. 1:7,200 (unrectified single-frame aerial photograph warp, NOT orthophoto)",
+      "reviewStatus": "corroborated"
+    },
+    {
+      "id": "dallas_1930_fairchild_north",
+      "sourceId": "src-smu-1930-fairchild-north",
+      "epochId": "epoch-1930",
+      "year": 1930,
+      "title": "October 1930 Fairchild Aerial Survey \u2014 North Downtown Dallas",
+      "sheetNumber": "Plate 51B",
+      "imageUrl": "/imagery/maps/dallas_1930_fairchild_north.webp",
+      "thumbnailUrl": "/imagery/maps/dallas_1930_fairchild_north.webp",
+      "imageWidthPx": 1895,
+      "imageHeightPx": 1725,
+      "bounds": [
+        -96.8151465,
+        32.7839517,
+        -96.7846118,
+        32.8073215
+      ],
+      "cornerCoordinates": [
+        [
+          -96.8151465,
+          32.8073215
+        ],
+        [
+          -96.7846118,
+          32.8073215
+        ],
+        [
+          -96.7846118,
+          32.7839517
+        ],
+        [
+          -96.8151465,
+          32.7839517
+        ]
+      ],
+      "coveragePolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7876814,
+              32.7839856
+            ],
+            [
+              -96.8137849,
+              32.7843108
+            ],
+            [
+              -96.8151384,
+              32.8073147
+            ],
+            [
+              -96.7870046,
+              32.8069896
+            ],
+            [
+              -96.7860378,
+              32.8069084
+            ],
+            [
+              -96.7859412,
+              32.8067458
+            ],
+            [
+              -96.7846843,
+              32.7850424
+            ],
+            [
+              -96.7846843,
+              32.7839856
+            ],
+            [
+              -96.7876814,
+              32.7839856
+            ]
+          ]
+        ]
+      },
+      "georef": {
+        "version": "ghost-earth-aerial-affine-v1-2026",
+        "method": "affine",
+        "crs": "EPSG:3857",
+        "controlPoints": [
+          {
+            "id": "gcp-dallas_1930_fairchild_north-01",
+            "pixelX": 384.01,
+            "pixelY": 1692.06,
+            "lon": -96.8089588,
+            "lat": 32.7843981,
+            "label": "Continental Avenue & North Houston Street (control)",
+            "residualMeters": 0.28
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-02",
+            "pixelX": 386.82,
+            "pixelY": 1626.13,
+            "lon": -96.8089136,
+            "lat": 32.7852913,
+            "label": "North Houston Street & North Lamar Street (control)",
+            "residualMeters": 1.09
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-03",
+            "pixelX": 436.14,
+            "pixelY": 1674.61,
+            "lon": -96.8081188,
+            "lat": 32.7846345,
+            "label": "Broom Street & North Lamar Street (control)",
+            "residualMeters": 0.8
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-04",
+            "pixelX": 541.74,
+            "pixelY": 1656.27,
+            "lon": -96.8064173,
+            "lat": 32.7848829,
+            "label": "McKinney Avenue & North Griffin Street (checkpoint)",
+            "residualMeters": 0.11
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-05",
+            "pixelX": 629.93,
+            "pixelY": 1541.97,
+            "lon": -96.8049963,
+            "lat": 32.7864316,
+            "label": "McKinney Avenue & North Field Street (control)",
+            "residualMeters": 0.4
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-06",
+            "pixelX": 628.0,
+            "pixelY": 1324.6,
+            "lon": -96.8050274,
+            "lat": 32.7893767,
+            "label": "Cedar Springs Road & North Akard Street (control)",
+            "residualMeters": 0.61
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-07",
+            "pixelX": 607.84,
+            "pixelY": 579.18,
+            "lon": -96.8053522,
+            "lat": 32.7994757,
+            "label": "Cedar Springs Road & Routh Street (checkpoint)",
+            "residualMeters": 3.03
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-08",
+            "pixelX": 677.27,
+            "pixelY": 1375.31,
+            "lon": -96.8042335,
+            "lat": 32.7886897,
+            "label": "McKinney Avenue & North Akard Street (control)",
+            "residualMeters": 0.33
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-09",
+            "pixelX": 847.56,
+            "pixelY": 1644.06,
+            "lon": -96.8014895,
+            "lat": 32.7850484,
+            "label": "Freeman Street & Ross Avenue (control)",
+            "residualMeters": 0.9
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-10",
+            "pixelX": 879.3,
+            "pixelY": 1612.5,
+            "lon": -96.800978,
+            "lat": 32.785476,
+            "label": "North Akard Street & Ross Avenue (control)",
+            "residualMeters": 6.84
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-11",
+            "pixelX": 894.02,
+            "pixelY": 1669.71,
+            "lon": -96.8007409,
+            "lat": 32.7847009,
+            "label": "North Akard Street & San Jacinto Street (control)",
+            "residualMeters": 1.55
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-12",
+            "pixelX": 915.27,
+            "pixelY": 1646.47,
+            "lon": -96.8003985,
+            "lat": 32.7850158,
+            "label": "North Ervay Street & San Jacinto Street (checkpoint)",
+            "residualMeters": 1.07
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-13",
+            "pixelX": 912.75,
+            "pixelY": 994.62,
+            "lon": -96.8004391,
+            "lat": 32.7938475,
+            "label": "Fairmount Street & Thomas Avenue (control)",
+            "residualMeters": 1.07
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-14",
+            "pixelX": 1015.42,
+            "pixelY": 1356.47,
+            "lon": -96.7987848,
+            "lat": 32.788945,
+            "label": "Flora Street & North Pearl Street (control)",
+            "residualMeters": 5.59
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-15",
+            "pixelX": 976.8,
+            "pixelY": 225.58,
+            "lon": -96.7994071,
+            "lat": 32.8042658,
+            "label": "McKinney Avenue & North Hall Street (control)",
+            "residualMeters": 3.31
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-16",
+            "pixelX": 1052.81,
+            "pixelY": 1694.93,
+            "lon": -96.7981822,
+            "lat": 32.7843592,
+            "label": "Federal Street & North Saint Paul Street (control)",
+            "residualMeters": 1.49
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-17",
+            "pixelX": 1120.89,
+            "pixelY": 1641.01,
+            "lon": -96.7970852,
+            "lat": 32.7850897,
+            "label": "Federal Street & North Harwood Street (control)",
+            "residualMeters": 0.67
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-18",
+            "pixelX": 1151.46,
+            "pixelY": 1669.8,
+            "lon": -96.7965927,
+            "lat": 32.7846996,
+            "label": "Bryan Street & North Harwood Street (control)",
+            "residualMeters": 0.27
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-19",
+            "pixelX": 1244.98,
+            "pixelY": 1577.69,
+            "lon": -96.7950858,
+            "lat": 32.7859476,
+            "label": "Bryan Street & North Pearl Street (control)",
+            "residualMeters": 1.5
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-20",
+            "pixelX": 1280.65,
+            "pixelY": 1699.81,
+            "lon": -96.794511,
+            "lat": 32.784293,
+            "label": "Live Oak Street & North Olive Street (control)",
+            "residualMeters": 0.64
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-21",
+            "pixelX": 1258.92,
+            "pixelY": 1234.31,
+            "lon": -96.7948612,
+            "lat": 32.7906001,
+            "label": "Ross Avenue & Routh Street (control)",
+            "residualMeters": 1.98
+          },
+          {
+            "id": "gcp-dallas_1930_fairchild_north-22",
+            "pixelX": 1274.15,
+            "pixelY": 530.76,
+            "lon": -96.7946157,
+            "lat": 32.8001316,
+            "label": "North Hall Street & State Street (checkpoint)",
+            "residualMeters": 4.05
+          }
+        ],
+        "rmsErrorMeters": 2.45,
+        "maxResidualMeters": 6.84,
+        "estimatedUncertaintyMeters": 4.69,
+        "georeferencedBy": "Ghost Earth Georeferencing Pipeline (18 OSM control points, 4 independent checkpoints, EPSG:32614 audit)",
+        "georeferencedAt": "2026-12-16T10:40:00Z",
+        "notes": "October 1930 Fairchild Aerial Surveys photograph of north downtown Dallas (SMU Central University Libraries dmp051b). Along the overlap with dmp052b, pixels were measured by normalized cross-correlation of the south-frame patch (NCC 0.80\u20130.98; those reads agree with a 65-inlier SIFT affine of the overlap to \u22642.2 px). North of the overlap, pixels were read at the visible street crossing on the unlabeled frame. Five crossings north of the downtown OSM extract (Cedar Springs & Routh, Fairmount & Thomas, McKinney & Hall, Hall & State, Ross & Routh) use OSM API 0.6 node coordinates retrieved 2026-12-16 for bbox -96.815,32.788,-96.785,32.804. The northern edge of the frame, past McKinney & Hall, is that same affine extended a short distance beyond the last control point. Affine warp of unrectified historical aerial photograph (NOT DEM-orthorectified; skyscraper rooflines exhibit ~5\u201315 m radial perspective displacement). Audited in EPSG:32614 (UTM 14N): 18 control points (RMS 2.16 m), 4 independent checkpoints (RMS 4.69 m), LOO CV RMS 2.94 m, combined RMS 2.45 m."
+      },
+      "scaleLabel": "Unrectified single-frame aerial photograph warp, NOT an orthophoto (SMU catalog: 1 inch = 400 feet on the print)",
       "reviewStatus": "corroborated"
     },
     {
@@ -73639,6 +73952,60 @@
       },
       "areaM2": 3616634.5,
       "notes": "Affine-warped unrectified October 1930 Fairchild aerial coverage across Downtown Dallas, Union Station, and pre-diversion Old Trinity meander."
+    },
+    {
+      "id": "cov-dallas-1930-fairchild-north",
+      "epochId": "epoch-1930",
+      "year": 1930,
+      "mapSheetId": "dallas_1930_fairchild_north",
+      "sourceId": "src-smu-1930-fairchild-north",
+      "label": "1930 Fairchild Aerial North Downtown Coverage",
+      "coverageKind": "aerial_orthophoto",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.7876814,
+              32.7839856
+            ],
+            [
+              -96.8137849,
+              32.7843108
+            ],
+            [
+              -96.8151384,
+              32.8073147
+            ],
+            [
+              -96.7870046,
+              32.8069896
+            ],
+            [
+              -96.7860378,
+              32.8069084
+            ],
+            [
+              -96.7859412,
+              32.8067458
+            ],
+            [
+              -96.7846843,
+              32.7850424
+            ],
+            [
+              -96.7846843,
+              32.7839856
+            ],
+            [
+              -96.7876814,
+              32.7839856
+            ]
+          ]
+        ]
+      },
+      "areaM2": 6970844.3,
+      "notes": "Affine-warped unrectified October 1930 Fairchild frame dmp051b covering the north-downtown and Uptown fringe (Ross, McKinney, Cedar Springs, and the streets between Field and Live Oak). Not a DEM orthophoto. Oak Lawn at the north edge of the frame is the same affine extended beyond the control cluster."
     },
     {
       "id": "cov-dallas-1945-usda",
