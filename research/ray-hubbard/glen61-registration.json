@@ -1,0 +1,110 @@
+{
+  "source": "https://library.ctr.utexas.edu/hostedpdfs/tti/4-3.pdf#page=30",
+  "figure": 9,
+  "date": 1961,
+  "printed": 1963,
+  "source_raster": [
+    3900,
+    3014
+  ],
+  "output_raster": [
+    1200,
+    900
+  ],
+  "EPSG": 2276,
+  "bounds": [
+    2584100,
+    7008400,
+    2596100,
+    7017400
+  ],
+  "destination_to_source": [
+    [
+      0.6736619235938328,
+      -0.35728746518181226,
+      1465.6706239665677
+    ],
+    [
+      0.3889108025076103,
+      0.7960815845131696,
+      1413.075461679051
+    ]
+  ],
+  "ties": [
+    {
+      "feature": "Rail / county",
+      "source_px": [
+        900,
+        1245
+      ],
+      "xy": [
+        2576720,
+        7016080
+      ],
+      "residual_ft": 316.27
+    },
+    {
+      "feature": "I-30 / county",
+      "source_px": [
+        605,
+        1930
+      ],
+      "xy": [
+        2576800,
+        7007300
+      ],
+      "residual_ft": 112.66
+    },
+    {
+      "feature": "Rail / East Fork",
+      "source_px": [
+        1673,
+        1575
+      ],
+      "xy": [
+        2586960,
+        7016320
+      ],
+      "residual_ft": 792.73
+    },
+    {
+      "feature": "I-30 / East Fork",
+      "source_px": [
+        1395,
+        1873
+      ],
+      "xy": [
+        2585460,
+        7012420
+      ],
+      "residual_ft": 240.9
+    },
+    {
+      "feature": "I-30 / SH205",
+      "source_px": [
+        2440,
+        1749
+      ],
+      "xy": [
+        2597560,
+        7019920
+      ],
+      "residual_ft": 325.11
+    },
+    {
+      "feature": "I-30 / FM740",
+      "source_px": [
+        1879,
+        1865
+      ],
+      "xy": [
+        2591560,
+        7015380
+      ],
+      "residual_ft": 223.63
+    }
+  ],
+  "fit_rmse_ft": 398.93207084059736,
+  "max_ft": 792.7320388782318,
+  "comments": "Full affine on six manually read ties to USGS Rowlett 1959 and Rockwall 1963 in EPSG 2276. Errors describe in-sample fit, not positional accuracy. Scale and smoothing limit individual locations. Wave hatch denotes prospective inundation. Traces are historical map linework, not surveyed boundaries."
+}

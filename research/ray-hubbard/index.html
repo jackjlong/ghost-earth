@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Before the Water · Lake Ray Hubbard</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="home" aria-label="Return to Muddy Creek">
+        <svg
+          width="39"
+          height="39"
+          viewBox="0 0 44 44"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <circle cx="22" cy="22" r="20" />
+          <path
+            d="M4 15Q13 8 22 15T40 15 M2 22Q12 15 22 22T42 22 M4 29Q13 22 22 29T40 29 M9 35Q14 30 22 35T35 36"
+          /></svg
+        >Ghost Earth
+      </button>
+      <div id="brand"><i>Before the Water</i> <span>Lake Ray Hubbard, Texas</span></div>
+      <nav>
+        <button id="survival">What survived?</button><button id="browse">Places <b>10</b></button
+        ><button id="people">People</button><button id="method">Records</button>
+      </nav>
+    </header>
+    <main>
+      <section id="left">
+        <div id="stage">
+          <canvas
+            id="photo"
+            aria-label="Registered historical and modern imagery. Use the time buttons or comparison slider to change the view."
+          ></canvas>
+          <div id="pinlayer"></div>
+          <div id="shade"></div>
+          <div id="divider"><span>‹ ›</span></div>
+          <input
+            type="range"
+            id="slider"
+            min="0"
+            max="100"
+            value="52"
+            aria-label="Move comparison divider"
+          />
+          <div class="stamp" id="early"></div>
+          <div class="stamp" id="late"></div>
+          <div id="tools">
+            <button id="plus" aria-label="Zoom in">+</button
+            ><button id="minus" aria-label="Zoom out">−</button
+            ><button id="reset" aria-label="Reset frame" title="Reset frame">⤢</button
+            ><button id="tog" aria-label="Expand image" title="Expand image">⛶</button>
+          </div>
+          <div id="controls">
+            <button id="spot" title="Compare the center of the frame through time">Spot</button
+            ><button id="marks">Marks</button><button id="split">Compare</button
+            ><button id="tour">▶ Play</button>
+          </div>
+          <span id="scale"></span>
+          <div id="note" hidden></div>
+        </div>
+        <section id="time">
+          <div id="years"></div>
+          <div class="flex">
+            <span id="caption"></span><button id="credit">Image sources ↗</button>
+          </div>
+        </section>
+      </section>
+      <article>
+        <div id="content"></div>
+        <div id="step" class="flex">
+          <button id="back" aria-label="Previous place">←</button><button id="forward"></button>
+        </div>
+      </article>
+    </main>
+    <footer id="rail" aria-label="Visit a place"></footer>
+    <dialog id="modal">
+      <div class="flex cap">
+        <span id="kind" class="tag"></span><button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

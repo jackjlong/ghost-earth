@@ -1,0 +1,2497 @@
+[
+  {
+    "id": "bridge",
+    "place": "Muddy Creek",
+    "title": "The highway that came back",
+    "sub": "Old Bankhead Highway",
+    "focus": [
+      2569340,
+      7017780,
+      4000
+    ],
+    "compare": [
+      "14",
+      "22"
+    ],
+    "lead": "In July 2014 you could trace a road straight across this stretch of lake. Eight summers later the same crossing almost disappeared.",
+    "story": [
+      "Drag across the water. The diagonal strip runs where the 1959 map shows the highway. In the 1968 photograph the new, straighter crossing is already taking shape just to the north.",
+      "The bridge inventory includes ground photographs by M. C. Toyer from August 2014. Look for sections of deck and parallel rails in the dated flights. Reflections can hide them even when the lake level is similar."
+    ],
+    "limit": "The 2014 photographs document surviving road and bridge sections. They cannot establish their present condition or whether any part is safe to cross.",
+    "refs": [
+      "bridges",
+      "road",
+      "rowlett",
+      "air",
+      "level",
+      "water"
+    ],
+    "assessment": [
+      "Federal imagery and field photos",
+      "Road corridor",
+      "Seven dated flights",
+      "Visible sections"
+    ],
+    "box": [
+      2565600,
+      7016000,
+      2573600,
+      7020800
+    ],
+    "years": [
+      "map",
+      "68",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "HW",
+        "xy": [
+          2569340,
+          7017860
+        ],
+        "lonlat": [
+          -96.5420756,
+          32.9052073
+        ],
+        "title": "Muddy Creek crossing",
+        "detail": "The original road ran diagonally across the valley. Look just north for the replacement route. Try 1968, then 2014 and 2022.",
+        "kind": "site"
+      }
+    ],
+    "lines": [
+      {
+        "title": "Old highway · interpreted from 2014 aerial",
+        "xy": [
+          [
+            2568090,
+            7017240
+          ],
+          [
+            2568730,
+            7017510
+          ],
+          [
+            2569630,
+            7018050
+          ],
+          [
+            2570370,
+            7018490
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.5461856,
+            32.9035674
+          ],
+          [
+            -96.5440842,
+            32.9042767
+          ],
+          [
+            -96.5411193,
+            32.9057146
+          ],
+          [
+            -96.5386817,
+            32.9068859
+          ]
+        ]
+      }
+    ],
+    "map": "1959"
+  },
+  {
+    "id": "chaha",
+    "place": "Chaha & Locust Grove",
+    "title": "Where eleven buildings stood",
+    "sub": "The lost intersection",
+    "focus": [
+      2571070,
+      6998580,
+      7160
+    ],
+    "compare": [
+      "68",
+      "22"
+    ],
+    "lead": "A loop drive, a pond and a lane leading to a single building. On the 1959 map you can follow two roads past eleven building symbols that now lie inside the lake.",
+    "story": [
+      "Select C4 to see the same yard four times. The 1968 photo shows a drive curving around a yard. An open rectangle and patches of bright ground survive in the image. Even during the 2014 drought this site was underwater.",
+      "Farther south, the road from Locust Grove ended at Chaha. Even the long pale strip that cuts across the old road in the 1968 picture can still be traced in the 2022 water. It is a different alignment.",
+      "The yard is in the H. McMillan A-853 land survey. A survey name cannot identify a 1960s resident. The next record to find is Dallas Water Utilities acquisition map 610R-1, then the deed for this part of Chaha Road."
+    ],
+    "limit": "The map identifies sites. It cannot tell us which were houses or who occupied them. A depth describes the lakebed at full pool, never a roof. The photograph has a seam and missing coverage at the eastern edge.",
+    "refs": [
+      "mesquite",
+      "air",
+      "symbols",
+      "survey",
+      "sonar",
+      "grants",
+      "sheet",
+      "vault"
+    ],
+    "assessment": [
+      "USGS and TWDB",
+      "Map symbols",
+      "1959, 1968 and later",
+      "Buildings mapped, remains unknown"
+    ],
+    "box": [
+      2567800,
+      6994200,
+      2575800,
+      7002200
+    ],
+    "years": [
+      "map",
+      "68",
+      "14",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "C1",
+        "xy": [
+          2571044,
+          7001208
+        ],
+        "lonlat": [
+          -96.5375377,
+          32.8593564
+        ],
+        "title": "Roadside building",
+        "detail": "A clump of trees appears by the drive in 1968. Roof not resolved.",
+        "kind": "building",
+        "depth": 5.8,
+        "distance": 32,
+        "reading": 5.9,
+        "index": 441209,
+        "symbol": "filled"
+      },
+      {
+        "id": "C2",
+        "xy": [
+          2571500,
+          7001028
+        ],
+        "lonlat": [
+          -96.5360639,
+          32.8588383
+        ],
+        "title": "Large open building symbol",
+        "detail": "The 1968 photo shows the loop drive and rectangular marks. Individual roof unconfirmed.",
+        "kind": "building",
+        "depth": 9.7,
+        "distance": 39,
+        "reading": 10.3,
+        "index": 441365,
+        "symbol": "open"
+      },
+      {
+        "id": "C3",
+        "xy": [
+          2571704,
+          7000956
+        ],
+        "lonlat": [
+          -96.535404,
+          32.8586299
+        ],
+        "title": "Smaller open building symbol",
+        "detail": "Rectangular bright feature nearby in 1968, possibly a roof or pad. Group identity only.",
+        "kind": "building",
+        "depth": 10.9,
+        "distance": 74,
+        "reading": 9.7,
+        "index": 441432,
+        "symbol": "open"
+      },
+      {
+        "id": "C4",
+        "xy": [
+          2571584,
+          7000796
+        ],
+        "lonlat": [
+          -96.5358045,
+          32.8581964
+        ],
+        "title": "The loop drive",
+        "detail": "Three building symbols stand beside the road on the 1959 sheet. Look for the semicircle in the 1968 image. The drive is visible, but the household and the condition of each building remain unknown.",
+        "kind": "building",
+        "depth": 14.2,
+        "distance": 255,
+        "reading": 9.8,
+        "index": 441403,
+        "symbol": "filled"
+      },
+      {
+        "id": "C5",
+        "xy": [
+          2572280,
+          6998824
+        ],
+        "lonlat": [
+          -96.5336584,
+          32.8527411
+        ],
+        "title": "Building south of the crossing",
+        "detail": "The 1968 ground is open near this site, which lies close to a mosaic seam.",
+        "kind": "building",
+        "depth": 7.5,
+        "distance": 97,
+        "reading": 7.3,
+        "index": 746967,
+        "symbol": "filled"
+      },
+      {
+        "id": "L1",
+        "xy": [
+          2571832,
+          6997816
+        ],
+        "lonlat": [
+          -96.5351784,
+          32.8499939
+        ],
+        "title": "Building near a pond",
+        "detail": "A tree and faint ground marks appear on the 1968 photo. The building cannot be identified with confidence.",
+        "kind": "building",
+        "depth": 17.3,
+        "distance": 42,
+        "reading": 16.7,
+        "index": 524521,
+        "symbol": "filled"
+      },
+      {
+        "id": "L2",
+        "xy": [
+          2571252,
+          6997488
+        ],
+        "lonlat": [
+          -96.5370868,
+          32.8491223
+        ],
+        "title": "Building by Locust Grove Road",
+        "detail": "Small dark marks south of the road in 1968. A roof is unclear.",
+        "kind": "building",
+        "depth": 12.9,
+        "distance": 175,
+        "reading": 10.2,
+        "index": 49751,
+        "symbol": "filled"
+      },
+      {
+        "id": "L3",
+        "xy": [
+          2571372,
+          6997044
+        ],
+        "lonlat": [
+          -96.5367231,
+          32.8478959
+        ],
+        "title": "Open symbol beside a pond",
+        "detail": "A small rectangular pattern remains in the later photo. No specific structure type is established.",
+        "kind": "building",
+        "depth": 20.6,
+        "distance": 79,
+        "reading": 18.2,
+        "index": 744423,
+        "symbol": "open"
+      },
+      {
+        "id": "L4",
+        "xy": [
+          2570548,
+          6997652
+        ],
+        "lonlat": [
+          -96.5393689,
+          32.8496091
+        ],
+        "title": "North side of Locust Grove Road",
+        "detail": "The 1968 road remains visible. No clear roof is distinguishable at this point.",
+        "kind": "building",
+        "depth": 13.5,
+        "distance": 85,
+        "reading": 12.5,
+        "index": 515004,
+        "symbol": "filled"
+      },
+      {
+        "id": "L5",
+        "xy": [
+          2569768,
+          6997456
+        ],
+        "lonlat": [
+          -96.5419204,
+          32.8491105
+        ],
+        "title": "South side of Locust Grove Road",
+        "detail": "In the 1968 frame a pale rectangle and approach lie just south of the road. A roof cannot be distinguished from a cleared pad.",
+        "kind": "building",
+        "depth": 18.1,
+        "distance": 194,
+        "reading": 18.1,
+        "index": 516333,
+        "symbol": "filled"
+      },
+      {
+        "id": "L6",
+        "xy": [
+          2570640,
+          6996292
+        ],
+        "lonlat": [
+          -96.5391521,
+          32.8458668
+        ],
+        "title": "Building at the end of a lane",
+        "detail": "A winding drive reached this single symbol. A clump of trees and faint marks appear here in 1968.",
+        "kind": "building",
+        "depth": 18.9,
+        "distance": 187,
+        "reading": 18.5,
+        "index": 735976,
+        "symbol": "filled"
+      },
+      {
+        "id": "J1",
+        "xy": [
+          2572208,
+          6997588
+        ],
+        "lonlat": [
+          -96.5339681,
+          32.849348
+        ],
+        "title": "Locust Grove meets Chaha",
+        "detail": "The T-junction in the 1959 map also appears in the 1968 photo. A raised underwater line follows Chaha south from here. No specific paving is confirmed.",
+        "kind": "crossing",
+        "depth": 32.4,
+        "distance": 36,
+        "reading": 30.7,
+        "index": 49494,
+        "symbol": "junction"
+      },
+      {
+        "id": "J2",
+        "xy": [
+          2572160,
+          6999904
+        ],
+        "lonlat": [
+          -96.5339833,
+          32.8557154
+        ],
+        "title": "Bridge at the road bend",
+        "detail": "The map labels a crossing at BR 415. The road bends south here on the 1968 frame.",
+        "kind": "crossing",
+        "depth": 24.7,
+        "distance": 1,
+        "reading": 24.9,
+        "index": 40479,
+        "symbol": "crossing"
+      }
+    ],
+    "lines": [
+      {
+        "title": "Chaha Road · 1959",
+        "xy": [
+          [
+            2570440,
+            7001600
+          ],
+          [
+            2571580,
+            7000530
+          ],
+          [
+            2572020,
+            7000100
+          ],
+          [
+            2572160,
+            6999904
+          ],
+          [
+            2572208,
+            6997588
+          ],
+          [
+            2572220,
+            6994400
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.5394807,
+            32.8604647
+          ],
+          [
+            -96.5358337,
+            32.8574656
+          ],
+          [
+            -96.5344272,
+            32.8562612
+          ],
+          [
+            -96.5339833,
+            32.8557154
+          ],
+          [
+            -96.5339681,
+            32.849348
+          ],
+          [
+            -96.5341233,
+            32.840586
+          ]
+        ]
+      },
+      {
+        "title": "Locust Grove Road · 1959",
+        "xy": [
+          [
+            2567800,
+            6998560
+          ],
+          [
+            2568580,
+            6998016
+          ],
+          [
+            2569550,
+            6997550
+          ],
+          [
+            2572208,
+            6997588
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.5482611,
+            32.8522452
+          ],
+          [
+            -96.5457544,
+            32.8507103
+          ],
+          [
+            -96.5426245,
+            32.84938
+          ],
+          [
+            -96.5339681,
+            32.849348
+          ]
+        ]
+      }
+    ],
+    "map": "1959"
+  },
+  {
+    "id": "ranch",
+    "place": "E-Bar-S Ranch",
+    "title": "The boy who went to work on horseback",
+    "sub": "Sunnyvale",
+    "focus": [
+      2569570,
+      6986720,
+      1730
+    ],
+    "compare": [
+      "68",
+      "22"
+    ],
+    "lead": "Cecil Lynn Stewart’s first job was as a cowboy here. He was still a child. He kept working as a cowboy until 2004.",
+    "story": [
+      "After returning from Korea in 1956, Eugene Bragg Smith Jr. made his home on this ranch with Mary Ann and their infant daughter. The 1959 map names the ranch beside the junction of East Fork and New Hope roads.",
+      "Look for the long roof just north of the junction. It occupies a similar position in both photographs, 54 years apart. In 2026 Dallas authorized a five-year cattle grazing lease for the Smith trust on about 275 acres of reservoir property."
+    ],
+    "limit": "The family lived on the ranch. The roof could be a replacement, and no record identifies it as their house. The lease covers watershed land and does not establish this building’s ownership.",
+    "refs": [
+      "ranch",
+      "owners",
+      "cowboy",
+      "grazing",
+      "lease",
+      "mesquite",
+      "air"
+    ],
+    "assessment": [
+      "Family accounts and council records",
+      "Ranch and junction",
+      "1956–2026 records",
+      "Roof continuity plausible"
+    ],
+    "box": [
+      2565600,
+      6983600,
+      2573600,
+      6989600
+    ],
+    "years": [
+      "map",
+      "68",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "ES",
+        "xy": [
+          2569576,
+          6986708
+        ],
+        "lonlat": [
+          -96.5431974,
+          32.8195822
+        ],
+        "title": "The long roof",
+        "detail": "Measured relative to the road junction, the roof centers fall about 112 ft east and 244 ft north in 1968, then 108 ft east and 256 ft north in 2022. This comparison allows for a shift between the images.",
+        "kind": "site",
+        "byYear": {
+          "68": [
+            2569628,
+            6986768
+          ],
+          "map": [
+            2569548,
+            6986732
+          ]
+        }
+      },
+      {
+        "id": "RD",
+        "xy": [
+          2569468,
+          6986452
+        ],
+        "lonlat": [
+          -96.5435644,
+          32.8188842
+        ],
+        "title": "New Hope meets East Fork",
+        "detail": "Use this junction as a fixed reference. The old photo is displaced locally by roughly 50 ft east and 65 ft north relative to the newer one.",
+        "kind": "site",
+        "byYear": {
+          "68": [
+            2569516,
+            6986524
+          ],
+          "map": [
+            2569460,
+            6986456
+          ]
+        }
+      }
+    ],
+    "lines": [],
+    "map": "1959"
+  },
+  {
+    "id": "zion",
+    "place": "Zion Road",
+    "title": "What was their land worth?",
+    "sub": "The Fridge tract",
+    "focus": [
+      2568900,
+      7004250,
+      2170
+    ],
+    "compare": [
+      "68",
+      "22"
+    ],
+    "lead": "Dallas took every one of the 5.36 acres owned by Irvine A. Fridge and his wife for the reservoir. Two appraisers disagreed by nearly $20,000.",
+    "story": [
+      "The city’s expert found a comparable sale eight miles away. The owners’ expert valued the same property at more than ten times the city expert’s figure. A jury set the value, and the award survived appeal in 1966.",
+      "More than half a century later, a street easement survey named the lawsuit, the acreage and a boundary monument. Those clues connect the courtroom to this curve on the shore."
+    ],
+    "limit": "The marked segment is part of the tract edge. The evidence establishes an interest in the land, not a house, residence or precise area flooded.",
+    "refs": [
+      "fridge",
+      "plat",
+      "parcel",
+      "mesquite",
+      "rowlett",
+      "air"
+    ],
+    "assessment": [
+      "Court and municipal survey",
+      "One boundary segment",
+      "1965 valuation, 2019 survey",
+      "Ownership recorded"
+    ],
+    "box": [
+      2564500,
+      7003250,
+      2571700,
+      7006900
+    ],
+    "years": [
+      "map",
+      "68",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "F1",
+        "xy": [
+          2568960.955622971,
+          7004291.599359229
+        ],
+        "lonlat": [
+          -96.5441336,
+          32.8679376
+        ],
+        "title": "Take-line corner L26-4",
+        "detail": "The 2019 plat names case 45933-C. Two adjacent survey legs matched Dallas parcel geometry within approximately 4 and 8 ft. Treat the position as an approximate reconstruction.",
+        "kind": "site"
+      }
+    ],
+    "lines": [
+      {
+        "title": "Documented southeast boundary · partial",
+        "xy": [
+          [
+            2568960.96,
+            7004291.6
+          ],
+          [
+            2568768.23,
+            7004110.36
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.5441336,
+            32.8679376
+          ],
+          [
+            -96.5447722,
+            32.8674494
+          ]
+        ]
+      }
+    ],
+    "map": "1959"
+  },
+  {
+    "id": "barnes",
+    "place": "Barnes Bridge Road",
+    "title": "The boat ramp was once a way across",
+    "sub": "Sunnyvale to Heath",
+    "focus": [
+      2576300,
+      6992700,
+      18300
+    ],
+    "compare": [
+      "map",
+      "22"
+    ],
+    "lead": "Drive down Terry Lane today and you can put a boat in the water. The old road carried wagons across this valley. About 2.2 miles of its mapped route fall inside the lake.",
+    "story": [
+      "Sterling Rex Barnes took over the crossing in 1854. In his 1866 will, he left control of the toll bridge and its income to Martha Ann, his wife. After she died, their son George and son-in-law D. C. Fondren ran it.",
+      "A flood washed away a later bridge in 1942. The county rebuilt it. Water covered the crossing in 1969. On the Heath side, the Terry family farmed along the road. Elijah Terry grafted pecan trees."
+    ],
+    "limit": "The approaches are still recognizable. The route spans two different creeks. The mapped East Fork crossing locates a later bridge, and soundings cannot identify a surviving span or pavement.",
+    "refs": [
+      "barnes",
+      "heath",
+      "terry",
+      "park",
+      "terryplat",
+      "mesquite",
+      "forney",
+      "survey"
+    ],
+    "assessment": [
+      "Family record and maps",
+      "Approximate road centerline",
+      "Several bridge generations",
+      "Approaches traceable"
+    ],
+    "box": [
+      2566000,
+      6989320,
+      2593000,
+      6998560
+    ],
+    "years": [
+      "map",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "B1",
+        "xy": [
+          2568040,
+          6991936
+        ],
+        "lonlat": [
+          -96.5478805,
+          32.8340286
+        ],
+        "title": "Hilltop Church symbol",
+        "detail": "The 1959 map marks a church. Its mapped location appears to be open ground in 2022, with no building plainly visible.",
+        "kind": "site"
+      },
+      {
+        "id": "B2",
+        "xy": [
+          2570944,
+          6991864
+        ],
+        "lonlat": [
+          -96.5384315,
+          32.833682
+        ],
+        "title": "Building by BM 404",
+        "detail": "A dark building symbol south of Barnes Bridge Road. Occupant and building type unknown. The site is under the lake. No structure is confirmed by sonar.",
+        "kind": "site"
+      },
+      {
+        "id": "B3",
+        "xy": [
+          2577028,
+          6991708
+        ],
+        "lonlat": [
+          -96.5186362,
+          32.8329395
+        ],
+        "title": "Rowlett Creek",
+        "detail": "An earlier crossing on the same road, separate from the East Fork toll crossing.",
+        "kind": "site"
+      },
+      {
+        "id": "B4",
+        "xy": [
+          2579860,
+          6993364
+        ],
+        "lonlat": [
+          -96.5093152,
+          32.8373434
+        ],
+        "title": "Barnes Bridge / East Fork",
+        "detail": "The named East Fork crossing on the 1959 map. The family dates the toll operation to 1854. The bridge was rebuilt many times. The map does not pinpoint the original span.",
+        "kind": "site"
+      },
+      {
+        "id": "B5",
+        "xy": [
+          2581036,
+          6994204
+        ],
+        "lonlat": [
+          -96.505435,
+          32.8395906
+        ],
+        "title": "East shore fork",
+        "detail": "The two routes toward Heath diverge near today’s Terry Park. Fork position approximate.",
+        "kind": "site"
+      },
+      {
+        "id": "B6",
+        "xy": [
+          2581000,
+          6994300
+        ],
+        "lonlat": [
+          -96.5055463,
+          32.8398563
+        ],
+        "title": "Small dark building on east slope",
+        "detail": "1959 map symbol near the modern boat launch. Occupancy and survival unknown.",
+        "kind": "site"
+      },
+      {
+        "id": "B7",
+        "xy": [
+          2582356,
+          6994300
+        ],
+        "lonlat": [
+          -96.5011318,
+          32.8397855
+        ],
+        "title": "Small dark building east of junction",
+        "detail": "1959 map symbol near the road to Heath. Occupancy and survival unknown.",
+        "kind": "site"
+      },
+      {
+        "id": "B8",
+        "xy": [
+          2581828,
+          6994732
+        ],
+        "lonlat": [
+          -96.502824,
+          32.8410003
+        ],
+        "title": "Small dark building north of junction",
+        "detail": "1959 map symbol near the northeast route. Occupancy and survival unknown.",
+        "kind": "site"
+      },
+      {
+        "id": "B9",
+        "xy": [
+          2582824,
+          6995356
+        ],
+        "lonlat": [
+          -96.4995428,
+          32.8426631
+        ],
+        "title": "Small dark building with nearby pond",
+        "detail": "1963 map symbol on northeast route. Occupancy and survival unknown.",
+        "kind": "site"
+      }
+    ],
+    "lines": [
+      {
+        "title": "Barnes Bridge Road to the eastbound approach",
+        "xy": [
+          [
+            2567668,
+            6991780
+          ],
+          [
+            2568052,
+            6991780
+          ],
+          [
+            2569000,
+            6991792
+          ],
+          [
+            2569300,
+            6991792
+          ],
+          [
+            2569408,
+            6991816
+          ],
+          [
+            2569480,
+            6991888
+          ],
+          [
+            2569576,
+            6992068
+          ],
+          [
+            2569648,
+            6992152
+          ],
+          [
+            2569768,
+            6992200
+          ],
+          [
+            2569984,
+            6992224
+          ],
+          [
+            2570560,
+            6992260
+          ],
+          [
+            2570872,
+            6992260
+          ],
+          [
+            2572084,
+            6992176
+          ],
+          [
+            2573560,
+            6992044
+          ],
+          [
+            2575072,
+            6991900
+          ],
+          [
+            2576296,
+            6991756
+          ],
+          [
+            2576824,
+            6991696
+          ],
+          [
+            2576944,
+            6991696
+          ],
+          [
+            2577256,
+            6991792
+          ],
+          [
+            2577868,
+            6991936
+          ],
+          [
+            2577940,
+            6991972
+          ],
+          [
+            2577976,
+            6992068
+          ],
+          [
+            2577928,
+            6992368
+          ],
+          [
+            2577964,
+            6992512
+          ],
+          [
+            2578036,
+            6992608
+          ],
+          [
+            2578204,
+            6992704
+          ],
+          [
+            2578396,
+            6992788
+          ],
+          [
+            2578528,
+            6992860
+          ],
+          [
+            2578600,
+            6992968
+          ],
+          [
+            2578708,
+            6993184
+          ],
+          [
+            2578768,
+            6993244
+          ],
+          [
+            2578840,
+            6993268
+          ],
+          [
+            2579104,
+            6993268
+          ],
+          [
+            2579344,
+            6993292
+          ],
+          [
+            2579716,
+            6993400
+          ],
+          [
+            2579764,
+            6993400
+          ],
+          [
+            2579884,
+            6993352
+          ],
+          [
+            2579980,
+            6993328
+          ],
+          [
+            2580112,
+            6993400
+          ],
+          [
+            2580376,
+            6993568
+          ],
+          [
+            2580628,
+            6993676
+          ],
+          [
+            2580796,
+            6993832
+          ],
+          [
+            2580904,
+            6994024
+          ],
+          [
+            2581036,
+            6994204
+          ],
+          [
+            2581168,
+            6994252
+          ],
+          [
+            2582104,
+            6994228
+          ],
+          [
+            2583640,
+            6994204
+          ],
+          [
+            2584564,
+            6994204
+          ],
+          [
+            2585224,
+            6994228
+          ],
+          [
+            2585680,
+            6994264
+          ],
+          [
+            2586520,
+            6994264
+          ],
+          [
+            2587504,
+            6994264
+          ],
+          [
+            2588620,
+            6994252
+          ],
+          [
+            2588884,
+            6994300
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.5491009,
+            32.8336188
+          ],
+          [
+            -96.5478508,
+            32.8335992
+          ],
+          [
+            -96.5447641,
+            32.8335837
+          ],
+          [
+            -96.5437876,
+            32.8335684
+          ],
+          [
+            -96.5434345,
+            32.8336288
+          ],
+          [
+            -96.5431958,
+            32.833823
+          ],
+          [
+            -96.5428724,
+            32.8343128
+          ],
+          [
+            -96.5426329,
+            32.8345399
+          ],
+          [
+            -96.5422393,
+            32.8346657
+          ],
+          [
+            -96.5415347,
+            32.8347206
+          ],
+          [
+            -96.5396575,
+            32.83479
+          ],
+          [
+            -96.5386418,
+            32.834774
+          ],
+          [
+            -96.5347015,
+            32.8344809
+          ],
+          [
+            -96.5299048,
+            32.8340421
+          ],
+          [
+            -96.5249916,
+            32.8335684
+          ],
+          [
+            -96.5210161,
+            32.8331093
+          ],
+          [
+            -96.519301,
+            32.8329171
+          ],
+          [
+            -96.5189103,
+            32.8329108
+          ],
+          [
+            -96.5178888,
+            32.8331585
+          ],
+          [
+            -96.5158878,
+            32.8335225
+          ],
+          [
+            -96.5156512,
+            32.8336177
+          ],
+          [
+            -96.5155281,
+            32.8338796
+          ],
+          [
+            -96.5156659,
+            32.8347066
+          ],
+          [
+            -96.5155398,
+            32.8351005
+          ],
+          [
+            -96.5152996,
+            32.8353606
+          ],
+          [
+            -96.5147468,
+            32.8356157
+          ],
+          [
+            -96.5141166,
+            32.8358366
+          ],
+          [
+            -96.5136824,
+            32.8360276
+          ],
+          [
+            -96.5134414,
+            32.8363206
+          ],
+          [
+            -96.5130765,
+            32.8369086
+          ],
+          [
+            -96.5128775,
+            32.8370704
+          ],
+          [
+            -96.5126416,
+            32.8371326
+          ],
+          [
+            -96.5117822,
+            32.8371189
+          ],
+          [
+            -96.5109995,
+            32.8371724
+          ],
+          [
+            -96.5097818,
+            32.8374498
+          ],
+          [
+            -96.5096255,
+            32.8374473
+          ],
+          [
+            -96.5092378,
+            32.8373092
+          ],
+          [
+            -96.5089268,
+            32.8372382
+          ],
+          [
+            -96.5084927,
+            32.8374292
+          ],
+          [
+            -96.5076229,
+            32.8378771
+          ],
+          [
+            -96.5067958,
+            32.8381608
+          ],
+          [
+            -96.5062393,
+            32.8385808
+          ],
+          [
+            -96.5058758,
+            32.8391028
+          ],
+          [
+            -96.505435,
+            32.8395906
+          ],
+          [
+            -96.5050023,
+            32.8397156
+          ],
+          [
+            -96.5019567,
+            32.8396008
+          ],
+          [
+            -96.4969578,
+            32.8394544
+          ],
+          [
+            -96.4939498,
+            32.8394059
+          ],
+          [
+            -96.4917997,
+            32.8394372
+          ],
+          [
+            -96.4903129,
+            32.8395122
+          ],
+          [
+            -96.4875784,
+            32.839468
+          ],
+          [
+            -96.484375,
+            32.8394162
+          ],
+          [
+            -96.4807427,
+            32.8393243
+          ],
+          [
+            -96.4798803,
+            32.8394422
+          ]
+        ]
+      },
+      {
+        "title": "Northeast branch toward Heath",
+        "xy": [
+          [
+            2581168,
+            6994252
+          ],
+          [
+            2581660,
+            6994648
+          ],
+          [
+            2582140,
+            6995032
+          ],
+          [
+            2582476,
+            6995332
+          ],
+          [
+            2582596,
+            6995428
+          ],
+          [
+            2582872,
+            6995620
+          ],
+          [
+            2583004,
+            6995764
+          ],
+          [
+            2583400,
+            6996376
+          ],
+          [
+            2583556,
+            6996496
+          ],
+          [
+            2584708,
+            6996904
+          ],
+          [
+            2585020,
+            6997084
+          ],
+          [
+            2585248,
+            6997108
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.5050023,
+            32.8397156
+          ],
+          [
+            -96.5033761,
+            32.8407782
+          ],
+          [
+            -96.5017897,
+            32.8418084
+          ],
+          [
+            -96.5006772,
+            32.8426153
+          ],
+          [
+            -96.5002806,
+            32.8428729
+          ],
+          [
+            -96.4993702,
+            32.8433861
+          ],
+          [
+            -96.4989315,
+            32.8437749
+          ],
+          [
+            -96.4976043,
+            32.8454361
+          ],
+          [
+            -96.497089,
+            32.8457577
+          ],
+          [
+            -96.4933131,
+            32.8468186
+          ],
+          [
+            -96.4922861,
+            32.8472969
+          ],
+          [
+            -96.4915423,
+            32.8473508
+          ]
+        ]
+      }
+    ],
+    "map": "1959 / 63"
+  },
+  {
+    "id": "anderson",
+    "place": "Anderson farm",
+    "title": "The winter the letters stopped",
+    "sub": "Rowlett Creek bottomlands",
+    "focus": [
+      2567740,
+      6999000,
+      2760
+    ],
+    "compare": [
+      "68",
+      "22"
+    ],
+    "lead": "In October 1864, Naomi Anderson wrote to Thomas, her husband, about the drought and her wheat. In December a letter came from his camp asking that his tin cup, blanket and clothes be sent home.",
+    "story": [
+      "Thomas, Naomi and their daughter Mary Ann had lived in a two-room cabin. For a time it had no floor. Thomas died in December 1864. His parents William and Celia had planted an orchard with seeds from Missouri on the next rise.",
+      "Fire destroyed the older cabin around 1930. A 1971 account still located it by pieces of the stone fireplace. The lake covered the nearby salt lick and floodplain. The cemetery and the two rises were on higher ground."
+    ],
+    "limit": "The circles are search areas based on descriptions published in 1971. Neither identifies a surviving cabin or a modern address. The two later photographs show the setting.",
+    "refs": [
+      "anderson",
+      "letter",
+      "dec",
+      "cem",
+      "mesquite",
+      "air"
+    ],
+    "assessment": [
+      "Family history and transcribed letters",
+      "Approximate rises",
+      "Letters dated 1864",
+      "Site inferred, cabin lost"
+    ],
+    "box": [
+      2566200,
+      6997500,
+      2569200,
+      7000500
+    ],
+    "years": [
+      "map",
+      "68",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "A1",
+        "xy": [
+          2567919,
+          6999802
+        ],
+        "lonlat": [
+          -96.5477985,
+          32.8556524
+        ],
+        "title": "Family cemetery",
+        "detail": "The published cemetery location anchors the two approximate descriptions. The symbols do not mark individual burials.",
+        "kind": "site"
+      },
+      {
+        "id": "A2",
+        "xy": [
+          2567728,
+          6999611
+        ],
+        "lonlat": [
+          -96.5484319,
+          32.8551373
+        ],
+        "title": "William and Celia’s rise",
+        "detail": "The account places their cabin about 90 yards southwest of the cemetery. The center assumes due southwest. Search circle for orientation only.",
+        "kind": "area"
+      },
+      {
+        "id": "A3",
+        "xy": [
+          2567728,
+          6998291
+        ],
+        "lonlat": [
+          -96.5485118,
+          32.8515096
+        ],
+        "title": "Thomas and Naomi’s rise",
+        "detail": "Flook described the next rise as roughly a quarter mile south of the older cabin. Several houses followed it. The center assumes due south.",
+        "kind": "area"
+      }
+    ],
+    "lines": [],
+    "map": "1959"
+  },
+  {
+    "id": "park",
+    "place": "Robertson Park",
+    "title": "The fiddler’s first farm",
+    "sub": "Dalrock at I-30",
+    "focus": [
+      2576920,
+      7006550,
+      10600
+    ],
+    "compare": [
+      "map",
+      "22"
+    ],
+    "lead": "John Samuel Herfurth played the fiddle at dances. At about twenty he rented a farm here, then bought it. The family history places that first farm on land later known as Elgin B. Robertson Park.",
+    "story": [
+      "Herfurth traded that farm away for a larger one south of Miller Road. Dallas records date the acquisition of the park land to 1966, eight years after his death. The 257-acre park size cannot be assigned to his farm.",
+      "Look along I-30. In August 2024 Rockwall reported that drilling for the bridge project encountered debris from former roads and homesteads. The city did not name the families or publish individual finds in that report.",
+      "On December 30, 1960, J. D. and Elizabeth L. Carney conveyed land to Dallas. Buck and Hattie Frank followed the next day. The orange outline locates a later highway strip from land in both deeds. There is no established link between those deeds and the first Herfurth farm."
+    ],
+    "limit": "The comparison covers the park vicinity and bridge corridor. No evidence here attributes the construction debris to the Herfurths. Follow John to his second farm for a documented house.",
+    "refs": [
+      "james",
+      "robertson",
+      "crews",
+      "mesquite",
+      "rowlett",
+      "strip",
+      "sheet"
+    ],
+    "assessment": [
+      "Local historian and city records",
+      "Park vicinity only",
+      "Two separate ownership periods",
+      "Farm boundary unresolved"
+    ],
+    "box": [
+      2570200,
+      7002000,
+      2582200,
+      7011000
+    ],
+    "years": [
+      "map",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "T14",
+        "xy": [
+          2578057.59,
+          7008483.44
+        ],
+        "lonlat": [
+          -96.5142523,
+          32.8789887
+        ],
+        "title": "Two families, two days",
+        "detail": "The 2018 survey of Tract 14 identifies the older Carney and Frank deeds in Rockwall County volume 62, pages 312 and 323. The 2.745 acres outlined here are the later strip. The original parcel boundaries remain unknown.",
+        "kind": "site"
+      }
+    ],
+    "lines": [
+      {
+        "title": "Tract 14 · 2018 survey within two earlier acquisitions",
+        "xy": [
+          [
+            2577661.53,
+            7008340.99
+          ],
+          [
+            2577736.4,
+            7008212.14
+          ],
+          [
+            2578168.69,
+            7008463.23
+          ],
+          [
+            2578329.05,
+            7008585.25
+          ],
+          [
+            2578644.23,
+            7008768.35
+          ],
+          [
+            2578635.5,
+            7008765.78
+          ],
+          [
+            2578626.77,
+            7008763.25
+          ],
+          [
+            2578618.0,
+            7008760.72
+          ],
+          [
+            2578609.24,
+            7008758.22
+          ],
+          [
+            2578600.47,
+            7008755.73
+          ],
+          [
+            2578591.71,
+            7008753.23
+          ],
+          [
+            2578582.94,
+            7008750.77
+          ],
+          [
+            2578574.18,
+            7008748.35
+          ],
+          [
+            2578565.38,
+            7008745.93
+          ],
+          [
+            2578556.61,
+            7008743.54
+          ],
+          [
+            2578547.82,
+            7008741.16
+          ],
+          [
+            2578539.02,
+            7008738.77
+          ],
+          [
+            2578530.22,
+            7008736.42
+          ],
+          [
+            2578521.42,
+            7008734.07
+          ],
+          [
+            2578512.59,
+            7008731.76
+          ],
+          [
+            2578503.79,
+            7008729.48
+          ],
+          [
+            2578494.96,
+            7008727.21
+          ],
+          [
+            2578486.13,
+            7008724.93
+          ],
+          [
+            2578477.3,
+            7008722.69
+          ],
+          [
+            2578468.47,
+            7008720.45
+          ],
+          [
+            2578459.64,
+            7008718.24
+          ],
+          [
+            2578450.81,
+            7008716.04
+          ],
+          [
+            2578441.94,
+            7008713.87
+          ],
+          [
+            2578433.11,
+            7008711.7
+          ],
+          [
+            2578424.25,
+            7008709.57
+          ],
+          [
+            2578415.38,
+            7008707.43
+          ],
+          [
+            2578406.55,
+            7008705.34
+          ],
+          [
+            2578397.65,
+            7008703.24
+          ],
+          [
+            2578388.79,
+            7008701.18
+          ],
+          [
+            2578379.92,
+            7008699.12
+          ],
+          [
+            2578371.06,
+            7008697.06
+          ],
+          [
+            2578362.16,
+            7008695.04
+          ],
+          [
+            2578353.27,
+            7008693.05
+          ],
+          [
+            2578344.4,
+            7008691.06
+          ],
+          [
+            2578335.5,
+            7008689.11
+          ],
+          [
+            2578326.6,
+            7008687.16
+          ],
+          [
+            2578317.71,
+            7008685.21
+          ],
+          [
+            2578308.78,
+            7008683.29
+          ],
+          [
+            2578299.88,
+            7008681.41
+          ],
+          [
+            2578290.98,
+            7008679.54
+          ],
+          [
+            2578282.05,
+            7008677.66
+          ],
+          [
+            2578273.12,
+            7008675.81
+          ],
+          [
+            2578264.22,
+            7008673.97
+          ],
+          [
+            2578255.29,
+            7008672.17
+          ],
+          [
+            2578246.35,
+            7008670.4
+          ],
+          [
+            2578237.42,
+            7008668.59
+          ],
+          [
+            2578228.49,
+            7008666.86
+          ],
+          [
+            2578219.53,
+            7008665.12
+          ],
+          [
+            2577661.53,
+            7008340.99
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.515551,
+            32.8786178
+          ],
+          [
+            -96.5153151,
+            32.8782598
+          ],
+          [
+            -96.5138917,
+            32.8789274
+          ],
+          [
+            -96.5133619,
+            32.8792544
+          ],
+          [
+            -96.5123241,
+            32.8797412
+          ],
+          [
+            -96.5123527,
+            32.8797346
+          ],
+          [
+            -96.5123813,
+            32.8797281
+          ],
+          [
+            -96.51241,
+            32.8797216
+          ],
+          [
+            -96.5124387,
+            32.8797152
+          ],
+          [
+            -96.5124674,
+            32.8797088
+          ],
+          [
+            -96.5124961,
+            32.8797024
+          ],
+          [
+            -96.5125248,
+            32.8796961
+          ],
+          [
+            -96.5125535,
+            32.8796899
+          ],
+          [
+            -96.5125823,
+            32.8796837
+          ],
+          [
+            -96.512611,
+            32.8796776
+          ],
+          [
+            -96.5126398,
+            32.8796715
+          ],
+          [
+            -96.5126686,
+            32.8796654
+          ],
+          [
+            -96.5126974,
+            32.8796594
+          ],
+          [
+            -96.5127262,
+            32.8796534
+          ],
+          [
+            -96.5127551,
+            32.8796475
+          ],
+          [
+            -96.5127839,
+            32.8796417
+          ],
+          [
+            -96.5128128,
+            32.8796359
+          ],
+          [
+            -96.5128417,
+            32.8796301
+          ],
+          [
+            -96.5128706,
+            32.8796244
+          ],
+          [
+            -96.5128995,
+            32.8796187
+          ],
+          [
+            -96.5129284,
+            32.8796131
+          ],
+          [
+            -96.5129573,
+            32.8796075
+          ],
+          [
+            -96.5129863,
+            32.879602
+          ],
+          [
+            -96.5130152,
+            32.8795965
+          ],
+          [
+            -96.5130442,
+            32.8795911
+          ],
+          [
+            -96.5130732,
+            32.8795857
+          ],
+          [
+            -96.5131021,
+            32.8795804
+          ],
+          [
+            -96.5131312,
+            32.8795751
+          ],
+          [
+            -96.5131602,
+            32.8795699
+          ],
+          [
+            -96.5131892,
+            32.8795647
+          ],
+          [
+            -96.5132182,
+            32.8795595
+          ],
+          [
+            -96.5132473,
+            32.8795544
+          ],
+          [
+            -96.5132764,
+            32.8795494
+          ],
+          [
+            -96.5133054,
+            32.8795444
+          ],
+          [
+            -96.5133345,
+            32.8795395
+          ],
+          [
+            -96.5133636,
+            32.8795346
+          ],
+          [
+            -96.5133927,
+            32.8795297
+          ],
+          [
+            -96.5134219,
+            32.8795249
+          ],
+          [
+            -96.513451,
+            32.8795202
+          ],
+          [
+            -96.5134801,
+            32.8795155
+          ],
+          [
+            -96.5135093,
+            32.8795108
+          ],
+          [
+            -96.5135385,
+            32.8795062
+          ],
+          [
+            -96.5135676,
+            32.8795016
+          ],
+          [
+            -96.5135968,
+            32.8794971
+          ],
+          [
+            -96.513626,
+            32.8794927
+          ],
+          [
+            -96.5136552,
+            32.8794882
+          ],
+          [
+            -96.5136844,
+            32.8794839
+          ],
+          [
+            -96.5137137,
+            32.8794796
+          ],
+          [
+            -96.515551,
+            32.8786178
+          ]
+        ],
+        "polygon": true
+      }
+    ],
+    "map": "1959"
+  },
+  {
+    "id": "farm",
+    "place": "Miller Road",
+    "title": "Three rooms became a landmark",
+    "sub": "The second Herfurth farm",
+    "focus": [
+      2557335,
+      7013433,
+      3560
+    ],
+    "compare": [
+      "68",
+      "22"
+    ],
+    "lead": "The Herfurth family’s second farm included a three-room house. The fields around it became streets and subdivisions. The house earned a Texas historical marker in 2013.",
+    "story": [
+      "The farm had 151 acres when purchased in 1908. The family added two rooms and a hallway around 1910. A second expansion in 1918 gave the house its distinctive raised upper story.",
+      "John Samuel grew cotton, bred horses and mules, and worked with county extension agents on contour plowing and crop rotation. Compare the shape of the fields in 1968 with the lots along the same road in 2022."
+    ],
+    "limit": "The point identifies the public marker. The marker documents the house through 2013. Tree cover prevents a reliable roof comparison. This was a separate upland farm.",
+    "refs": [
+      "marker",
+      "james",
+      "rowlett",
+      "air"
+    ],
+    "assessment": [
+      "Texas historical marker and family history",
+      "Public marker",
+      "House recorded in 2013",
+      "Documented survival to that date"
+    ],
+    "box": [
+      2554000,
+      7010600,
+      2562000,
+      7016600
+    ],
+    "years": [
+      "map",
+      "68",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "H1",
+        "xy": [
+          2557335,
+          7013433
+        ],
+        "lonlat": [
+          -96.5814503,
+          32.8936496
+        ],
+        "title": "Herfurth House marker",
+        "detail": "The public historical marker anchors this view of Miller Road. The original farm boundaries have not been traced.",
+        "kind": "site"
+      }
+    ],
+    "lines": [],
+    "map": "1959"
+  },
+  {
+    "id": "glen",
+    "place": "Glen Hill",
+    "title": "A house became a school and a church",
+    "sub": "Rockwall shore",
+    "focus": [
+      2588720,
+      7013630,
+      10800
+    ],
+    "compare": [
+      "61",
+      "22"
+    ],
+    "lead": "After a fire in 1928 the congregation of Cedar Grove met under trees. Martha Roberts offered a vacant house to both the district and the church. The congregation says that part of lower Glen Hill is now underwater.",
+    "story": [
+      "A different school opened in 1940 on land provided by John Martin. The congregation’s account distinguishes both buildings from the original schoolhouse. It gives no coordinates for the rented house.",
+      "Near the Harbor, Glen Hill Cemetery preserves another part of this Black community’s history. A state marker was erected in 2008. Residents and officials organized to restore the cemetery in 2021.",
+      "Turn to the 1961 land-use plan. Its waves show the proposed lake while people still lived here. The match to six map landmarks has about 399 ft RMS error, useful only at neighborhood scale. The five outlined divisions are approximate. No name or house can be assigned to them."
+    ],
+    "limit": "The point marks a surviving public landmark on higher ground. The location of Martha Roberts’s rental house remains open. The maps do not establish whether it stood at filling.",
+    "refs": [
+      "school",
+      "glen",
+      "preserve",
+      "rockwall",
+      "tti"
+    ],
+    "assessment": [
+      "Congregation and state marker",
+      "Community, not a house site",
+      "1928 account and later records",
+      "Cemetery documented"
+    ],
+    "box": [
+      2584100,
+      7008400,
+      2596100,
+      7017400
+    ],
+    "years": [
+      "61",
+      "map",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "G1",
+        "xy": [
+          2590322,
+          7012597
+        ],
+        "lonlat": [
+          -96.4740501,
+          32.88965
+        ],
+        "title": "Glen Hill Cemetery marker",
+        "detail": "A known landmark for the community. No grave locations are mapped. The house offered to the congregation was elsewhere.",
+        "kind": "site"
+      }
+    ],
+    "lines": [
+      {
+        "title": "1961 approximate division north-A · ~399 ft fit error",
+        "xy": [
+          [
+            2587129.88,
+            7013450.37
+          ],
+          [
+            2587498.32,
+            7013651.32
+          ],
+          [
+            2586684.9,
+            7014522.62
+          ],
+          [
+            2586388.85,
+            7014269.15
+          ],
+          [
+            2587129.88,
+            7013450.37
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.4843944,
+            32.892164
+          ],
+          [
+            -96.4831817,
+            32.8926968
+          ],
+          [
+            -96.4857769,
+            32.8951342
+          ],
+          [
+            -96.4867571,
+            32.8944532
+          ],
+          [
+            -96.4843944,
+            32.892164
+          ]
+        ],
+        "polygon": true
+      },
+      {
+        "title": "1961 approximate division north-B · ~399 ft fit error",
+        "xy": [
+          [
+            2587498.32,
+            7013651.32
+          ],
+          [
+            2588328.32,
+            7014073.53
+          ],
+          [
+            2588175.75,
+            7014258.61
+          ],
+          [
+            2588315.14,
+            7014406.26
+          ],
+          [
+            2587514.22,
+            7015216.69
+          ],
+          [
+            2586684.9,
+            7014522.62
+          ],
+          [
+            2587498.32,
+            7013651.32
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.4831817,
+            32.8926968
+          ],
+          [
+            -96.4804516,
+            32.8938133
+          ],
+          [
+            -96.480937,
+            32.89433
+          ],
+          [
+            -96.4804737,
+            32.8947284
+          ],
+          [
+            -96.483032,
+            32.8969979
+          ],
+          [
+            -96.4857769,
+            32.8951342
+          ],
+          [
+            -96.4831817,
+            32.8926968
+          ]
+        ],
+        "polygon": true
+      },
+      {
+        "title": "1961 approximate division south-A · ~399 ft fit error",
+        "xy": [
+          [
+            2585991.11,
+            7011930.98
+          ],
+          [
+            2586075.63,
+            7012014.18
+          ],
+          [
+            2586982.14,
+            7011284.6
+          ],
+          [
+            2587389.67,
+            7011663.75
+          ],
+          [
+            2586345.52,
+            7012568.91
+          ],
+          [
+            2585809.05,
+            7012264.95
+          ],
+          [
+            2585991.11,
+            7011930.98
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.4881986,
+            32.8880484
+          ],
+          [
+            -96.4879181,
+            32.8882726
+          ],
+          [
+            -96.485011,
+            32.8862198
+          ],
+          [
+            -96.4836599,
+            32.8872403
+          ],
+          [
+            -96.4870044,
+            32.8897829
+          ],
+          [
+            -96.4887708,
+            32.8889758
+          ],
+          [
+            -96.4881986,
+            32.8880484
+          ]
+        ],
+        "polygon": true
+      },
+      {
+        "title": "1961 approximate division south-B · ~399 ft fit error",
+        "xy": [
+          [
+            2587389.67,
+            7011663.75
+          ],
+          [
+            2587688.12,
+            7011968.66
+          ],
+          [
+            2586677.62,
+            7012773.04
+          ],
+          [
+            2586345.52,
+            7012568.91
+          ],
+          [
+            2587389.67,
+            7011663.75
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.4836599,
+            32.8872403
+          ],
+          [
+            -96.4826687,
+            32.8880625
+          ],
+          [
+            -96.4859099,
+            32.8903264
+          ],
+          [
+            -96.4870044,
+            32.8897829
+          ],
+          [
+            -96.4836599,
+            32.8872403
+          ]
+        ],
+        "polygon": true
+      },
+      {
+        "title": "1961 approximate division south-C · ~399 ft fit error",
+        "xy": [
+          [
+            2587688.12,
+            7011968.66
+          ],
+          [
+            2588021.28,
+            7012236.1
+          ],
+          [
+            2587036.85,
+            7012982.03
+          ],
+          [
+            2586677.62,
+            7012773.04
+          ],
+          [
+            2587688.12,
+            7011968.66
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.4826687,
+            32.8880625
+          ],
+          [
+            -96.4815668,
+            32.8887799
+          ],
+          [
+            -96.4847267,
+            32.8908818
+          ],
+          [
+            -96.4859099,
+            32.8903264
+          ],
+          [
+            -96.4826687,
+            32.8880625
+          ]
+        ],
+        "polygon": true
+      }
+    ],
+    "map": "1963"
+  },
+  {
+    "id": "dam",
+    "place": "Forney dam site",
+    "title": "The land behind the dam",
+    "sub": "FM 460 and FM 740",
+    "focus": [
+      2590370,
+      6972710,
+      2700
+    ],
+    "compare": [
+      "map",
+      "22"
+    ],
+    "lead": "In October 1962 Dallas authorized buying land from William P. Clements Jr. and his wife for the dam. The paper trail leads to a highway junction and a 1959 survey.",
+    "story": [
+      "The agreed judgment followed in March 1963. A later Dallas plat points to a 19.50-acre tract and records a 261.45-foot frontage along FM 460. The map from 1963 already labels an aqueduct in this area.",
+      "Deliberate filling began on December 1, 1968. By 1970 the water had reached its designed extent. Much of the work of creating a lake happened years earlier, on dry land."
+    ],
+    "limit": "This is a reconstruction of the frontage vicinity from a road tie. The record does not establish a flooded home, and the line is unsuitable for property decisions.",
+    "refs": [
+      "clements",
+      "dam",
+      "water",
+      "forney"
+    ],
+    "assessment": [
+      "Municipal resolutions",
+      "Approximate highway frontage",
+      "1962–63 decisions",
+      "Land acquisition documented"
+    ],
+    "box": [
+      2589000,
+      6971500,
+      2592000,
+      6974500
+    ],
+    "years": [
+      "map",
+      "22"
+    ],
+    "points": [
+      {
+        "id": "D1",
+        "xy": [
+          2590081,
+          6972348
+        ],
+        "lonlat": [
+          -96.4773596,
+          32.7790501
+        ],
+        "title": "FM 460 frontage",
+        "detail": "The 2017 exhibit ties the tract to the junction by a bearing and a distance of 495.04 feet. Aerial alignment is approximate.",
+        "kind": "area"
+      }
+    ],
+    "lines": [
+      {
+        "title": "Approximate 261 ft frontage",
+        "xy": [
+          [
+            2590175.7,
+            6972434.81
+          ],
+          [
+            2589983.3,
+            6972257.78
+          ]
+        ],
+        "lonlat": [
+          [
+            -96.4770461,
+            32.7792836
+          ],
+          [
+            -96.4776831,
+            32.7788073
+          ]
+        ]
+      }
+    ],
+    "map": "1963"
+  }
+]
