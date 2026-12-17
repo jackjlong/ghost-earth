@@ -112,7 +112,7 @@
   {
     "id": "chaha",
     "place": "Chaha & Locust Grove",
-    "title": "Eleven buildings under the water",
+    "title": "Where eleven buildings stood",
     "sub": "The lost intersection",
     "focus": [
       2571070,
@@ -125,7 +125,7 @@
     ],
     "lead": "A loop drive, a pond and a lane leading to a single building. On the 1959 map you can follow two roads past eleven building symbols that now lie inside the lake.",
     "story": [
-      "Select C4 and zoom in. The 1968 photo shows a drive curving around a yard. An open rectangle and patches of bright ground survive in the image. The 2014 drought left this site in water.",
+      "Select C4 to see the same yard four times. The 1968 photo shows a drive curving around a yard. An open rectangle and patches of bright ground survive in the image. Even during the 2014 drought this site was underwater.",
       "Farther south, the road from Locust Grove ended at Chaha. Even the long pale strip that cuts across the old road in the 1968 picture can still be traced in the 2022 water. It is a different alignment.",
       "The yard is in the H. McMillan A-853 land survey. A survey name cannot identify a 1960s resident. The next record to find is Dallas Water Utilities acquisition map 610R-1, then the deed for this part of Chaha Road."
     ],
@@ -527,6 +527,7 @@
     "limit": "The family lived on the ranch. The roof could be a replacement, and no record identifies it as their house. The lease covers watershed land and does not establish this building’s ownership.",
     "refs": [
       "ranch",
+      "owners",
       "cowboy",
       "grazing",
       "lease",

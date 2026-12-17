@@ -2,3 +2,6 @@ layers/
 *.html.built
 *.zip
 strip.geojson
+__pycache__/
+*.built.html
+qa/
