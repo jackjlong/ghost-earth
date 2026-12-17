@@ -1,0 +1,182 @@
+{
+  "water": [
+    "TWDB · Filling dates and reservoir history",
+    "https://www.twdb.texas.gov/surfacewater/rivers/reservoirs/ray_hubbard/"
+  ],
+  "level": [
+    "TWDB · Daily lake levels (CSV)",
+    "https://waterdatafortexas.org/reservoirs/individual/ray-hubbard.csv"
+  ],
+  "survey": [
+    "TWDB · 2015 survey, including 2016 fieldwork",
+    "https://www.twdb.texas.gov/surfacewater/surveys/completed/files/RayHubbard/2015-08/RayHubbard2015_FinalReport.pdf"
+  ],
+  "sonar": [
+    "TWDB · Original 2015 survey points (large ZIP)",
+    "https://www.twdb.texas.gov/surfacewater/surveys/completed/files/RayHubbard/2015-08/Shapefiles.zip"
+  ],
+  "crews": [
+    "City of Rockwall · August 2024, p. 1",
+    "https://www.rockwall.com/documents/newsletter/2024/City%20Notes%20August%202024.pdf#page=1"
+  ],
+  "bridges": [
+    "HistoricBridges · Find Old Bankhead Highway Muddy Creek Bridge and the 2014 ground photographs",
+    "https://historicbridges.org/b_h_fipsm.php?bsearch=48113#:~:text=Old%20Bankhead%20Highway"
+  ],
+  "road": [
+    "Bankhead crossing · 2012 field account",
+    "https://www.waymarking.com/waymarks/WMFQHA_Bankhead_Highway_bridges_in_Lake_Ray_Hubbard_Rowlett_TX"
+  ],
+  "symbols": [
+    "USGS · Reading historic map symbols",
+    "https://pubs.usgs.gov/circ/1955/0368/report.pdf#page=22"
+  ],
+  "ranch": [
+    "Dallas Morning News · Eugene Bragg Smith Jr., 2011",
+    "https://www.legacy.com/us/obituaries/dallasmorningnews/name/eugene-smith-obituary?id=22658009"
+  ],
+  "cowboy": [
+    "New Hope · Cecil Lynn Stewart, 1941–2012",
+    "https://www.newhopefh.com/obituaries/cecil-stewart"
+  ],
+  "grazing": [
+    "Sunnyvale council minutes · August 2017, p. 6",
+    "https://www.townofsunnyvale.org/AgendaCenter/ViewFile/Minutes/_08142017-665#page=6"
+  ],
+  "lease": [
+    "Dallas council · Resolution 26-0434, February 2026",
+    "https://citysecretary2.dallascityhall.com/resolutions/2026/02-25-26/26-0434.pdf"
+  ],
+  "anderson": [
+    "Dallas County Pioneer Association · William and Celia Anderson",
+    "https://dallaspioneer.org/pioneers/william-anderson-and-celia-ann-lair-anderson/"
+  ],
+  "letter": [
+    "Jerry M. Flook · The Andersons, September 1971, pp. 13–17",
+    "https://dallasgenealogy.com/DGS_Docs/Quarterlies/1971/September/PDF/DGS_Journal_1971_September_Vol_17_Num_3.pdf#page=21"
+  ],
+  "dec": [
+    "Jerry M. Flook · Anderson letters, December 1971, pp. 9–10",
+    "https://dallasgenealogy.com/DGS_Docs/Quarterlies/1971/December/PDF/DGS_Journal_1971_December_Vol_17_Num_4.pdf#page=13"
+  ],
+  "cem": [
+    "Anderson family cemetery · Survey location",
+    "https://www.txgenwebcounties.com/dallas/cemeteries/garland/anderson-family-cemetery.htm"
+  ],
+  "barnes": [
+    "William Vance Barnes · Family history, will and 1877 rates",
+    "https://dallaspioneer.org/pioneers/sterling-rex-barnes-and-martha-ann-mitchell-barnes/"
+  ],
+  "heath": [
+    "City of Heath · History of the crossing",
+    "https://www.heathtx.com/living-in-heath/history-of-heath/"
+  ],
+  "park": [
+    "City of Heath · Terry Park and boat ramp",
+    "https://www.heathtx.com/parks-trails/"
+  ],
+  "terry": [
+    "City of Heath · The Terry family farm",
+    "https://www.heathtx.com/honoring-chief-terry-garrett-for-14-years-of-service/"
+  ],
+  "james": [
+    "Frances James · Mills Cemetery, Herfurth family history",
+    "https://dallaspioneer.org/mills-cemetery/"
+  ],
+  "marker": [
+    "Texas historical marker · Herfurth House, transcript and photographs",
+    "https://www.hmdb.org/m.asp?m=149739"
+  ],
+  "robertson": [
+    "City of Dallas · Robertson Park acquisition, slides 5–6",
+    "https://www3.dallascityhall.com/committee_briefings/briefings0908/ED_Robertson_Park_090208.pdf#page=5"
+  ],
+  "school": [
+    "Cedar Grove Christian Church · Congregational history",
+    "https://www.cedargrovedisciples.org/history"
+  ],
+  "glen": [
+    "Texas historical marker · Glen Hill Cemetery",
+    "https://www.hmdb.org/m.asp?m=288489"
+  ],
+  "preserve": [
+    "Blue Ribbon News · Preserving Glen Hill Cemetery, 2021",
+    "https://blueribbonnews.com/2021/05/rockwall-unites-to-preserve-historic-african-american-cemetery/"
+  ],
+  "fridge": [
+    "City of Dallas v. Fridge · Appellate opinion, 1966",
+    "https://openjurist.org/410/sw2d/40/city-of-dallas-v-fridge-5208140"
+  ],
+  "plat": [
+    "Dallas · 2019 survey reproduced in Resolution 20-0321, pp. 10–12",
+    "https://citysecretary2.dallascityhall.com/resolutions/2020/02-26-20/20-0321.pdf#page=12"
+  ],
+  "parcel": [
+    "Dallas GIS · Parcel 429183 boundary used to align the survey",
+    "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasTaxParcels/MapServer/0/query?objectIds=429183&outFields=OBJECTID%2CLEGAL_1&outSR=2276&f=pjson"
+  ],
+  "clements": [
+    "Dallas · Resolution 17-1675, 1959 survey calls and plat",
+    "https://citysecretary2.dallascityhall.com/resolutions/2017/10-25-17/17-1675.pdf"
+  ],
+  "dam": [
+    "Dallas · 1963 agreed judgment in 2018 agenda, item 9",
+    "https://dallascityhall.com/government/Council%20Meeting%20Documents/msis_finalcombined_032618.pdf#page=165"
+  ],
+  "beth": [
+    "New Hope · Sara Beth Conner Roberson, 1937–2026",
+    "https://www.newhopefh.com/obituaries/sarah-roberson"
+  ],
+  "dub": [
+    "Timothy Foster · George Washington Foster Sr.",
+    "https://dallaspioneer.org/g-w-foster-sr/"
+  ],
+  "luke": [
+    "Luke Clayton · His 1960s hunting ground on a fish finder, 2009",
+    "https://www.ntxe-news.com/cgi-bin/artman/exec/view.cgi?archive=34&num=55644&printer=1"
+  ],
+  "air": [
+    "USGS · 1968 aerial collection via NCTCOG",
+    "https://nctcoggis.maps.arcgis.com/apps/instant/media/index.html?appid=bfc4774dae33411dbe11966245230764"
+  ],
+  "rowlett": [
+    "USGS · Rowlett quadrangle, 1959",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Rowlett_116516_1959_24000_geo.pdf"
+  ],
+  "mesquite": [
+    "USGS · Mesquite quadrangle, 1959",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Mesquite_109733_1959_24000_geo.pdf"
+  ],
+  "rockwall": [
+    "USGS · Rockwall quadrangle, 1963",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Rockwall_115232_1963_24000_geo.pdf"
+  ],
+  "forney": [
+    "USGS · Forney North quadrangle, 1963",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Forney%20North_108149_1963_24000_geo.pdf"
+  ],
+  "terryplat": [
+    "Dallas · Terry Lane survey, 2018, pp. 4–5",
+    "https://dallascityhall.com/government/Council%20Meeting%20Documents/msis_8_upcoming-agenda-items_092418.pdf#page=5"
+  ],
+  "tti": [
+    "Texas Transportation Institute · Figure 9, 1961 land uses",
+    "https://library.ctr.utexas.edu/hostedpdfs/tti/4-3.pdf#page=30"
+  ],
+  "sheet": [
+    "TxDOT · I-30 right of way, May 2019, p. 7",
+    "https://ftp.dot.state.tx.us/pub/txdot-info/Pre-Letting%20Responses/Dallas%20District/Construction%20Projects/March2021/Dallas%20County/0009-11-241%20IH%2030%20Bass%20Pro%20to%20DalRock/IH30%20ROW%20map%20%28Bass%20Pro%20to%20SH205%29%20-%20May%202019.pdf#page=7"
+  ],
+  "vault": [
+    "Dallas Water Utilities · Infrastructure Information Center",
+    "https://dallascityhall.com/departments/waterutilities/Pages/Infrastructure-Information-Center-Vault.aspx"
+  ],
+  "grants": [
+    "Original Texas Land Survey · H. McMillan A-853",
+    "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/Original_Texas_Land_Survey/FeatureServer/0/query?geometry=2571584,7000796&geometryType=esriGeometryPoint&inSR=2276&outFields=*&f=pjson"
+  ],
+  "strip": [
+    "Dallas · Tract 14 and the two December 1960 deeds, pp. 5–9",
+    "https://citysecretary2.dallascityhall.com/resolutions/2019/08-14-19/19-1097.pdf#page=5"
+  ]
+}

@@ -1,0 +1,4 @@
+layers/
+*.html.built
+*.zip
+strip.geojson
